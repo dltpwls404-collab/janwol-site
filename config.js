@@ -1,0 +1,70 @@
+// ★ 설정 단일 지점 — 이 파일만 고치면 페이지 전체(완료 화면 포함)에 반영됩니다.
+window.SAJU_CONFIG = {
+  brand: {
+    // brand.json(단일 출처)에서 자동 반영됨 — 이 파일을 직접 고치지 말고
+    // ../brand.json을 고친 뒤 python tools/sync_brand.py 를 실행할 것.
+    name: "잔월",
+    tagline: "2027 신년운세 · 5대 고전 정통사주"
+  },
+
+  products: {
+    A: {
+      id: "A",
+      name: "2026 연말 · 2027 신년 운세 집중 리포트",
+      price: 9900,
+      pages: "8~10쪽"
+    },
+    B: {
+      id: "B",
+      name: "5대 고전 정통사주 39쪽 풀 리포트",
+      price: 24900,
+      pages: "39쪽"
+    }
+  },
+
+  // 입금 계좌
+  bank: {
+    bankName: "토스뱅크",
+    accountNumber: "1000-5089-9303",
+    accountHolder: "김하늘"
+  },
+
+  // 페이월 미리보기 설정 (2.4)
+  preview: {
+    freePages: 20,          // 1~freePages: 선명(page01.jpg ...) — 39쪽의 약 50%
+    totalPages: 39,         // freePages+1~totalPages: 블러 타일(thumb21.jpg ...)
+    imageBase: "assets/preview/"
+  },
+
+  delivery: {
+    etaText: "입금 확인 후 24시간 이내 발송(12월 중순~1월 초 접수 폭주 시 최대 48시간)."
+  },
+
+  // LIVE 접수 피드 + 마감 카운터 (WEB_SHOP_SPEC §9.4)
+  // enabled:false → 두 섹션 모두 숨김 / mode:"live" → 실제 접수 API(/api/feed)에서 채움(없으면 숨김)
+  // 성함은 '김○○' 마스킹 규칙 고정 — 원문·접수번호는 노출하지 않는다.
+  socialProof: {
+    enabled: true,
+    mode: "demo",             // "demo" | "live"
+    demoNote: "※ 예시 화면입니다. 실제 접수가 쌓이면 실제 현황으로 바뀝니다.",
+    feed: [
+      { nameMasked: "김○○", region: "서울", minutesAgo: 0, product: "B", status: "접수완료" },
+      { nameMasked: "이○○", region: "부산", minutesAgo: 3, product: "A", status: "접수완료" },
+      { nameMasked: "박○○", region: "경기", minutesAgo: 11, product: "B", status: "처리중" },
+      { nameMasked: "정○○", region: "대구", minutesAgo: 26, product: "B", status: "접수완료" },
+      { nameMasked: "최○○", region: "인천", minutesAgo: 48, product: "A", status: "접수완료" }
+    ],
+    capacity: { weekly: 20, taken: 15, label: "이번 주 남은 자리" }
+  },
+
+  // 문의처 자리 — 추후 입력
+  contact: {
+    kakaoUrl: "",
+    instagramUrl: "https://instagram.com/janwol.saju"
+  },
+
+  // 비워두면 같은 출처의 /api/apply 로 전송(PC 로컬 app.py).
+  // Google Apps Script 등 외부 엔드포인트를 쓰면 전체 URL과 "gas"를 지정.
+  formEndpoint: "",
+  endpointType: "" // "gas" | "app" | ""
+};
