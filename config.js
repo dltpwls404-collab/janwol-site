@@ -34,11 +34,9 @@ window.SAJU_CONFIG = {
     kakaoPayLink: ""
   },
 
-  // 페이월 미리보기 설정 (2.4)
+  // 39쪽 미리보기 — 화면은 web/index.html 의 확대 컷 카드(zoom-*.jpg)를 쓴다.
   preview: {
-    freePages: 20,          // 1~freePages: 선명(page01.jpg ...) — 39쪽의 약 50%
-    totalPages: 39,         // freePages+1~totalPages: 블러 타일(thumb21.jpg ...)
-    imageBase: "assets/preview/"
+    totalPages: 39          // 리포트 전체 쪽수(안내 문구용)
   },
 
   delivery: {

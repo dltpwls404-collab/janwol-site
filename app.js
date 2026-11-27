@@ -194,41 +194,14 @@
     }
   }
 
-  function buildPreviewGrids() {
-    var clear = document.getElementById("preview-clear");
-    var locked = document.getElementById("preview-locked");
-    if (!clear || !locked || !cfg.preview) return;
-    var base = cfg.preview.imageBase;
-    for (var p = 1; p <= cfg.preview.freePages; p++) {
-      var n = String(p).padStart(2, "0");
-      var tile = document.createElement("div");
-      tile.className = "preview-tile";
-      var img = document.createElement("img");
-      img.src = base + "page" + n + ".jpg";
-      img.alt = "리포트 " + p + "쪽 미리보기";
-      img.loading = "lazy";
-      img.draggable = false;
-      tile.appendChild(img);
-      tile.addEventListener("click", function (src, alt) {
-        return function () { openLightbox(src, alt); };
-      }(img.src, img.alt));
-      clear.appendChild(tile);
-    }
-    for (var q = cfg.preview.freePages + 1; q <= cfg.preview.totalPages; q++) {
-      var ln = String(q).padStart(2, "0");
-      var ltile = document.createElement("div");
-      ltile.className = "preview-tile locked-tile";
-      ltile.style.backgroundImage = "url('" + base + "thumb" + ln + ".jpg')";
-      ltile.setAttribute("aria-label", q + "쪽 — 전체 리포트에서 확인");
-      ltile.draggable = false;
-      var lock = document.createElement("span");
-      lock.className = "lock-icon";
-      lock.textContent = "🔒";
-      ltile.appendChild(lock);
-      ltile.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-      ltile.addEventListener("dragstart", function (e) { e.preventDefault(); });
-      locked.appendChild(ltile);
-    }
+  // 39쪽 미리보기는 확대 컷(정적 마크업)만 쓰고, 잠금 카드는 열리지 않는다.
+  function wireFeaturePreview() {
+    document.querySelectorAll(".feature-figure img").forEach(function (img) {
+      img.parentNode.classList.add("is-zoomable");
+      img.parentNode.addEventListener("click", function () {
+        openLightbox(img.src, img.alt);
+      });
+    });
   }
 
   function openLightbox(src, alt) {
@@ -714,7 +687,7 @@
     captureMeta();
     renderConfig();
     buildYearGrid();
-    buildPreviewGrids();
+    wireFeaturePreview();
     wireScrollCtas();
     wireLightbox();
     wireLeapCheckbox();

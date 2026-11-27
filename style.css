@@ -651,51 +651,132 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
 }
 
 /* =========================================================
-   39쪽 미리보기 / 페이월
+   39쪽 미리보기 — 확대 컷 + 잠금 카드
    ========================================================= */
 .preview { padding-top: 82px; }
-.preview-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.preview-tile {
-  position: relative;
-  border-radius: 6px;
-  overflow: hidden;
+
+.feature-list { display: grid; gap: 18px; }
+
+.feature-card {
   border: 1px solid var(--border);
-  background: var(--bg-2);
-  aspect-ratio: 1190 / 1684;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(24, 27, 33, 0.9) 0%, rgba(13, 15, 19, 0.9) 100%);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
 }
-.preview-tile img { width: 100%; height: 100%; object-fit: cover; }
-.preview-grid-clear .preview-tile { cursor: zoom-in; }
-.preview-grid-locked { margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
-.locked-tile {
-  background-size: cover;
-  background-position: center;
-  filter: blur(7px) grayscale(60%);
-  user-select: none;
-  -webkit-user-drag: none;
-  pointer-events: none;
+.feature-figure {
+  position: relative;
+  background: #f7f5ef;
+  padding: 10px;
+  cursor: zoom-in;
 }
-.locked-tile .lock-icon {
+.feature-figure::after {
+  content: "확대해서 보기";
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #6b6f76;
+  background: rgba(247, 245, 239, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.feature-figure img { width: 100%; height: auto; border-radius: 6px; }
+
+.feature-body { padding: 20px 18px 22px; }
+.feature-tag {
+  margin: 0 0 8px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+.feature-card h3 { font-size: 18px; margin: 0 0 10px; }
+.feature-body p { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.feature-caption { font-size: 11px !important; color: var(--text-faint) !important; margin-top: 12px !important; }
+
+/* 종이 위 본문 발췌 카드 */
+.feature-card-paper { background: #f7f5ef; border-color: rgba(0, 0, 0, 0.12); }
+.feature-card-paper .feature-tag { color: #8b8577; }
+.feature-card-paper h3 { color: #1d1b17; }
+.feature-card-paper .feature-body p { color: #4b4841; }
+.feature-card-paper .feature-caption { color: #8b8577 !important; }
+.feature-card-paper { padding: 6px; }
+
+.excerpt {
+  margin: 14px 0 4px;
+  padding: 18px 16px;
+  background: #fffdf7;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+.excerpt-label {
+  margin: 0 0 8px !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.12em;
+  color: #8b8577 !important;
+  border-left: 2px solid #b9b09c;
+  padding-left: 8px;
+}
+.excerpt-label + .excerpt-quote { margin-top: 0; }
+.excerpt-quote {
+  margin: 0 0 6px !important;
+  font-family: var(--font-serif);
+  font-size: 14.5px !important;
+  line-height: 1.85;
+  color: #24221d !important;
+}
+.excerpt-source {
+  margin: 0 0 18px !important;
+  text-align: right;
+  font-size: 10.5px !important;
+  color: #8b8577 !important;
+}
+.excerpt-body {
+  margin: 0 !important;
+  font-family: var(--font-serif);
+  font-size: 14.5px !important;
+  line-height: 1.9;
+  color: #24221d !important;
+}
+
+/* 잠금 카드 */
+.feature-locked-media { position: relative; background: #0b0c0f; }
+.feature-locked-media img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.55;
+  filter: grayscale(30%);
+}
+.feature-lock {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  filter: none;
-  pointer-events: none;
-  opacity: 0.85;
+  font-size: 26px;
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.8);
 }
-.preview-gate {
-  text-align: center;
-  margin: 30px 0;
-  padding: 26px 18px;
-  border: 1px dashed var(--border);
-  border-radius: 14px;
-  background: rgba(20, 23, 28, 0.7);
-  backdrop-filter: blur(4px);
+.feature-locked-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 14, 0.1) 0%, rgba(10, 11, 14, 0.92) 100%);
 }
-.gate-text { font-weight: 700; margin: 0 0 14px; font-family: var(--font-serif); font-size: 15px; }
-.gate-note { color: var(--text-dim); font-size: 11.5px; margin: 14px 0 0; }
+.feature-locked .btn { margin-top: 8px; }
+
+@media (min-width: 860px) {
+  .feature-figure { padding: 16px; }
+  .feature-body { padding: 24px 26px 26px; }
+  .excerpt { padding: 24px 22px; }
+  .excerpt-quote, .excerpt-body { font-size: 15.5px !important; }
+  .feature-locked-media img { max-height: 320px; }
+}
 
 /* =========================================================
    상품 비교
@@ -1018,15 +1099,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: #f2f3f5; }
   .why-table tbody td:nth-of-type(2)::before { content: "잔월 39쪽"; }
 
   .product-radio-card { flex-direction: column; gap: 4px; }
-  .prints { gap: 6px; }
-  .print figcaption { font-size: 9.5px; }
   .review-slot { min-height: 66px; font-size: 10px; }
   .pay-dl dt { width: 62px; }
 }
 
 @media (min-width: 640px) {
-  .preview-grid-clear { grid-template-columns: repeat(4, 1fr); }
-  .preview-grid-locked { grid-template-columns: repeat(6, 1fr); }
   .compare-grid { grid-template-columns: 1fr 1fr; }
   .how-grid { grid-template-columns: repeat(3, 1fr); }
   .qa-list { grid-template-columns: 1fr 1fr; }
