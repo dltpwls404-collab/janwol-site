@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   var cfg = window.SAJU_CONFIG;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function fmtPrice(n) { return Number(n).toLocaleString("ko-KR"); }
 
@@ -8,7 +9,9 @@
     return path.split(".").reduce(function (o, k) { return o && o[k]; }, cfg);
   }
 
-  // 인스타 DM 등 외부 유입 추적 — URL 파라미터를 세션에 저장해 뒀다가 폼 제출 때 meta로 함께 보낸다.
+  /* ---------------------------------------------------------
+     설정 반영 · 유입 추적
+     --------------------------------------------------------- */
   var META_KEYS = ["utm_source", "utm_medium", "utm_campaign", "ref"];
   function captureMeta() {
     var params = new URLSearchParams(location.search);
@@ -16,7 +19,7 @@
     if (hasAny) {
       var meta = {};
       META_KEYS.forEach(function (k) { meta[k] = params.get(k) || ""; });
-      try { sessionStorage.setItem("saju_meta", JSON.stringify(meta)); } catch (e) { /* 저장 불가 시 무시 */ }
+      try { sessionStorage.setItem("saju_meta", JSON.stringify(meta)); } catch (e) { /* 무시 */ }
     }
   }
   function readMeta() {
@@ -60,6 +63,122 @@
     }
   }
 
+  /* ---------------------------------------------------------
+     스크롤 배경 — 밤하늘 → 안개 → 슬레이트 → 비네트
+     --------------------------------------------------------- */
+  function initScrollFx() {
+    var root = document.documentElement;
+    var hero = document.querySelector(".hero");
+    var sections = Array.prototype.slice.call(document.querySelectorAll("[data-atmo]"));
+    var keys = [];
+    var last = {};
+    var ticking = false;
+
+    function measure() {
+      keys = sections.map(function (s) {
+        return {
+          a: s.getAttribute("data-atmo"),
+          y: s.offsetTop + s.offsetHeight / 2
+        };
+      });
+      keys.sort(function (p, q) { return p.y - q.y; });
+    }
+
+    function setVar(name, value) {
+      if (last[name] === value) return;
+      last[name] = value;
+      root.style.setProperty(name, value);
+    }
+
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      var y = window.pageYOffset || 0;
+      var max = Math.max((document.body.scrollHeight || 0) - vh, 1);
+      var center = y + vh * 0.5;
+
+      setVar("--scroll", (y / max).toFixed(4));
+
+      if (hero) {
+        var hp = Math.min(Math.max(y / (hero.offsetHeight * 0.85 || 1), 0), 1);
+        setVar("--hero-p", hp.toFixed(4));
+      }
+
+      if (!keys.length) return;
+      var w = { night: 0, mist: 0, slate: 0, vignette: 0 };
+      if (center <= keys[0].y) {
+        w[keys[0].a] = 1;
+      } else if (center >= keys[keys.length - 1].y) {
+        w[keys[keys.length - 1].a] = 1;
+      } else {
+        for (var i = 0; i < keys.length - 1; i++) {
+          if (center >= keys[i].y && center < keys[i + 1].y) {
+            var span = keys[i + 1].y - keys[i].y || 1;
+            var t = (center - keys[i].y) / span;
+            // 부드러운 보간
+            var e = t * t * (3 - 2 * t);
+            w[keys[i].a] += 1 - e;
+            w[keys[i + 1].a] += e;
+            break;
+          }
+        }
+      }
+      Object.keys(w).forEach(function (k) {
+        setVar("--w-" + k, Math.max(0, Math.min(1, w[k])).toFixed(3));
+      });
+    }
+
+    function onScroll() {
+      if (ticking || reduceMotion) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    measure();
+    if (!reduceMotion) {
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", function () {
+        measure();
+        last = {};
+        onScroll();
+      }, { passive: true });
+    }
+  }
+
+  /* ---------------------------------------------------------
+     스크롤 리빌
+     --------------------------------------------------------- */
+  function initReveal() {
+    var items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    if (!items.length) return;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+    // 같은 부모 안에서 순서대로 살짝씩 늦게 나타난다.
+    var counters = new Map();
+    items.forEach(function (el) {
+      var parent = el.parentNode;
+      var idx = counters.get(parent) || 0;
+      counters.set(parent, idx + 1);
+      el.style.transitionDelay = Math.min(idx * 90, 540) + "ms";
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------------------------------------------------------
+     페이지 구성
+     --------------------------------------------------------- */
   function buildYearGrid() {
     var grid = document.getElementById("year-grid");
     if (!grid) return;
@@ -78,6 +197,7 @@
   function buildPreviewGrids() {
     var clear = document.getElementById("preview-clear");
     var locked = document.getElementById("preview-locked");
+    if (!clear || !locked || !cfg.preview) return;
     var base = cfg.preview.imageBase;
     for (var p = 1; p <= cfg.preview.freePages; p++) {
       var n = String(p).padStart(2, "0");
@@ -134,14 +254,14 @@
         var product = el.getAttribute("data-product");
         if (product) selectProduct(product);
         var target = document.querySelector(hash);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       });
     });
     document.querySelectorAll("[data-select-product]").forEach(function (el) {
       el.addEventListener("click", function () {
         selectProduct(el.getAttribute("data-select-product"));
         var apply = document.querySelector("#apply");
-        if (apply) apply.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (apply) apply.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       });
     });
   }
@@ -150,6 +270,9 @@
     document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
     document.getElementById("lightbox").addEventListener("click", function (e) {
       if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
     });
   }
 
@@ -186,9 +309,9 @@
     dSel.appendChild(new Option("일", ""));
 
     function fillDays() {
-      var y = Number(ySel.value) || thisYear;
-      var m = Number(mSel.value) || 1;
-      var days = new Date(y, m, 0).getDate();
+      var yy = Number(ySel.value) || thisYear;
+      var mm = Number(mSel.value) || 1;
+      var days = new Date(yy, mm, 0).getDate();
       var prev = dSel.value;
       dSel.innerHTML = "";
       dSel.appendChild(new Option("일", ""));
@@ -248,6 +371,9 @@
     sync();
   }
 
+  /* ---------------------------------------------------------
+     LIVE 피드
+     --------------------------------------------------------- */
   function timeAgoLabel(minutes) {
     if (minutes === 0) return "방금";
     if (minutes < 60) return minutes + "분 전";
@@ -323,24 +449,9 @@
     });
   }
 
-  function wireFadeIn() {
-    var targets = document.querySelectorAll("main > section");
-    targets.forEach(function (el) { el.classList.add("fade-in"); });
-    if (!("IntersectionObserver" in window)) {
-      targets.forEach(function (el) { el.classList.add("is-visible"); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    targets.forEach(function (el) { io.observe(el); });
-  }
-
+  /* ---------------------------------------------------------
+     폼 검증
+     --------------------------------------------------------- */
   function fieldError(name, msg) {
     var el = document.querySelector('[data-error-for="' + name + '"]');
     if (el) el.textContent = msg || "";
@@ -400,31 +511,130 @@
     });
   }
 
-  function renderSuccess(data) {
-    var box = document.getElementById("apply-result");
-    var cfgBank = cfg.bank;
-    var product = cfg.products[data.product] || {};
+  /* ---------------------------------------------------------
+     결제 단계 — 계좌는 여기서 처음 보인다
+     --------------------------------------------------------- */
+  function copyText(text, btn) {
+    function done() {
+      if (!btn) return;
+      var original = btn.textContent;
+      btn.textContent = "복사됨";
+      btn.classList.add("is-done");
+      setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove("is-done");
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(text); done(); });
+    } else {
+      legacyCopy(text);
+      done();
+    }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) { /* 무시 */ }
+  }
+
+  function openPaymentStep(payload, data, previewOnly) {
+    var box = document.getElementById("pay-step");
+    var form = document.getElementById("apply-form");
+    var bank = cfg.bank || {};
+    var product = cfg.products[payload.product] || {};
+    var orderId = data && data.order_id ? String(data.order_id) : "";
+    var depositor = payload.depositor || (data && data.depositor) || "";
+    var account = [bank.bankName, bank.accountNumber].filter(Boolean).join(" ");
+
+    var html = "";
+    html += '<p class="pay-kicker">PAYMENT</p>';
+    html += "<h3>입금 안내</h3>";
+    html += '<p class="pay-lead">아래 계좌로 입금해 주세요. 입금자명이 신청서와 다르면 확인이 늦어질 수 있습니다.</p>';
+
+    html += '<div class="pay-amount"><span>입금 금액</span><strong>';
+    html += fmtPrice(product.price || 0) + "원";
+    html += "</strong></div>";
+
+    html += '<dl class="pay-dl">';
+    html += "<div><dt>상품</dt><dd>" + escapeHtml(product.name || payload.product) + "</dd></div>";
+    html += "<div><dt>은행</dt><dd>" + escapeHtml(bank.bankName || "") + "</dd></div>";
+    html += '<div><dt>계좌번호</dt><dd><b>' + escapeHtml(bank.accountNumber || "") +
+            '</b><button type="button" class="copy-btn" id="copy-account" data-account="' +
+            escapeHtml(bank.accountNumber || "") + '">계좌번호 복사</button></dd></div>';
+    html += "<div><dt>예금주</dt><dd>" + escapeHtml(bank.accountHolder || "") + "</dd></div>";
+    html += "<div><dt>입금자명</dt><dd>" + escapeHtml(depositor) + "</dd></div>";
+    if (orderId) {
+      html += "<div><dt>접수번호</dt><dd>" + escapeHtml(orderId) + "</dd></div>";
+    }
+    html += "</dl>";
+
+    var links = "";
+    if (bank.tossLink) {
+      links += '<a class="btn btn-outline" href="' + escapeHtml(bank.tossLink) +
+               '" target="_blank" rel="noopener">토스로 송금하기</a>';
+    }
+    if (bank.kakaoPayLink) {
+      links += '<a class="btn btn-outline" href="' + escapeHtml(bank.kakaoPayLink) +
+               '" target="_blank" rel="noopener">카카오페이로 송금하기</a>';
+    }
+    if (links) {
+      html += '<div class="pay-links">' + links + "</div>";
+      html += '<p class="pay-note">송금 링크가 열리지 않으면 위 계좌번호로 직접 이체해 주세요.</p>';
+    }
+
+    html += '<p class="pay-note"><strong>입금 확인 후 ' +
+            escapeHtml(cfg.delivery && cfg.delivery.etaText ? cfg.delivery.etaText : "24시간 이내") +
+            "</strong></p>";
+    html += '<p class="pay-note">입금 후 인스타 DM(<a href="' +
+            escapeHtml((cfg.contact && cfg.contact.instagramUrl) || "https://instagram.com/janwol.saju") +
+            '" target="_blank" rel="noopener">' + escapeHtml(instagramHandle() || "@janwol.saju") +
+            "</a>)으로 <strong>입금자명</strong>을 보내주시면 순서대로 확인합니다.</p>";
+    if (previewOnly) {
+      html += '<p class="pay-note">※ 접수 자동 연결 전이라 위 DM으로 알려주시면 확인 후 발송됩니다.</p>';
+    }
+    html += '<button type="button" class="pay-again" id="pay-again">신청서 수정하기</button>';
+
+    box.innerHTML = html;
     box.hidden = false;
-    box.classList.remove("is-error");
-    box.innerHTML =
-      "<h3>신청이 접수되었습니다</h3>" +
-      "<dl>" +
-      "<div><dt>접수번호</dt><dd>" + escapeHtml(data.order_id || "-") + "</dd></div>" +
-      "<div><dt>상품</dt><dd>" + escapeHtml(product.name || data.product) + "</dd></div>" +
-      "<div><dt>금액</dt><dd>" + fmtPrice(product.price || 0) + "원</dd></div>" +
-      "<div><dt>입금계좌</dt><dd>" + escapeHtml(cfgBank.bankName + " " + cfgBank.accountNumber + " (" + cfgBank.accountHolder + ")") + "</dd></div>" +
-      "<div><dt>입금자명</dt><dd>" + escapeHtml(data.depositor || "") + "</dd></div>" +
-      "<div><dt>발송 예정</dt><dd>" + escapeHtml(cfg.delivery.etaText) + "</dd></div>" +
-      "</dl>";
-    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    box.setAttribute("data-preview", previewOnly ? "1" : "0");
+
+    var copyBtn = document.getElementById("copy-account");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        copyText(copyBtn.getAttribute("data-account") || "", copyBtn);
+      });
+    }
+    var again = document.getElementById("pay-again");
+    if (again) {
+      again.addEventListener("click", function () {
+        box.hidden = true;
+        if (form) {
+          form.hidden = false;
+          form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
+      });
+    }
+
+    if (form) form.hidden = true;
+    box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
   function renderFailure(msg) {
     var box = document.getElementById("apply-result");
+    if (!box) return;
     box.hidden = false;
     box.classList.add("is-error");
     box.innerHTML = "<h3>신청에 실패했습니다</h3><p>" + escapeHtml(msg || "잠시 후 다시 시도해 주세요.") + "</p>";
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
   }
 
   function setSubmitting(isSubmitting) {
@@ -433,30 +643,35 @@
     btn.querySelector(".btn-spinner").hidden = !isSubmitting;
   }
 
-  function resetForm(form) {
-    form.reset();
-    document.getElementById("time-exact").hidden = true;
-    document.getElementById("birth_time").disabled = true;
-    var note = document.getElementById("note");
-    var count = document.getElementById("note-count");
-    if (note && count) count.textContent = "0";
-    document.getElementById("leap-wrap").hidden = true;
-    document.getElementById("leap").disabled = true;
-  }
-
+  /* ---------------------------------------------------------
+     폼 전송 → 결제 단계
+     --------------------------------------------------------- */
   function wireForm() {
     var form = document.getElementById("apply-form");
     var submitting = false;
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (submitting) return;
-      if (!validate(form)) return;
+      if (!validate(form)) {
+        var firstError = form.querySelector(".field-error:not(:empty)");
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        }
+        return;
+      }
+
+      var payload = buildPayload(form);
+      var endpoint = cfg.formEndpoint || "";
+
+      // 엔드포인트가 없으면(정적 미리보기) 곧바로 결제 단계로 — 화면 확인용
+      if (!endpoint) {
+        openPaymentStep(payload, {}, true);
+        return;
+      }
 
       submitting = true;
       setSubmitting(true);
-      var payload = buildPayload(form);
-      var endpoint = cfg.formEndpoint || "/api/apply";
-
       var done = function () { submitting = false; setSubmitting(false); };
 
       if (cfg.endpointType === "gas") {
@@ -467,8 +682,7 @@
           body: JSON.stringify(payload)
         }).then(function () {
           done();
-          renderSuccess(Object.assign({ order_id: "" }, payload));
-          resetForm(form);
+          openPaymentStep(payload, {}, false);
         }).catch(function () {
           done();
           fieldError("_form", "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.");
@@ -485,8 +699,7 @@
       }).then(function (result) {
         done();
         if (result.ok) {
-          renderSuccess(Object.assign({ depositor: payload.depositor }, result.data));
-          resetForm(form);
+          openPaymentStep(payload, result.data, false);
         } else {
           renderFailure(result.data && result.data.error);
         }
@@ -509,7 +722,8 @@
     wireTimeMode();
     wireNoteCounter();
     renderSocialProof();
-    wireFadeIn();
+    initScrollFx();
+    initReveal();
     wireForm();
   });
 })();
