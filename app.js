@@ -637,11 +637,16 @@
       var payload = buildPayload(form);
       var endpoint = cfg.formEndpoint || "";
 
-      // 엔드포인트가 없으면(정적 미리보기) 곧바로 결제 단계로 — 화면 확인용
-      if (!endpoint) {
+      // PC 로컬 app.py 가 직접 서빙하는 경우(127.0.0.1/localhost)에는 같은 출처 /api/apply 로 접수한다.
+      var localHost = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname || "");
+      var useSameOriginApi = !endpoint && location.protocol.indexOf("http") === 0 && localHost;
+
+      // 엔드포인트도 없고 로컬 앱도 아니면(정적 호스팅) 곧바로 결제 단계로 — 화면 확인용
+      if (!endpoint && !useSameOriginApi) {
         openPaymentStep(payload, {}, true);
         return;
       }
+      if (!endpoint) endpoint = "/api/apply";
 
       submitting = true;
       setSubmitting(true);
