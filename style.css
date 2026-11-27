@@ -16,9 +16,9 @@
   --text-faint: #6d747f;
   --border: rgba(170, 176, 186, 0.26);
   --border-soft: rgba(170, 176, 186, 0.14);
-  --font-serif: "Nanum Myeongjo", "Noto Serif KR", "Gowun Batang", serif;
+  --font-serif: "Nanum Myeongjo", "Noto Serif KR", Batang, "바탕", "AppleMyungjo", "Gowun Batang", serif;
   --font-sans: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-gungsuh: "Gungsuh", "궁서", "궁서체", "Song Myung", "Gowun Batang", "Nanum Myeongjo", serif;
+  --font-gungsuh: "Gungsuh", "궁서", "궁서체", "Song Myung", "AppleMyungjo", Batang, "바탕", "Nanum Myeongjo", "Gowun Batang", serif;
   --scroll: 0;
   --hero-p: 0;
   --w-night: 1;
@@ -51,6 +51,7 @@ main > section, .hero {
   padding: 64px 20px;
   max-width: 920px;
   margin: 0 auto;
+  scroll-margin-top: 56px;
 }
 main > section { position: relative; }
 
@@ -253,7 +254,17 @@ main > section { position: relative; }
   inset: 0;
   background:
     radial-gradient(58% 46% at 50% 44%, rgba(6, 7, 9, 0.42) 0%, rgba(6, 7, 9, 0.10) 55%, rgba(6, 7, 9, 0) 78%),
-    linear-gradient(180deg, rgba(7, 8, 10, 0.72) 0%, rgba(7, 8, 10, 0.14) 34%, rgba(9, 10, 13, 0.82) 88%, var(--bg) 100%);
+    linear-gradient(180deg, rgba(7, 8, 10, 0.72) 0%, rgba(7, 8, 10, 0.12) 30%,
+                    rgba(9, 10, 13, 0.5) 58%, rgba(10, 11, 14, 0.94) 84%, var(--bg) 100%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(10, 11, 14, 0) 0%, var(--bg) 92%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hero-inner {
@@ -653,7 +664,7 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
 /* =========================================================
    39쪽 미리보기 — 확대 컷 + 잠금 카드
    ========================================================= */
-.preview { padding-top: 82px; }
+.preview { padding-top: 46px; }
 
 .feature-list { display: grid; gap: 18px; }
 
@@ -750,8 +761,8 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
   max-height: 260px;
   object-fit: cover;
   object-position: top center;
-  opacity: 0.55;
-  filter: grayscale(30%);
+  opacity: 0.72;
+  filter: grayscale(24%);
 }
 .feature-lock {
   position: absolute;
@@ -766,7 +777,7 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 11, 14, 0.1) 0%, rgba(10, 11, 14, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(10, 11, 14, 0.05) 0%, rgba(10, 11, 14, 0.55) 55%, rgba(10, 11, 14, 0.9) 100%);
 }
 .feature-locked .btn { margin-top: 8px; }
 

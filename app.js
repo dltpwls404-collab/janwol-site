@@ -564,8 +564,8 @@
       html += '<p class="pay-note">송금 링크가 열리지 않으면 위 계좌번호로 직접 이체해 주세요.</p>';
     }
 
-    html += '<p class="pay-note"><strong>입금 확인 후 ' +
-            escapeHtml(cfg.delivery && cfg.delivery.etaText ? cfg.delivery.etaText : "24시간 이내") +
+    html += '<p class="pay-note"><strong>' +
+            escapeHtml((cfg.delivery && cfg.delivery.etaText) || "입금 확인 후 24시간 이내 발송") +
             "</strong></p>";
     html += '<p class="pay-note">입금 후 인스타 DM(<a href="' +
             escapeHtml((cfg.contact && cfg.contact.instagramUrl) || "https://instagram.com/janwol.saju") +
