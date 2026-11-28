@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://dltpwls404-collab.github.io/janwol-site/sitemap.xml
