@@ -202,6 +202,18 @@
         openLightbox(img.src, img.alt);
       });
     });
+    // 후기 이미지(#reviews)도 눌러서 크게 본다 — 키보드(Enter/Space)도 열린다.
+    document.querySelectorAll(".review-item img").forEach(function (img) {
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.addEventListener("click", function () { openLightbox(img.src, img.alt); });
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(img.src, img.alt);
+        }
+      });
+    });
   }
 
   function openLightbox(src, alt) {
