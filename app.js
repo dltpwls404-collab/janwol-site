@@ -572,7 +572,7 @@
             '" target="_blank" rel="noopener">' + escapeHtml(instagramHandle() || "@janwol.saju") +
             "</a>)으로 <strong>입금자명</strong>을 보내주시면 순서대로 확인합니다.</p>";
     if (previewOnly) {
-      html += '<p class="pay-note">※ 접수 자동 연결 전이라 위 DM으로 알려주시면 확인 후 발송됩니다.</p>';
+      html += '<p class="pay-note">※ 신청 내용은 인스타 DM으로도 함께 받고 있습니다. 위 DM으로 성함과 입금자명을 보내주시면 확인 후 순서대로 발송됩니다.</p>';
     }
     html += '<button type="button" class="pay-again" id="pay-again">신청서 수정하기</button>';
 
