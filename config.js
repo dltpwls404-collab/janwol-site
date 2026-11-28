@@ -40,7 +40,7 @@ window.SAJU_CONFIG = {
   },
 
   delivery: {
-    etaText: "입금 확인 후 24시간 이내 발송(12월 중순~1월 초 접수 폭주 시 최대 48시간)."
+    etaText: "입금 확인 후 평균 24시간, 접수 집중 시 최대 48시간 이내 발송."
   },
 
   // LIVE 접수 피드 + 마감 카운터 (WEB_SHOP_SPEC §9.4)

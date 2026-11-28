@@ -422,7 +422,16 @@
   function fetchLiveFeed() {
     var section = document.getElementById("live");
     var base = cfg.formEndpoint || "";
-    var url = base ? base.replace(/\/+$/, "") + "/feed" : "/api/feed";
+    var url;
+    if (!base) {
+      url = "/api/feed";
+    } else if (cfg.endpointType === "gas") {
+      // Code.gs의 doGet은 경로가 아니라 쿼리파라미터로 액션을 구분한다(?action=feed).
+      var sep = base.indexOf("?") === -1 ? "?" : "&";
+      url = base + sep + "action=feed";
+    } else {
+      url = base.replace(/\/+$/, "") + "/feed";
+    }
     fetch(url, { cache: "no-store" }).then(function (res) {
       return res.json();
     }).then(function (data) {
@@ -577,7 +586,7 @@
     }
 
     html += '<p class="pay-note"><strong>' +
-            escapeHtml((cfg.delivery && cfg.delivery.etaText) || "입금 확인 후 24시간 이내 발송") +
+            escapeHtml((cfg.delivery && cfg.delivery.etaText) || "입금 확인 후 평균 24시간, 접수 집중 시 최대 48시간 이내 발송") +
             "</strong></p>";
     html += '<p class="pay-note">입금 후 인스타 DM(<a href="' +
             escapeHtml((cfg.contact && cfg.contact.instagramUrl) || "https://instagram.com/janwol.saju") +
