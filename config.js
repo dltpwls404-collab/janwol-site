@@ -68,6 +68,6 @@ window.SAJU_CONFIG = {
 
   // 비워두면 같은 출처의 /api/apply 로 전송(PC 로컬 app.py).
   // Google Apps Script 등 외부 엔드포인트를 쓰면 전체 URL과 "gas"를 지정.
-  formEndpoint: "",
-  endpointType: "" // "gas" | "app" | ""
+  formEndpoint: "https://script.google.com/macros/s/AKfycbyMPO2xngpmCvzGWOB_8JFs_B7k_7j-0Fbrg5oD1i1QVRxI4JqdDKJgkRq4qB5MSXp8yQ/exec",
+  endpointType: "gas" // "gas" | "app" | ""
 };
