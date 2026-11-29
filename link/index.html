@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0e">
+<title>잔월 | 정통사주 리포트 · 링크</title>
+<meta name="description" content="잔월 — 2027 신년운세 · 5대 고전 정통사주. 정밀 사주 리포트 신청과 카카오톡 채널 1:1 문의.">
+<link rel="canonical" href="https://dltpwls404-collab.github.io/janwol-site/link/">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="잔월 | 2027 신년운세 · 정통사주">
+<meta property="og:description" content="전문 명리학자가 원국을 직접 세우고 정통 명리로 풀이합니다. 단품 9,900원 · 종합 39쪽 24,900원.">
+<meta property="og:url" content="https://dltpwls404-collab.github.io/janwol-site/link/">
+<meta property="og:image" content="https://dltpwls404-collab.github.io/janwol-site/assets/hero-moon.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0e'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f2f3f5' font-family='serif'%3E%E6%9C%88%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0e;
+    --text:#f2f3f5;
+    --text-dim:#9aa1ac;
+    --text-faint:#6d747f;
+    --border:rgba(170,176,186,.26);
+    --border-soft:rgba(170,176,186,.13);
+    --font-gungsuh:"Gungsuh","궁서","궁서체","Song Myung","AppleMyungjo",Batang,"바탕","Nanum Myeongjo","Gowun Batang",serif;
+    --font-serif:"Nanum Myeongjo","Noto Serif KR",Batang,"바탕","AppleMyungjo","Gowun Batang",serif;
+    --font-sans:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;}
+  body{
+    min-height:100svh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    justify-content:center;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* 밤하늘 · 달빛 */
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .sky::before{
+    content:"";position:absolute;inset:-20% -20% auto;height:120%;
+    background:
+      radial-gradient(58% 42% at 50% 0%, rgba(226,231,238,.16) 0%, rgba(226,231,238,.05) 38%, rgba(10,11,14,0) 72%),
+      radial-gradient(120% 80% at 50% 110%, rgba(120,128,140,.10) 0%, rgba(10,11,14,0) 55%),
+      linear-gradient(180deg,#101218 0%,#0c0e12 46%,#0a0b0e 100%);
+  }
+  .moon{
+    position:absolute;top:-92px;left:50%;transform:translateX(-50%);
+    width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle at 50% 55%, #f4f6f9 0%, #e6e9ee 52%, #cfd4db 74%, rgba(207,212,219,0) 76%);
+    opacity:.16;filter:blur(.4px);
+  }
+  .moon-glow{
+    position:absolute;top:-150px;left:50%;transform:translateX(-50%);
+    width:560px;height:420px;border-radius:50%;
+    background:radial-gradient(circle, rgba(233,238,245,.13) 0%, rgba(233,238,245,.04) 45%, rgba(233,238,245,0) 70%);
+  }
+  .stars{position:absolute;inset:0;opacity:.5;}
+  .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#e8ecf2;opacity:.55;}
+  .stars i:nth-child(1){top:12%;left:16%}
+  .stars i:nth-child(2){top:20%;left:78%;width:1px;height:1px;opacity:.4}
+  .stars i:nth-child(3){top:8%;left:46%;width:1px;height:1px;opacity:.35}
+  .stars i:nth-child(4){top:31%;left:9%;width:1px;height:1px;opacity:.3}
+  .stars i:nth-child(5){top:26%;left:88%;width:1px;height:1px;opacity:.3}
+  .stars i:nth-child(6){top:6%;left:66%;width:1px;height:1px;opacity:.25}
+
+  main{
+    position:relative;z-index:1;
+    width:100%;max-width:430px;
+    padding:calc(58px + env(safe-area-inset-top)) 22px calc(34px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;
+  }
+
+  /* 브랜드 */
+  .mark{
+    width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-serif);font-size:21px;color:var(--text);
+    letter-spacing:0;background:rgba(242,243,245,.03);
+    box-shadow:0 0 26px rgba(233,238,245,.10) inset;
+  }
+  h1{
+    margin:20px 0 0;
+    font-family:var(--font-gungsuh);
+    font-size:40px;font-weight:400;letter-spacing:.34em;
+    text-indent:.34em; /* letter-spacing 보정 */
+    line-height:1.1;
+    text-shadow:0 0 30px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.14);
+  }
+  .roman{
+    margin:12px 0 0;font-size:9.5px;letter-spacing:.56em;text-indent:.56em;
+    color:rgba(226,230,236,.55);text-transform:uppercase;
+  }
+  .tagline{
+    margin:18px 0 0;font-family:var(--font-serif);font-size:13.5px;
+    color:var(--text-dim);letter-spacing:.06em;
+  }
+  .copy{
+    margin:26px 0 0;font-family:var(--font-serif);font-size:15px;
+    line-height:1.95;color:#dfe3e9;text-align:center;letter-spacing:.01em;
+  }
+  .rule{
+    width:26px;height:1px;background:var(--border);margin:26px 0 0;
+  }
+
+  /* 버튼 */
+  .links{
+    width:100%;margin:26px 0 0;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .card{
+    display:flex;align-items:center;gap:14px;
+    width:100%;padding:16px 18px;min-height:62px;
+    border-radius:14px;text-decoration:none;
+    border:1px solid var(--border);
+    background:rgba(20,22,27,.62);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:transform .18s ease,background-color .18s ease,border-color .18s ease;
+  }
+  .card:active{transform:scale(.985);}
+  .card .txt{flex:1;min-width:0;text-align:left;}
+  .card .label{
+    display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em;
+    color:var(--text);
+  }
+  .card .sub{
+    display:block;margin-top:3px;font-size:12px;color:var(--text-faint);
+    letter-spacing:.01em;font-family:var(--font-serif);
+  }
+  .card .ico{
+    flex:0 0 auto;width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+    color:var(--text-dim);
+  }
+  .card .ico svg{width:18px;height:18px;display:block;}
+  .card .arrow{
+    flex:0 0 auto;font-size:13px;color:var(--text-faint);margin-left:2px;
+  }
+  .card.primary{
+    background:var(--text);border-color:var(--text);
+  }
+  .card.primary .label{color:#0a0b0e;}
+  .card.primary .sub{color:rgba(10,11,14,.62);}
+  .card.primary .arrow{color:rgba(10,11,14,.5);}
+  .card.primary .ico{color:#0a0b0e;}
+
+  footer{
+    margin:30px 0 0;text-align:center;
+    font-size:11px;color:var(--text-faint);letter-spacing:.08em;
+    font-family:var(--font-serif);
+  }
+  footer a{color:var(--text-faint);text-decoration:none;border-bottom:1px solid rgba(109,116,127,.35);padding-bottom:1px;}
+
+  @media (max-width:360px){
+    h1{font-size:34px}
+    .card .label{font-size:14.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="moon-glow"></div>
+  <div class="moon"></div>
+  <div class="stars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<main>
+  <div class="mark" aria-hidden="true">月</div>
+  <h1>잔월</h1>
+  <p class="roman">Janwol</p>
+  <p class="tagline">2027 신년운세 · 5대 고전 정통사주</p>
+
+  <p class="copy">전문 명리학자가 원국을 직접 세우고<br>정통 명리로 풀이해 씁니다</p>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <nav class="links" aria-label="잔월 링크">
+    <a class="card primary" href="../">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9l1.5 3.5H18.5A1.5 1.5 0 0 1 20 9v9.5A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 13h8"/></svg>
+      </span>
+      <span class="txt">
+        <span class="label">정밀 사주 리포트 신청하기</span>
+        <span class="sub">단품 9,900원 · 종합 39쪽 24,900원</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="card" href="https://pf.kakao.com/_zgleX" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.4c0 4.1-4.03 7.4-9 7.4-1.02 0-2-.14-2.9-.4L4 20l1.1-3.06C3.8 15.73 3 13.65 3 11.4 3 7.3 7.03 4 12 4s9 3.3 9 7.4z"/></svg>
+      </span>
+      <span class="txt">
+        <span class="label">카카오톡 채널 1:1 문의</span>
+        <span class="sub">잔월 채널로 바로 연결</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+  </nav>
+
+  <footer>
+    <a href="https://www.instagram.com/janwol.saju/" target="_blank" rel="noopener">@janwol.saju</a>
+  </footer>
+</main>
+
+</body>
+</html>
