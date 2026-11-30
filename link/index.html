@@ -152,6 +152,14 @@
   .card.primary .sub{color:rgba(10,11,14,.62);}
   .card.primary .arrow{color:rgba(10,11,14,.5);}
   .card.primary .ico{color:#0a0b0e;}
+  .card.free{
+    border-color:rgba(226,231,238,.44);
+    background:linear-gradient(180deg,rgba(242,243,245,.09),rgba(242,243,245,.03));
+    box-shadow:0 0 30px rgba(233,238,245,.07) inset;
+  }
+  .card.free .label{color:var(--text);}
+  .card.free .sub{color:var(--text-dim);}
+  .card.free .ico{color:var(--text);}
 
   footer{
     margin:30px 0 0;text-align:center;
@@ -188,6 +196,17 @@
   <div class="rule" aria-hidden="true"></div>
 
   <nav class="links" aria-label="잔월 링크">
+    <a class="card free" href="../preview/">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 1 0 4.4 16.4A7.2 7.2 0 0 1 12 3.2z"/><path d="M17.6 4.4l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg>
+      </span>
+      <span class="txt">
+        <span class="label">무료 맛보기 · 내 띠와 기운</span>
+        <span class="sub">이름·생년월일만 넣으면 바로 · 결제 없음</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
     <a class="card" href="../sample/janwol-sample-3p.pdf" target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5z"/><path d="M14 3v4.5h4.5"/><path d="M8.5 12.5h7M8.5 16h4.5"/></svg>
