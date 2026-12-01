@@ -386,6 +386,60 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
 }
 
 /* =========================================================
+   STORY — 대운이 바뀌기 직전 (징조 훅)
+   ========================================================= */
+.story { padding-top: 74px; }
+
+.story-hook {
+  max-width: 680px;
+  margin: 0 auto 30px;
+  padding: 0 6px 26px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  font-weight: 400;
+  line-height: 1.78;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.story-block {
+  max-width: 680px;
+  margin: 0 auto 12px;
+  padding: 20px 20px 20px 22px;
+  border: 1px solid var(--border-soft);
+  border-left: 2px solid var(--border);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(180deg, rgba(24, 27, 33, 0.78) 0%, rgba(15, 17, 21, 0.78) 100%);
+  backdrop-filter: blur(3px);
+}
+.story-h {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.56;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+.story-p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.88;
+  color: var(--text-dim);
+}
+.story-p strong { color: var(--text); }
+.story-note {
+  max-width: 680px;
+  margin: 18px auto 0;
+  font-size: 11.5px;
+  line-height: 1.72;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* =========================================================
    WHY JANWOL
    ========================================================= */
 .why { padding-top: 72px; }
@@ -1152,6 +1206,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: #f2f3f5; }
   }
   .why-table tbody td:nth-of-type(1)::before { content: "생년월일만 입력한 경우"; }
   .why-table tbody td:nth-of-type(2)::before { content: "잔월 39쪽"; }
+
+  .story-hook { font-size: 16px; padding: 0 2px 22px; }
+  .story-block { padding: 17px 16px 17px 17px; }
+  .story-h { font-size: 14.5px; }
+  .story-p { font-size: 12.6px; }
 
   .product-radio-card { flex-direction: column; gap: 4px; }
   .pay-dl dt { width: 62px; }
