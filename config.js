@@ -60,9 +60,9 @@ window.SAJU_CONFIG = {
     capacity: { weekly: 20, taken: 15, label: "이번 주 남은 자리" }
   },
 
-  // 문의처 자리 — 추후 입력
+  // 문의처 — /link/ 페이지와 동일한 카카오톡 채널
   contact: {
-    kakaoUrl: "",
+    kakaoUrl: "https://pf.kakao.com/_zgleX",
     instagramUrl: "https://instagram.com/janwol.saju"
   },
 

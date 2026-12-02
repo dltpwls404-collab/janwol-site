@@ -588,12 +588,9 @@
     html += '<p class="pay-note"><strong>' +
             escapeHtml((cfg.delivery && cfg.delivery.etaText) || "입금 확인 후 평균 24시간, 접수 집중 시 최대 48시간 이내 발송") +
             "</strong></p>";
-    html += '<p class="pay-note">입금 후 인스타 DM(<a href="' +
-            escapeHtml((cfg.contact && cfg.contact.instagramUrl) || "https://instagram.com/janwol.saju") +
-            '" target="_blank" rel="noopener">' + escapeHtml(instagramHandle() || "@janwol.saju") +
-            "</a>)으로 <strong>입금자명</strong>을 보내주시면 순서대로 확인합니다.</p>";
+    html += '<p class="pay-note"><strong>입금 확인은 자동으로 진행됩니다.</strong> 별도 DM을 보내지 않으셔도 됩니다.</p>';
     if (previewOnly) {
-      html += '<p class="pay-note">※ 신청 내용은 인스타 DM으로도 함께 받고 있습니다. 위 DM으로 성함과 입금자명을 보내주시면 확인 후 순서대로 발송됩니다.</p>';
+      html += '<p class="pay-note">※ 미리보기 화면입니다. 실제 신청에서는 입금 확인이 자동으로 처리되며, DM을 보내지 않으셔도 됩니다.</p>';
     }
     html += '<button type="button" class="pay-again" id="pay-again">신청서 수정하기</button>';
 
