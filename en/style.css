@@ -258,7 +258,7 @@ table.compare td.hi { color: var(--ink); }
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .sample-card:hover { border-color: var(--line); transform: translateY(-2px); }
-.sample-card img { aspect-ratio: 1200 / 1699; object-fit: cover; width: 100%; }
+.sample-card img { aspect-ratio: 1200 / 1699; height: auto; object-fit: cover; width: 100%; }
 .sample-card figcaption { padding: 14px 16px 18px; }
 .sample-card b {
   display: block;
