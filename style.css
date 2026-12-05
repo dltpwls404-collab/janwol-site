@@ -758,6 +758,82 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
 }
 
 /* =========================================================
+   검증 근거 + 후기 모집 (#reviews)
+   ========================================================= */
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.proof-card {
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, rgba(24, 27, 33, 0.82) 0%, rgba(16, 18, 22, 0.82) 100%);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  backdrop-filter: blur(3px);
+}
+.proof-no {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+.proof-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.proof-card p { margin: 0; font-size: 12.3px; line-height: 1.72; color: var(--text-dim); }
+.proof-more {
+  margin: 16px 0 0;
+  font-size: 12.3px;
+  color: var(--text-dim);
+  text-align: center;
+}
+.proof-more strong { color: var(--text); font-weight: 700; }
+
+.reviews-invite {
+  margin-top: 26px;
+  padding: 22px 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(28, 31, 38, 0.9) 0%, rgba(14, 16, 20, 0.9) 100%);
+  backdrop-filter: blur(3px);
+  text-align: center;
+}
+.reviews-invite h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--accent);
+}
+.reviews-invite p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--text-dim);
+}
+.reviews-invite .btn { margin-bottom: 12px; }
+.reviews-invite .reviews-invite-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--text-faint);
+}
+
+@media (min-width: 720px) {
+  .proof-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+}
+
+/* =========================================================
    39쪽 미리보기 — 확대 컷 + 잠금 카드
    ========================================================= */
 .preview { padding-top: 46px; }
