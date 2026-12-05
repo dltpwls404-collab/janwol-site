@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>mobile check</title>
+<style>
+  html, body { margin: 0; background: #0a0b0e; }
+  iframe { display: block; width: 390px; height: 1500px; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="f" src="./index.html" title="mobile check"></iframe>
+<script>
+  var f = document.getElementById("f");
+  f.addEventListener("load", function () {
+    setTimeout(function () {
+      try {
+        var w = f.contentWindow, d = f.contentDocument;
+        var el = d.getElementById("reviews");
+        if (!el) return;
+        var top = el.getBoundingClientRect().top + w.scrollY;
+        w.scrollTo(0, Math.max(0, top - 12));
+      } catch (e) {}
+    }, 500);
+  });
+</script>
+</body>
+</html>
