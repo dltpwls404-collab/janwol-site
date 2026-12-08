@@ -228,6 +228,14 @@
   function selectProduct(id) {
     var radio = document.querySelector('input[name="product"][value="' + id + '"]');
     if (radio) radio.checked = true;
+    // 유입 추적: 섹션 CTA로 상품을 고른 경우 (radio change 이벤트는 여기서 발생하지 않는다)
+    if (radio && window.janwolTrack) {
+      window.janwolTrack("select_product", {
+        product: id,
+        value: (cfg.products[id] && cfg.products[id].price) || "",
+        extra: "cta"
+      });
+    }
   }
 
   function wireScrollCtas() {
@@ -602,6 +610,12 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
         copyText(copyBtn.getAttribute("data-account") || "", copyBtn);
+        if (window.janwolTrack) {
+          window.janwolTrack("copy_account", {
+            product: payload.product,
+            value: product.price || ""
+          });
+        }
       });
     }
     var again = document.getElementById("pay-again");
@@ -641,6 +655,19 @@
     var form = document.getElementById("apply-form");
     var submitting = false;
 
+    // 유입 추적: 신청서에서 상품(단품/종합)을 직접 고른 경우
+    form.querySelectorAll('input[name="product"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        if (window.janwolTrack) {
+          window.janwolTrack("select_product", {
+            product: r.value,
+            value: (cfg.products[r.value] && cfg.products[r.value].price) || "",
+            extra: "radio"
+          });
+        }
+      });
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (submitting) return;
@@ -653,6 +680,12 @@
       }
 
       var payload = buildPayload(form);
+      if (window.janwolTrack) {
+        window.janwolTrack("submit_order", {
+          product: payload.product,
+          value: (cfg.products[payload.product] && cfg.products[payload.product].price) || ""
+        });
+      }
       var endpoint = cfg.formEndpoint || "";
 
       // PC 로컬 app.py 가 직접 서빙하는 경우(127.0.0.1/localhost)에는 같은 출처 /api/apply 로 접수한다.

@@ -1,0 +1,315 @@
+/* 잔월 퍼널 추적 — 0원 자체 로깅 + GA4 / Meta 픽셀 슬롯
+ * ---------------------------------------------------------------------------
+ * janwol.pages.dev 의 /, /preview/, /link/ 에서 페이지뷰와 핵심 버튼 클릭을
+ * UTM(source·medium·campaign·content·term)·리퍼러·세션ID와 함께 구글 시트
+ * '잔월 퍼널 로그'의 funnel_events 탭에 남긴다. (주문 접수 시트와는 무관)
+ *
+ * ▸ 켜고 끄기·ID 넣기: 아래 window.JANWOL_TRACKING_CONFIG 만 고치면 된다.
+ *   - ga4: "G-XXXXXXXXXX" 를 넣으면 GA4로도 함께 전송 (비우면 GA4 꺼짐)
+ *   - metaPixel: "123456789012345" 를 넣으면 Meta 픽셀로도 전송 (비우면 꺼짐)
+ *   - endpoint: 자체 수신기 주소. 비우면 자체 로깅은 하지 않는다.
+ *   - debug: true 로 두면 브라우저 콘솔에 전송 내용을 찍는다.
+ * ▸ 쿠키는 쓰지 않는다. localStorage/sessionStorage 에 방문자·세션 ID와
+ *   유입 정보만 두고, 이름·생년월일 같은 개인 입력값은 절대 보내지 않는다.
+ * ▸ ?track_test=1 로 들어오면 그 세션의 모든 이벤트에 TEST 표시가 붙는다.
+ */
+window.JANWOL_TRACKING_CONFIG = {
+  endpoint: "https://script.google.com/macros/s/AKfycbw0IvwYojQpt9iRUFph4ZLbKFQ7e76dPeSsnv9jpaZ2ds3VVcGo95bI1rqSJFINZY9lKA/exec",
+  ga4: "",          // 예: "G-ABC1234567"
+  metaPixel: "",    // 예: "123456789012345"
+  debug: false,
+  test: false
+};
+
+(function () {
+  "use strict";
+  var CFG = window.JANWOL_TRACKING_CONFIG;
+  if (!CFG || !CFG.endpoint) return;
+
+  var K_ATTR = "janwol:attr";   // localStorage — 유입(최초 · 최근)
+  var K_SID = "janwol:sid";     // sessionStorage — 세션 ID
+  var K_VID = "janwol:vid";     // localStorage — 방문자 ID
+  var K_Q = "janwol:queue";     // localStorage — 전송 실패분
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var CLICK_KEYS = ["gclid", "fbclid", "ref"];
+  var MAX_QUEUE = 20;
+
+  /* ---------- 저장소 (막혀 있어도 조용히 넘어간다) ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 무시 */ } }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* 무시 */ } }
+
+  function rid(prefix) {
+    return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function sessionId() {
+    var s = ssGet(K_SID);
+    if (!s) { s = rid("s_"); ssSet(K_SID, s); }
+    return s;
+  }
+  function visitorId() {
+    var v = lsGet(K_VID);
+    if (!v) { v = rid("v_"); lsSet(K_VID, v); }
+    return v;
+  }
+
+  /* ---------------------------------------------------------------
+     유입 정보 — 광고·링크의 UTM을 최초/최근 두 벌로 보관한다.
+     --------------------------------------------------------------- */
+  function readParams() {
+    var out = {};
+    var q = new URLSearchParams(location.search);
+    UTM_KEYS.concat(CLICK_KEYS).forEach(function (k) {
+      var v = q.get(k);
+      if (v) out[k] = String(v).slice(0, 120);
+    });
+    return out;
+  }
+  function hasAny(obj) {
+    return Object.keys(obj).length > 0;
+  }
+  function loadAttr() {
+    try { return JSON.parse(lsGet(K_ATTR) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveAttr(o) { lsSet(K_ATTR, JSON.stringify(o)); }
+
+  var PAGE = pageName();
+
+  function pageName() {
+    var p = (location.pathname || "/").replace(/index\.html$/, "");
+    if (p === "" || p === "/") return "home";
+    if (/^\/preview\/?$/.test(p)) return "preview";
+    if (/^\/link\/?$/.test(p)) return "link";
+    if (/^\/en\/?$/.test(p)) return "en_home";
+    if (/^\/en\/preview\/?$/.test(p)) return "en_preview";
+    return p.replace(/^\/|\/$/g, "") || "home";
+  }
+
+  // 이번 방문의 유입을 기록하고, 실제로 쓸 유입값을 고른다(최근 유입 우선).
+  function attribution() {
+    var attr = loadAttr();
+    var now = readParams();
+    if (hasAny(now)) {
+      var stamp = new Date().toISOString();
+      if (!attr.first || !attr.first.when) {
+        attr.first = { when: stamp, referrer: document.referrer || "" };
+        Object.keys(now).forEach(function (k) { attr.first[k] = now[k]; });
+      }
+      attr.last = { when: stamp, referrer: document.referrer || "" };
+      Object.keys(now).forEach(function (k) { attr.last[k] = now[k]; });
+      saveAttr(attr);
+    }
+    var src = attr.last || attr.first || {};
+    return {
+      utm_source: src.utm_source || "",
+      utm_medium: src.utm_medium || "",
+      utm_campaign: src.utm_campaign || "",
+      utm_content: src.utm_content || "",
+      utm_term: src.utm_term || "",
+      referrer: src.referrer || ""
+    };
+  }
+
+  /* ---------------------------------------------------------------
+     전송 — sendBeacon 우선(페이지를 떠나도 살아남는다), 실패분은 보관 후 재전송
+     --------------------------------------------------------------- */
+  function queue(payload) {
+    try {
+      var q = JSON.parse(lsGet(K_Q) || "[]");
+      if (!q || typeof q.length !== "number") q = [];
+      q.push(payload);
+      while (q.length > MAX_QUEUE) q.shift();
+      lsSet(K_Q, JSON.stringify(q));
+    } catch (e) { /* 무시 */ }
+  }
+  function beacon(payload) {
+    var body = JSON.stringify(payload);
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(CFG.endpoint, blob)) return true;
+      }
+    } catch (e) { /* 아래 fetch로 */ }
+    try {
+      fetch(CFG.endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: body,
+        keepalive: true
+      }).catch(function () { queue(payload); });
+      return true;
+    } catch (e) {
+      queue(payload);
+      return false;
+    }
+  }
+  function flushQueue() {
+    var q = [];
+    try { q = JSON.parse(lsGet(K_Q) || "[]") || []; } catch (e) { q = []; }
+    if (!q.length) return;
+    lsSet(K_Q, "[]");
+    q.forEach(function (p) { beacon(p); });
+  }
+
+  /* ---------------------------------------------------------------
+     GA4 · Meta 픽셀 (ID를 넣었을 때만 동작)
+     --------------------------------------------------------------- */
+  function loadGa4() {
+    if (!CFG.ga4 || window.gtag) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CFG.ga4);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", CFG.ga4, { send_page_view: false });
+  }
+  function loadPixel() {
+    if (!CFG.metaPixel || window.fbq) return;
+    (function (f, b, e, v) {
+      var n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = "2.0";
+      n.queue = [];
+      var t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      b.head.appendChild(t);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", CFG.metaPixel);
+    window.fbq("track", "PageView");
+  }
+  function pixelEvent(p) {
+    if (CFG.ga4 && window.gtag) {
+      window.gtag("event", p.event, {
+        page_path: p.path,
+        product: p.product || "",
+        value: p.value ? Number(p.value) : 0,
+        utm_source: p.utm_source,
+        utm_medium: p.utm_medium,
+        utm_campaign: p.utm_campaign
+      });
+    }
+    if (CFG.metaPixel && window.fbq) {
+      if (p.event === "page_view") return;   // init에서 PageView를 이미 보냄
+      if (p.event === "submit_order") {
+        window.fbq("track", "Lead", { value: p.value ? Number(p.value) : 0, currency: "KRW" });
+        return;
+      }
+      window.fbq("trackCustom", p.event, { product: p.product || "", value: p.value ? Number(p.value) : 0 });
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     공통 바디
+     --------------------------------------------------------------- */
+  function body() {
+    var a = attribution();
+    return {
+      ts: new Date().toISOString(),
+      page: PAGE,
+      path: location.pathname,
+      product: "",
+      value: "",
+      utm_source: a.utm_source,
+      utm_medium: a.utm_medium,
+      utm_campaign: a.utm_campaign,
+      utm_content: a.utm_content,
+      utm_term: a.utm_term,
+      referrer: a.referrer,
+      session_id: sessionId(),
+      visitor_id: visitorId(),
+      ref_url: document.referrer || "",
+      url: location.origin + location.pathname + location.search,
+      screen: window.screen ? (window.screen.width + "x" + window.screen.height) : "",
+      lang: navigator.language || "",
+      test: (CFG.test || /[?&]track_test=1/.test(location.search)) ? "1" : "",
+      ua: navigator.userAgent || "",
+      extra: ""
+    };
+  }
+
+  /* ---------------------------------------------------------------
+     공개 API — janwolTrack("이벤트명", { product, value, extra })
+     --------------------------------------------------------------- */
+  function janwolTrack(event, params) {
+    if (!event) return null;
+    var p = body();
+    p.event = String(event);
+    if (params) {
+      if (params.product !== undefined) p.product = String(params.product);
+      if (params.value !== undefined) p.value = String(params.value);
+      if (params.extra !== undefined) p.extra = String(params.extra).slice(0, 200);
+    }
+    beacon(p);
+    pixelEvent(p);
+    if (CFG.debug && window.console) window.console.log("[janwol:track]", p.event, p);
+    return p;
+  }
+  window.janwolTrack = janwolTrack;
+
+  /* ---------------------------------------------------------------
+     페이지별 자동 연결 — HTML/앱 코드를 건드리지 않아도 되는 것들
+     --------------------------------------------------------------- */
+  function trackClick(a, name, extra) {
+    var label = "";
+    var l = a.querySelector ? (a.querySelector(".label") || a.querySelector("strong")) : null;
+    if (l) label = (l.textContent || "").trim();
+    else label = (a.textContent || "").trim();
+    janwolTrack(name, { extra: (extra ? extra + " " : "") + label.slice(0, 60) });
+  }
+
+  function wireLink() {
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("../preview/") === 0) { trackClick(a, "click_preview", "link"); return; }
+      if (href.indexOf("../sample/") === 0) { trackClick(a, "click_sample", "link"); return; }
+      if (href === "../" || href === "/") { trackClick(a, "click_webshop", "link"); return; }
+    }, true);
+  }
+
+  function wirePreview() {
+    // 무료 맛보기 시작: 위젯 폼 전송
+    document.addEventListener("submit", function (e) {
+      if (e.target && e.target.id === "jw-form") janwolTrack("preview_start");
+    }, true);
+    // 맛보기 결과 노출 — 위젯이 janwol:preview 를 쏘고 아래로 버블된다
+    document.addEventListener("janwol:preview", function () {
+      janwolTrack("preview_complete");
+    });
+    // 상품(단품/종합) 선택 → 웹샵 신청 폼으로 이동
+    document.addEventListener("janwol:selectPlan", function (e) {
+      var d = (e && e.detail) || {};
+      janwolTrack("select_product", {
+        product: d.plan || "",
+        value: d.price || "",
+        extra: (d.productName || "").slice(0, 60)
+      });
+      janwolTrack("click_webshop", { product: d.plan || "", extra: "preview→order" });
+    });
+  }
+
+  function init() {
+    loadGa4();
+    loadPixel();
+    flushQueue();
+    if (PAGE === "link") wireLink();
+    if (PAGE === "preview") wirePreview();
+    janwolTrack("page_view");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
