@@ -74,7 +74,19 @@ window.JANWOL_TRACKING_CONFIG = {
   }
   function saveAttr(o) { lsSet(K_ATTR, JSON.stringify(o)); }
 
-  var PAGE = pageName();
+  // 테스트 표시: 이 세션에서 ?track_test=1 로 한 번이라도 들어오면 이후 페이지도 TEST
+  function isTest() {
+    if (CFG.test) return true;
+    try {
+      if (/[?&]track_test=1/.test(location.search)) {
+        sessionStorage.setItem("janwol:test", "1");
+        return true;
+      }
+      return sessionStorage.getItem("janwol:test") === "1";
+    } catch (e) {
+      return /[?&]track_test=1/.test(location.search);
+    }
+  }
 
   function pageName() {
     var p = (location.pathname || "/").replace(/index\.html$/, "");
@@ -85,6 +97,8 @@ window.JANWOL_TRACKING_CONFIG = {
     if (/^\/en\/preview\/?$/.test(p)) return "en_preview";
     return p.replace(/^\/|\/$/g, "") || "home";
   }
+
+  var PAGE = pageName();
 
   // 이번 방문의 유입을 기록하고, 실제로 쓸 유입값을 고른다(최근 유입 우선).
   function attribution() {
@@ -230,7 +244,7 @@ window.JANWOL_TRACKING_CONFIG = {
       url: location.origin + location.pathname + location.search,
       screen: window.screen ? (window.screen.width + "x" + window.screen.height) : "",
       lang: navigator.language || "",
-      test: (CFG.test || /[?&]track_test=1/.test(location.search)) ? "1" : "",
+      test: isTest() ? "1" : "",
       ua: navigator.userAgent || "",
       extra: ""
     };
