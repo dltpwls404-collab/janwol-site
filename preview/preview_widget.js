@@ -919,15 +919,16 @@
       samjae += '<p class="jw-note" id="jw-zodiac-alternate">' + escapeHtml(profile.zodiac.alternate.note) + '</p>';
     }
 
+    // 잠금 영역 — 방금 입력한 간지·띠로 개인화한 궁금증 문구 + 모자이크 3줄
+    var lockHeadLine = escapeHtml(profile.name) + '님(' + escapeHtml(ganji.label + '년') + ')의 ' +
+      profile.targetYear + '년 가장 조심할 달 · 재물 들어오는 달 핵심 3줄이 가려져 있어요';
     var lockList = [
-      escapeHtml(profile.name) + ' 님의 ' + profile.targetYear + ' — ' + escapeHtml(relation.primary.title) +
-        ' 구간에서 먼저 볼 것',
-      profile.targetYear + ' 정미년 총론 — 올해 들어오는 기운과 그 자리',
-      '재물 — 새는 곳과 모이는 곳, 상반기·하반기 흐름',
-      '일과 관계 — 계약·이직·인연이 움직이는 달',
-      '월별 지도 — 1월~12월 조심/기회 달 표시',
-      '개운법 — 색·방향·생활 습관 세 가지'
-    ].map(function (line) { return '<li>' + line + '</li>'; }).join('');
+      ['가장 조심할 달', '██월 → ██월'],
+      ['재물이 들어오는 달', '██월 · ██월'],
+      ['사람 사이가 흔들리는 달', '██월']
+    ].map(function (row) {
+      return '<li><span>' + row[0] + '</span><span class="jw-blur jw-redact">' + row[1] + '</span></li>';
+    }).join('');
 
     return '' +
       '<div class="jw-free">' +
@@ -973,24 +974,24 @@
           '<div class="jw-lock__head">' +
             '<span class="jw-lock__icon" aria-hidden="true">🔒</span>' +
             '<div>' +
-              '<h3>' + profile.targetYear + ' ' + escapeHtml(profile.targetGanji.label) + '년 핵심 흐름 · 월별 조심/기회 달 · 개운법</h3>' +
-              '<p>무료 맛보기는 여기까지예요. 아래는 잠금 해제 영역입니다.</p>' +
+              '<h3>' + lockHeadLine + '</h3>' +
+              '<p>' + profile.targetYear + ' ' + escapeHtml(profile.targetGanji.label) + '년 풀이 · 이름과 이메일 두 칸만 확인하면 바로 열어 드립니다.</p>' +
             '</div>' +
           '</div>' +
-          '<ul class="jw-lock__list jw-blur" aria-hidden="true">' + lockList + '</ul>' +
+          '<ul class="jw-lock__list jw-lock__list--redact" aria-hidden="true">' + lockList + '</ul>' +
           '<div class="jw-plans">' +
             '<button type="button" class="jw-plan" data-jw-plan="single">' +
-              '<span class="jw-plan__name">' + escapeHtml(PLANS.single.name) + '</span>' +
-              '<span class="jw-plan__price">' + PLANS.single.priceText + '</span>' +
+              '<span class="jw-plan__name">내 ' + profile.targetYear + '년 조심할 달 확인하기' +
+                '<span class="jw-plan__price-in">(' + PLANS.single.priceText + ')</span></span>' +
               '<span class="jw-plan__desc">' + escapeHtml(PLANS.single.contents.join(' · ')) + '</span>' +
             '</button>' +
             '<button type="button" class="jw-plan jw-plan--full" data-jw-plan="full">' +
-              '<span class="jw-plan__name">' + escapeHtml(PLANS.full.name) + '</span>' +
-              '<span class="jw-plan__price">' + PLANS.full.priceText + '</span>' +
-              '<span class="jw-plan__desc">' + escapeHtml(PLANS.full.contents.join(' · ')) + '</span>' +
+              '<span class="jw-plan__name">39쪽 전체 풀이 열기' +
+                '<span class="jw-plan__price-in">(' + PLANS.full.priceText + ')</span></span>' +
+              '<span class="jw-plan__desc">39쪽 · ' + escapeHtml(PLANS.full.contents.join(' · ')) + '</span>' +
             '</button>' +
           '</div>' +
-          '<p class="jw-lock__note">결제와 발송 방법은 주문 페이지에서 안내해 드립니다. ' +
+          '<p class="jw-lock__note">상품을 고르면 이 화면에서 이름·이메일 두 칸만 확인하고 바로 입금 계좌를 받습니다. ' +
             '생년월일·태어난 시간은 주문에 필요한 범위에서만 사용합니다.</p>' +
         '</div>' +
         '<pre class="jw-order-out" id="jw-order-out" hidden></pre>' +

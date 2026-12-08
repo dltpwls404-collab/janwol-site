@@ -185,6 +185,110 @@
   .jw-lock__list li{position:relative;padding-left:16px}
   .jw-lock__list li::before{content:"·";position:absolute;left:4px;color:var(--jw-gold)}
   .jw-blur{filter:blur(5px);opacity:.75;user-select:none;pointer-events:none}
+  .jw-plan__name{line-height:1.45}
+  .jw-plan__price-in{font-family:var(--jw-font-serif);color:var(--jw-gold-soft);font-size:14.5px;white-space:nowrap;margin-left:6px}
+
+  /* 첫 화면 — 39쪽 리포트 예시 스트립(입력 전 이탈 방지) */
+  .jw-sample{
+    display:grid;gap:9px;margin:0 0 14px;padding:11px 12px 12px;border-radius:14px;
+    border:1px solid rgba(242,233,220,.12);background:rgba(255,255,255,.03)
+  }
+  .jw-sample__head{display:flex;align-items:center;gap:8px;margin:0;font-size:11.5px;color:var(--jw-muted);line-height:1.4}
+  .jw-sample__tag{
+    flex:none;padding:2px 8px;border-radius:999px;border:1px solid var(--jw-line-strong);
+    background:rgba(212,175,55,.1);color:var(--jw-gold-soft);font-size:10.5px;letter-spacing:.1em
+  }
+  .jw-sample__shots{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin:0}
+  .jw-sample__shot{display:grid;gap:4px;margin:0;min-width:0}
+  .jw-sample__box{
+    position:relative;display:block;height:72px;overflow:hidden;border-radius:9px;
+    background:#0B0C10;border:1px solid rgba(242,233,220,.1)
+  }
+  .jw-sample__box img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+  .jw-sample__shot--locked .jw-sample__box img{filter:blur(1.2px) saturate(.9);opacity:.88}
+  .jw-sample__lock{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:16px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.75)
+  }
+  .jw-sample__shot figcaption{font-size:10px;color:#9A9488;letter-spacing:.02em}
+  .jw-sample__note{margin:0;font-size:10.5px;color:#7E796F;line-height:1.5}
+
+  /* 잠금 문구 — 개인화 + 모자이크 3줄 */
+  .jw-lock__list--redact{gap:8px;margin:14px 0 16px;font-size:12.5px}
+  .jw-lock__list--redact li{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:8px 10px;border-radius:9px;border:1px dashed rgba(242,233,220,.16);
+    background:rgba(242,233,220,.035);color:#DDD5C7
+  }
+  .jw-lock__list--redact li::before{content:none}
+  .jw-redact{
+    flex:none;color:var(--jw-gold-soft);font-weight:600;letter-spacing:.14em;
+    filter:blur(4px);user-select:none;pointer-events:none
+  }
+
+  /* 바로 접수 — 이름·이메일 2칸 */
+  .jw-order{
+    margin-top:18px;border:1px solid var(--jw-line-strong);border-radius:14px;padding:18px;
+    background:linear-gradient(180deg,rgba(212,175,55,.1),rgba(212,175,55,.02))
+  }
+  .jw-order h3{margin:2px 0 8px;font-size:16.5px}
+  .jw-order__lead{margin:0 0 14px;font-size:12.8px;color:var(--jw-muted);line-height:1.62}
+  .jw-order__fields{display:grid;gap:10px;margin-bottom:12px}
+  .jw-order__f{display:grid;gap:6px;font-size:12.5px;color:var(--jw-gold-soft)}
+  .jw-order input[type="text"],.jw-order input[type="email"]{
+    width:100%;appearance:none;background:var(--jw-card);color:var(--jw-ink);
+    border:1px solid rgba(242,233,220,.14);border-radius:10px;padding:11px 12px;
+    font-size:15px;font-family:inherit
+  }
+  .jw-order input:focus-visible{outline:2px solid var(--jw-gold);outline-offset:2px}
+  .jw-order__submit{
+    width:100%;margin-top:12px;border:0;border-radius:12px;cursor:pointer;
+    background:linear-gradient(180deg,var(--jw-gold-soft),var(--jw-gold));color:#181509;
+    font-weight:700;font-size:15.5px;font-family:var(--jw-font-serif);padding:15px 16px;line-height:1.4
+  }
+  .jw-order__submit:disabled{opacity:.65;cursor:progress}
+  .jw-order__alt{
+    display:block;width:100%;margin:10px 0 0;padding:6px;background:transparent;border:0;
+    color:var(--jw-muted);font-size:12px;font-family:inherit;text-align:center;
+    text-decoration:underline;cursor:pointer
+  }
+  .jw-order__alt:hover{color:var(--jw-gold-soft)}
+  .jw-order .jw-check{margin-top:2px}
+  .jw-order__note{margin:10px 0 0;font-size:11.5px;color:var(--jw-muted);line-height:1.6}
+
+  /* 입금 안내 */
+  .jw-paid h3{margin:2px 0 10px;font-size:17px}
+  .jw-paid__amount{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 14px;
+    padding:12px 14px;border-radius:11px;background:rgba(212,175,55,.12);
+    border:1px solid var(--jw-line-strong)
+  }
+  .jw-paid__amount span{font-size:12px;color:var(--jw-gold-soft)}
+  .jw-paid__amount strong{font-family:var(--jw-font-serif);font-size:23px;color:var(--jw-gold-soft)}
+  .jw-paid__dl{display:grid;gap:0;margin:0 0 12px}
+  .jw-paid__dl > div{
+    display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+    padding:9px 0;border-bottom:1px solid rgba(242,233,220,.08)
+  }
+  .jw-paid__dl dt{font-size:12.5px;color:var(--jw-muted);flex:none}
+  .jw-paid__dl dd{margin:0;font-size:13.5px;color:var(--jw-ink);text-align:right;word-break:break-all}
+  .jw-paid__dl dd b{font-size:15px;letter-spacing:.02em;color:var(--jw-gold-soft);font-variant-numeric:tabular-nums}
+  .jw-copy{
+    margin-left:8px;padding:4px 9px;border-radius:999px;border:1px solid var(--jw-line-strong);
+    background:transparent;color:var(--jw-gold-soft);font-size:11px;font-family:inherit;cursor:pointer
+  }
+  .jw-copy.is-done{background:rgba(159,201,164,.16);border-color:rgba(159,201,164,.5);color:#C9E7CD}
+  .jw-paid__note{margin:10px 0 0;font-size:12px;color:#DDD5C7;line-height:1.65}
+  .jw-paid__note strong{color:var(--jw-ink)}
+  .jw-paid__warn{
+    margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:12px;
+    border:1px solid rgba(217,140,106,.5);background:rgba(217,140,106,.1);color:#F0C3AC
+  }
+  @media (max-width:360px){
+    .jw-sample__box{height:66px}
+    .jw-lock__list--redact li{font-size:11.5px;padding:7px 9px;gap:6px}
+    .jw-redact{letter-spacing:.06em}
+  }
   .jw-plans{display:grid;gap:10px}
   .jw-plan{
     display:grid;gap:2px;text-align:left;cursor:pointer;font-family:inherit;
@@ -238,6 +342,21 @@
     <h1>2027년, 내 띠는<br><em>어떤 자리</em>에 서 있을까</h1>
     <p>내 띠와 연주 오행, 정미년과의 관계까지 먼저 무료로 확인하세요.</p>
   </div>
+
+  <section class="jw-sample" aria-label="39쪽 리포트 예시 미리보기">
+    <p class="jw-sample__head"><span class="jw-sample__tag">리포트 예시</span>무료 맛보기 다음에 이어지는 39쪽은 이렇게 나옵니다</p>
+    <div class="jw-sample__shots">
+      <figure class="jw-sample__shot">
+        <span class="jw-sample__box"><img src="../assets/preview/zoom-summary.jpg" alt="39쪽 리포트 첫 장 — 연주·월주·일주·시주 원국표 예시" loading="lazy" decoding="async" width="1001" height="274"></span>
+        <figcaption>1장 · 원국표</figcaption>
+      </figure>
+      <figure class="jw-sample__shot jw-sample__shot--locked">
+        <span class="jw-sample__box"><img src="../assets/preview/zoom-locked.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="821" height="1218"><span class="jw-sample__lock" aria-hidden="true">🔒</span></span>
+        <figcaption>7–39쪽 · 월별 흐름</figcaption>
+      </figure>
+    </div>
+    <p class="jw-sample__note">※ 실제 리포트에서 본인 사주로 다시 계산해 드립니다. 원국표는 무료 맛보기에서도 일부 보입니다.</p>
+  </section>
 
   <section class="jw" id="janwol-preview" data-janwol-widget data-target-year="2027" aria-labelledby="jw-title">
     <form class="jw-form" id="jw-form" novalidate>
@@ -302,30 +421,269 @@
   </footer>
 </div>
 
+<script src="../config.js"></script>
 <script src="../tracking.js"></script>
 <script src="./preview_widget.js"></script>
 <script>
-/* 무료 맛보기 → 신청 폼 이월
- * 생년월일을 URL에 남기지 않도록 sessionStorage로만 넘기고, 주문 페이지(prefill.js)가 읽어 채웁니다. */
+/* 무료 맛보기 → 화면 안에서 바로 접수(이름·이메일 2칸) → 입금 계좌 안내
+ * ------------------------------------------------------------------
+ *  · 이미 입력한 생년월일·띠·성별은 그대로 주문 payload로 넘긴다.
+ *  · 주문은 메인 웹샵(app.js)과 같은 GAS 엔드포인트(config.js formEndpoint)로
+ *    같은 필드 이름·같은 형식(JSON, text/plain)으로 보낸다.
+ *  · 기존 경로(웹샵 #apply + sessionStorage 'janwol:previewOrder')도 대체 링크로 남긴다.
+ */
 (function () {
-  function goToOrder(payload) {
+  var cfg = window.SAJU_CONFIG || {};
+  var bank = cfg.bank || {};
+  var PLANS = (window.JanwolPreview && window.JanwolPreview.PLANS) || {};
+  var PRODUCT_OF = { single: 'A', full: 'B' };
+  var current = { payload: null, profile: null };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function won(n) {
+    return String(Number(n) || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+  function track(name, params) {
+    if (typeof window.janwolTrack !== 'function') return;
+    try { window.janwolTrack(name, params); } catch (e) { /* 무시 */ }
+  }
+  function readMeta() {
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'ref'];
+    var meta = {};
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('saju_meta') || 'null');
+      if (saved) keys.forEach(function (k) { meta[k] = saved[k] || ''; });
+    } catch (e) { /* 무시 */ }
+    try {
+      var q = new URLSearchParams(location.search);
+      keys.forEach(function (k) { if (q.get(k)) meta[k] = q.get(k); });
+    } catch (e) { /* 무시 */ }
+    return meta;
+  }
+  function copyText(text, btn) {
+    function done() {
+      if (!btn) return;
+      var original = btn.textContent;
+      btn.textContent = '복사됨';
+      btn.classList.add('is-done');
+      setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove('is-done');
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(text); done(); });
+    } else {
+      legacyCopy(text);
+      done();
+    }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { /* 무시 */ }
+  }
+
+  /* 기존 이동 경로 — 웹샵 신청서(#apply)로 넘길 값을 sessionStorage에 남긴다. */
+  function legacyHandoff(name) {
+    var p = current.payload;
+    if (!p) return;
     var data = {
-      plan: payload.plan,
-      product: payload.productId,
-      price: payload.price,
-      name: payload.customer.name,
-      gender: payload.customer.gender,
-      calendar: payload.customer.calendar,
-      birthSolar: payload.customer.birthSolar,
-      birthLunar: payload.customer.birthLunar,
-      birthTime: payload.customer.birthTime,
-      timeKnown: payload.customer.timeKnown,
-      source: payload.source
+      plan: p.plan,
+      product: p.productId,
+      price: p.price,
+      name: name || p.customer.name,
+      gender: p.customer.gender,
+      calendar: p.customer.calendar,
+      birthSolar: p.customer.birthSolar,
+      birthLunar: p.customer.birthLunar,
+      birthTime: p.customer.birthTime,
+      timeKnown: p.customer.timeKnown,
+      source: p.source
     };
     try { sessionStorage.setItem('janwol:previewOrder', JSON.stringify(data)); } catch (e) { /* 무시 */ }
     location.href = '../#apply';
   }
-  if (window.JanwolPreview) window.JanwolPreview.configure({ onSelectPlan: goToOrder });
+
+  /* 메인 웹샵(app.js buildPayload)과 같은 필드로 맞춘 주문 payload */
+  function gasPayload(name, email) {
+    var p = current.payload;
+    var cust = p.customer;
+    var mode = cust.timeKnown ? 'exact' : 'unknown';
+    return {
+      product: PRODUCT_OF[p.plan] || 'A',
+      name: name,
+      gender: cust.gender === 'female' ? '여' : '남',
+      calendar: 'solar',
+      is_leap: false,
+      birth_date: cust.birthSolar,
+      birth_time_mode: mode,
+      birth_branch: '',
+      birth_time: cust.timeKnown ? (cust.birthTime || '') : '',
+      time_known: !!cust.timeKnown,
+      time_precision: mode,
+      note: '',
+      email: email,
+      phone: '',
+      depositor: name,
+      meta: readMeta()
+    };
+  }
+
+  function startOrder(payload, profile) {
+    if (!payload) return;
+    current.payload = payload;
+    if (profile) current.profile = profile;
+    var resultBox = document.getElementById('jw-result');
+    var lock = resultBox && resultBox.querySelector('#jw-lock');
+    if (!lock) return;
+    var plan = PLANS[payload.plan] || {};
+    var targetYear = (profile && profile.targetYear) || 2027;
+    var cta = payload.plan === 'full'
+      ? '39쪽 전체 풀이 열기 (' + won(payload.price) + ')'
+      : '내 ' + targetYear + '년 조심할 달 확인하기 (' + won(payload.price) + ')';
+    var old = resultBox.querySelector('#jw-order');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+
+    var html = '' +
+      '<div class="jw-eyebrow">신청 · 확인은 두 칸만</div>' +
+      '<h3>' + esc(plan.name || payload.productName || '') + ' · ' + won(payload.price) + '</h3>' +
+      '<p class="jw-order__lead">방금 확인한 생년월일·띠·성별은 그대로 접수됩니다. ' +
+        '이름과 리포트 받을 이메일만 확인하고 누르면 바로 입금 계좌를 보여드려요.</p>' +
+      '<div class="jw-order__fields">' +
+        '<label class="jw-order__f">이름' +
+          '<input type="text" id="jw-order-name" maxlength="20" autocomplete="name" value="' + esc(payload.customer.name) + '">' +
+        '</label>' +
+        '<label class="jw-order__f">받을 이메일' +
+          '<input type="email" id="jw-order-email" autocomplete="email" inputmode="email" placeholder="example@email.com">' +
+        '</label>' +
+      '</div>' +
+      '<label class="jw-check"><input type="checkbox" id="jw-order-agree"> 개인정보 수집·이용에 동의합니다 *</label>' +
+      '<p class="jw-order__note">수집 항목: 이름·생년월일시·이메일. 목적: 리포트 작성·발송. 보유기간: 발송 완료 후 90일.</p>' +
+      '<p class="jw-error" id="jw-order-error" role="alert" hidden></p>' +
+      '<button type="button" class="jw-order__submit" id="jw-order-submit">' + esc(cta) + '</button>' +
+      '<button type="button" class="jw-order__alt" id="jw-order-alt">웹샵 신청서에서 직접 확인하기</button>' +
+      '<p class="jw-order__note">입금 후 제작 착수 전에는 100% 환불해 드립니다.</p>';
+
+    var box = document.createElement('div');
+    box.className = 'jw-order';
+    box.id = 'jw-order';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-live', 'polite');
+    box.innerHTML = html;
+    lock.parentNode.insertBefore(box, lock.nextSibling);
+
+    document.getElementById('jw-order-submit').addEventListener('click', function () { submitOrder(); });
+    document.getElementById('jw-order-alt').addEventListener('click', function () {
+      legacyHandoff((document.getElementById('jw-order-name').value || '').trim());
+    });
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
+    track('inline_order_open', { product: payload.plan, value: payload.price });
+  }
+
+  function submitOrder() {
+    var nameEl = document.getElementById('jw-order-name');
+    var emailEl = document.getElementById('jw-order-email');
+    var agreeEl = document.getElementById('jw-order-agree');
+    var errBox = document.getElementById('jw-order-error');
+    if (!nameEl || !emailEl || !agreeEl || !errBox) return;
+
+    var name = (nameEl.value || '').trim();
+    var email = (emailEl.value || '').trim();
+    var problems = [];
+    if (!name) problems.push('이름을 입력해 주세요.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problems.push('리포트를 받을 이메일을 정확히 입력해 주세요.');
+    if (!agreeEl.checked) problems.push('개인정보 수집·이용에 동의해 주세요.');
+    if (problems.length) {
+      errBox.innerHTML = '<strong>확인해 주세요.</strong><ul>' +
+        problems.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
+      errBox.hidden = false;
+      return;
+    }
+    errBox.hidden = true;
+
+    var body = gasPayload(name, email);
+    var endpoint = cfg.formEndpoint || '';
+    track('submit_order', { product: body.product, value: current.payload.price });
+
+    var btn = document.getElementById('jw-order-submit');
+    if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
+    function finish(failed) { renderPay(body, failed); }
+    if (!endpoint) { setTimeout(function () { finish(true); }, 150); return; }
+    try {
+      fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(body)
+      }).then(function () { finish(false); }).catch(function () { finish(true); });
+    } catch (e) {
+      finish(true);
+    }
+  }
+
+  function renderPay(body, failed) {
+    var p = current.payload;
+    var box = document.getElementById('jw-order');
+    if (!box || !p) return;
+    var plan = PLANS[p.plan] || {};
+    var amount = plan.price || p.price;
+    var html = '';
+    if (failed) {
+      html += '<p class="jw-paid__warn">접수가 확인되지 않았습니다. 잠시 후 다시 눌러 주시거나 ' +
+        '아래 웹샵 신청서로 한 번 더 접수해 주세요.</p>';
+    }
+    html += '<div class="jw-eyebrow">접수 완료 · 입금 안내</div>';
+    html += '<h3>입금해 주시면 리포트를 만들어 보내드립니다</h3>';
+    html += '<div class="jw-paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
+    html += '<dl class="jw-paid__dl">';
+    html += '<div><dt>상품</dt><dd>' + esc(plan.name || p.productName || '') + '</dd></div>';
+    html += '<div><dt>은행</dt><dd>' + esc(bank.bankName || '') + '</dd></div>';
+    html += '<div><dt>계좌번호</dt><dd><b>' + esc(bank.accountNumber || '') + '</b>' +
+      '<button type="button" class="jw-copy" id="jw-copy-account">복사</button></dd></div>';
+    html += '<div><dt>예금주</dt><dd>' + esc(bank.accountHolder || '') + '</dd></div>';
+    html += '<div><dt>입금자명</dt><dd>' + esc(body.depositor) + '</dd></div>';
+    html += '<div><dt>받을 이메일</dt><dd>' + esc(body.email) + '</dd></div>';
+    html += '</dl>';
+    html += '<p class="jw-paid__note">입금자명이 신청한 성함과 다르면 <strong>입금 후 카카오톡 채널로</strong> 알려 주세요.</p>';
+    html += '<p class="jw-paid__note"><strong>입금 확인은 자동으로 진행됩니다.</strong> 별도 DM을 보내지 않으셔도 됩니다.</p>';
+    html += '<p class="jw-paid__note">' +
+      esc((cfg.delivery && cfg.delivery.etaText) || '입금 확인 후 평균 24시간, 접수 집중 시 최대 48시간 이내 발송.') + '</p>';
+    html += '<button type="button" class="jw-order__alt" id="jw-order-again">신청 내용 수정하기</button>';
+    box.className = 'jw-order jw-paid';
+    box.innerHTML = html;
+
+    var copyBtn = document.getElementById('jw-copy-account');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        copyText(bank.accountNumber || '', copyBtn);
+        track('copy_account', { product: body.product, value: amount });
+      });
+    }
+    var again = document.getElementById('jw-order-again');
+    if (again) {
+      again.addEventListener('click', function () {
+        box.className = 'jw-order';
+        startOrder(p, current.profile);
+      });
+    }
+    track('inline_pay_view', { product: body.product, value: amount });
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
+  }
+
+  if (window.JanwolPreview) window.JanwolPreview.configure({ onSelectPlan: startOrder });
 })();
 </script>
 </body>
