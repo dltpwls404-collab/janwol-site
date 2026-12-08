@@ -243,7 +243,7 @@ window.JANWOL_TRACKING_CONFIG = {
       ref_url: document.referrer || "",
       url: location.origin + location.pathname + location.search,
       screen: window.screen ? (window.screen.width + "x" + window.screen.height) : "",
-      lang: navigator.language || "",
+      lang: document.documentElement.lang || navigator.language || "",
       test: isTest() ? "1" : "",
       ua: navigator.userAgent || "",
       extra: ""
@@ -312,12 +312,58 @@ window.JANWOL_TRACKING_CONFIG = {
     });
   }
 
+  // EN 랜딩/프리뷰 공통: Gumroad 클릭 + (en_home만) 미리보기 링크 클릭
+  function wireEnClicks() {
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("gumroad.com") !== -1) { trackClick(a, "click_gumroad"); return; }
+      if (PAGE === "en_home" && href.indexOf("preview/") === 0) { trackClick(a, "click_preview"); return; }
+    }, true);
+  }
+
+  // 스크롤 50% 도달 1회 기록 (KR 쪽 app.js initScrollFx 의 scrollHeight/innerHeight 비율 계산을 재사용)
+  function wireScroll50() {
+    var fired = false;
+    function onScroll() {
+      if (fired) return;
+      var max = Math.max(document.body.scrollHeight - window.innerHeight, 1);
+      if ((window.scrollY || 0) / max >= 0.5) {
+        fired = true;
+        janwolTrack("scroll_50");
+        window.removeEventListener("scroll", onScroll);
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // CTA 섹션이 뷰포트에 처음 들어올 때 1회 기록 (KR 쪽 app.js initReveal 의 IntersectionObserver 패턴 재사용)
+  function wireCtaView(selector) {
+    var el = document.querySelector(selector);
+    if (!el || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        janwolTrack("cta_view");
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.3 });
+    io.observe(el);
+  }
+
   function init() {
     loadGa4();
     loadPixel();
     flushQueue();
     if (PAGE === "link") wireLink();
     if (PAGE === "preview") wirePreview();
+    if (PAGE === "en_home" || PAGE === "en_preview") {
+      wireEnClicks();
+      wireScroll50();
+      wireCtaView(PAGE === "en_home" ? "#pricing" : ".locked");
+    }
     janwolTrack("page_view");
   }
 
