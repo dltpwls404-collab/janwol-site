@@ -752,6 +752,19 @@
   }
 
   if (window.JanwolPreview) window.JanwolPreview.configure({ onSelectPlan: startOrder });
+
+  /* 무료 결과가 나오면 하단 3단 안내는 접는다(잠금 영역의 상품 버튼과 중복). */
+  (function () {
+    var ladder = document.querySelector('.jw-ladder');
+    var widget = document.getElementById('janwol-preview');
+    if (!ladder || !widget) return;
+    widget.addEventListener('janwol:preview', function () {
+      ladder.hidden = true;
+    });
+    widget.addEventListener('janwol:selectPlan', function () {
+      ladder.hidden = true;
+    });
+  })();
 })();
 </script>
 </body>
