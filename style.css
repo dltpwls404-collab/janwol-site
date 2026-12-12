@@ -966,6 +966,7 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
    ========================================================= */
 .compare { padding-top: 82px; }
 .compare-grid { display: grid; gap: 14px; }
+.compare-tag--muted { display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--text-dim); }
 .compare-card {
   border: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(24, 27, 33, 0.88) 0%, rgba(15, 17, 21, 0.88) 100%);
@@ -1329,6 +1330,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: #f2f3f5; }
 
 @media (min-width: 640px) {
   .compare-grid { grid-template-columns: 1fr 1fr; }
+  .compare-grid--3 { grid-template-columns: repeat(3, 1fr); }
   .how-grid { grid-template-columns: repeat(3, 1fr); }
   .qa-list { grid-template-columns: 1fr 1fr; }
   .toc-list { column-count: 2; column-gap: 36px; }

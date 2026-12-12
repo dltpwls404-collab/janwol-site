@@ -355,6 +355,42 @@
     return { mode: "unknown", branch: "", time: "", known: false };
   }
 
+  // 상품별 추가 입력 — A(고민 처방전)는 고민 1개, B(종합)는 질문 2개
+  function selectedProduct() {
+    var r = document.querySelector('input[name="product"]:checked');
+    return r ? r.value : '';
+  }
+
+  function worryValue() {
+    var sel = document.getElementById("worry");
+    if (!sel) return "";
+    if (sel.value === "기타") {
+      var custom = document.getElementById("worry_custom");
+      var v = custom ? custom.value.trim() : "";
+      return v ? "[기타] " + v : "";
+    }
+    return sel.value;
+  }
+
+  function wireProductFields() {
+    var worryField = document.getElementById("worry-field");
+    var questionField = document.getElementById("question-field");
+    var worrySel = document.getElementById("worry");
+    var customWrap = document.getElementById("worry-custom-wrap");
+    function sync() {
+      var p = selectedProduct();
+      if (worryField) worryField.hidden = p !== "A";
+      if (questionField) questionField.hidden = p !== "B";
+      if (worrySel) worrySel.required = p === "A";
+      if (customWrap && worrySel) customWrap.hidden = worrySel.value !== "기타";
+    }
+    document.querySelectorAll('input[name="product"]').forEach(function (r) {
+      r.addEventListener("change", sync);
+    });
+    if (worrySel) worrySel.addEventListener("change", sync);
+    sync();
+  }
+
   function wireNoteCounter() {
     var note = document.getElementById("note");
     var count = document.getElementById("note-count");
@@ -479,6 +515,9 @@
       fieldError("birth_time", "태어난 시각을 입력하거나 '모름'을 선택해 주세요.");
       ok = false;
     }
+    if (form.product.value === "A") {
+      require("worry", worryValue(), "풀어 드릴 고민을 골라 주세요.");
+    }
     require("email", form.email.value.trim() && form.email.checkValidity(), "올바른 이메일을 입력해 주세요.");
     require("depositor", form.depositor.value.trim(), "입금자명을 입력해 주세요.");
     require("agree", form.agree.checked, "개인정보 수집·이용에 동의해 주세요.");
@@ -487,6 +526,14 @@
 
   function buildPayload(form) {
     var t = timeSelection();
+    var worry = form.product.value === "A" ? worryValue() : "";
+    var q1 = form.product.value === "B" && form.question1 ? form.question1.value.trim() : "";
+    var q2 = form.product.value === "B" && form.question2 ? form.question2.value.trim() : "";
+    var noteParts = [];
+    if (worry) noteParts.push("[고민] " + worry);
+    if (q1) noteParts.push("[질문1] " + q1);
+    if (q2) noteParts.push("[질문2] " + q2);
+    if (form.note.value.trim()) noteParts.push(form.note.value.trim());
     return {
       product: form.product.value,
       name: form.name.value.trim(),
@@ -499,7 +546,10 @@
       birth_time: t.time,
       time_known: t.known,
       time_precision: t.mode,
-      note: form.note.value.trim(),
+      worry: worry,
+      question1: q1,
+      question2: q2,
+      note: noteParts.join(" | "),
       email: form.email.value.trim(),
       phone: form.phone.value.trim(),
       depositor: form.depositor.value.trim(),
@@ -573,6 +623,15 @@
             '</b><button type="button" class="copy-btn" id="copy-account" data-account="' +
             escapeHtml(bank.accountNumber || "") + '">계좌번호 복사</button></dd></div>';
     html += "<div><dt>예금주</dt><dd>" + escapeHtml(bank.accountHolder || "") + "</dd></div>";
+    if (payload.worry) {
+      html += "<div><dt>고민</dt><dd>" + escapeHtml(payload.worry) + "</dd></div>";
+    }
+    if (payload.question1) {
+      html += "<div><dt>질문 1</dt><dd>" + escapeHtml(payload.question1) + "</dd></div>";
+    }
+    if (payload.question2) {
+      html += "<div><dt>질문 2</dt><dd>" + escapeHtml(payload.question2) + "</dd></div>";
+    }
     html += "<div><dt>입금자명</dt><dd>" + escapeHtml(depositor) + "</dd></div>";
     if (orderId) {
       html += "<div><dt>접수번호</dt><dd>" + escapeHtml(orderId) + "</dd></div>";
@@ -749,6 +808,7 @@
     wireLeapCheckbox();
     wireBirthDate();
     wireTimeMode();
+    wireProductFields();
     wireNoteCounter();
     renderSocialProof();
     initScrollFx();

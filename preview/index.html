@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>잔월 · 2027 정미년 무료 맛보기</title>
+<title>잔월 · 2027 정미년 실시간 사주 맛보기</title>
 <link rel="canonical" href="https://janwol.pages.dev/preview/">
-<meta name="description" content="잔월의 2027 정미년 무료 맛보기 — 내 띠, 연주 오행, 정미년과의 관계까지 무료로 확인하고 필요한 부분만 잠금 해제합니다.">
+<meta name="description" content="생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 월별 흐름·치고 나갈 달은 잠금 해제.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="잔월">
 <meta property="og:title" content="2027 내 사주, 언제 터지고 언제 막힐까?">
-<meta property="og:description" content="사주풀이 3장 무료. 생년월일만 넣으면 지금 바로 확인.">
+<meta property="og:description" content="생년월일만 넣으면 내 사주 8글자와 조심할 달을 바로 무료로 확인.">
 <meta property="og:url" content="https://janwol.pages.dev/preview/">
 <meta property="og:image" content="https://janwol.pages.dev/assets/preview/og-2027.jpg">
 <meta property="og:image:secure_url" content="https://janwol.pages.dev/assets/preview/og-2027.jpg">
@@ -19,9 +19,8 @@
 <meta property="og:image:alt" content="2027 내 사주, 언제 터지고 언제 막힐까? — 잔월 무료 사주 맛보기">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027 내 사주, 언제 터지고 언제 막힐까?">
-<meta name="twitter:description" content="사주풀이 3장 무료 · 지금 바로 확인하기">
+<meta name="twitter:description" content="사주 8글자 · 조심할 달 무료 확인 · 지금 바로">
 <meta name="twitter:image" content="https://janwol.pages.dev/assets/preview/og-2027.jpg">
-<!-- janwol:inline-js-sha256:4a7f5df8b707f99750ad8a67cb2acd1103d4a5c6daa1f6b05ec1e94f9c432c42 -->
 <style>
   :root{
     --jw-bg:#0D0E12;
@@ -58,13 +57,18 @@
     font-size:clamp(20px,5vw,26px);color:var(--jw-gold);text-transform:uppercase
   }
   .jw-brand__sub{font-size:11px;letter-spacing:.28em;color:var(--jw-muted)}
-  .jw-hero{text-align:center;margin:18px 0 26px}
+  .jw-hero{text-align:center;margin:18px 0 22px}
   .jw-hero h1{
     font-family:var(--jw-font-serif);font-weight:600;
     font-size:clamp(22px,6vw,30px);line-height:1.4;margin:0 0 10px;letter-spacing:-.01em
   }
   .jw-hero p{margin:0;color:var(--jw-muted);font-size:14px}
   .jw-hero em{color:var(--jw-gold-soft);font-style:normal}
+  .jw-hero__points{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 0;padding:0;list-style:none}
+  .jw-hero__points li{
+    font-size:11.5px;color:var(--jw-gold-soft);padding:4px 10px;border-radius:999px;
+    border:1px solid var(--jw-line);background:rgba(212,175,55,.06)
+  }
 
   .jw{
     background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 40%),var(--jw-bg-soft);
@@ -140,49 +144,76 @@
   }
   .jw-again:hover{color:var(--jw-gold-soft);border-color:var(--jw-line-strong)}
   .jw-free__title{margin:4px 0 6px;font-size:clamp(19px,4.6vw,24px)}
-  .jw-free__meta{margin:0 0 18px;font-size:13.5px;color:var(--jw-muted)}
+  .jw-free__meta{margin:0 0 14px;font-size:13.5px;color:var(--jw-muted)}
   .jw-sub{color:var(--jw-muted);font-size:12.5px}
-  .jw-cards{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-  .jw-card{
-    background:var(--jw-card);border:1px solid rgba(242,233,220,.1);border-radius:12px;padding:16px
+
+  /* 여덟 글자 */
+  .el-wood{color:#93C9A7}
+  .el-fire{color:#E39A82}
+  .el-earth{color:#CBB07A}
+  .el-metal{color:#DDE1E7}
+  .el-water{color:#95B8DC}
+  .jw-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}
+  .jw-pillar{
+    display:grid;justify-items:center;gap:1px;padding:11px 4px 10px;border-radius:12px;
+    background:var(--jw-card);border:1px solid rgba(242,233,220,.1)
   }
-  .jw-card--wide{grid-column:1 / -1}
+  .jw-pillar--day{border-color:var(--jw-line-strong);background:linear-gradient(180deg,rgba(212,175,55,.12),rgba(212,175,55,.02))}
+  .jw-pillar--unknown{opacity:.42}
+  .jw-pillar__kind{font-size:10.5px;color:var(--jw-muted);letter-spacing:.08em}
+  .jw-pillar__sipsin{font-size:9.5px;color:var(--jw-gold-soft);opacity:.85;letter-spacing:.02em}
+  .jw-pillar__hanja{font-family:var(--jw-font-serif);font-size:clamp(21px,6vw,27px);line-height:1.16}
+  .jw-pillar__ko{font-size:10.5px;color:var(--jw-muted);line-height:1.3}
+  .jw-pillar__ko em{font-style:normal;font-size:9px;margin-left:1px;opacity:.8}
+  .jw-pillar__sipsin--jiji{margin-top:3px;opacity:.7}
+  .jw-pillars__meta{margin:0 0 18px;font-size:12px;color:var(--jw-muted);text-align:center}
+
+  .jw-card{
+    background:var(--jw-card);border:1px solid rgba(242,233,220,.1);border-radius:12px;padding:16px;
+    margin:0 0 12px
+  }
   .jw-card h3{margin:0 0 10px;font-size:13px;letter-spacing:.06em;color:var(--jw-gold-soft);font-family:var(--jw-font-sans);font-weight:600}
   .jw-card__unit{color:var(--jw-muted);font-size:11px;letter-spacing:0;margin-left:4px}
-  .jw-card__big{margin:0;font-family:var(--jw-font-serif);font-size:clamp(24px,6vw,30px);color:var(--jw-ink)}
+  .jw-card__big{margin:0;font-family:var(--jw-font-serif);font-size:clamp(22px,5.6vw,28px);color:var(--jw-ink);line-height:1.3}
   .jw-card__sub{margin:6px 0 0;font-size:12.5px;color:var(--jw-muted)}
+  .jw-card--ilju .jw-ilju__line{margin:0;font-size:15px;line-height:1.75;color:#DCD3C4}
+  .jw-card--caution{background:linear-gradient(180deg,rgba(217,140,106,.09),rgba(217,140,106,.02));border-color:rgba(217,140,106,.35)}
+  .jw-caution__big{color:#F2D3C2}
+  .jw-caution__ganji{font-family:var(--jw-font-sans);font-size:12.5px;color:var(--jw-muted);margin-left:4px}
+
   .jw-bars{display:grid;gap:7px;margin:2px 0 4px}
   .jw-bar{display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:8px;font-size:12.5px}
   .jw-bar__label{color:var(--jw-ink)}
   .jw-bar__label em{font-style:normal;color:var(--jw-muted);margin-left:3px;font-size:11px}
   .jw-bar__track{height:6px;border-radius:99px;background:rgba(242,233,220,.1);overflow:hidden}
-  .jw-bar__fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(212,175,55,.45),var(--jw-gold))}
+  .jw-bar__fill{display:block;height:100%;border-radius:99px;background:var(--jw-gold)}
+  .jw-bar__fill.el-wood{background:#5F9E79}
+  .jw-bar__fill.el-fire{background:#C4664C}
+  .jw-bar__fill.el-earth{background:#A98B4F}
+  .jw-bar__fill.el-metal{background:#AEB6C0}
+  .jw-bar__fill.el-water{background:#5C86B3}
   .jw-bar__value{text-align:right;color:var(--jw-muted);font-variant-numeric:tabular-nums}
-  .jw-relation{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .jw-relation__desc{margin:10px 0 0;font-size:13.5px;color:#DCD3C4}
-  .jw-tag{
-    display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
-    font-size:11.5px;letter-spacing:.06em;border:1px solid transparent;white-space:nowrap
-  }
-  .jw-tag--good{color:#BEE3C2;border-color:rgba(159,201,164,.45);background:rgba(159,201,164,.1)}
-  .jw-tag--caution{color:#F0BFA6;border-color:rgba(217,140,106,.45);background:rgba(217,140,106,.1)}
-  .jw-tag--neutral{color:var(--jw-gold-soft);border-color:var(--jw-line-strong);background:rgba(212,175,55,.08)}
-  .jw-tag--sub{color:var(--jw-muted);border-color:rgba(242,233,220,.16)}
-  .jw-meter{display:inline-flex;gap:3px}
-  .jw-meter__cell{width:16px;height:5px;border-radius:99px;background:rgba(242,233,220,.14)}
-  .jw-meter.is-good .jw-meter__cell.is-on{background:var(--jw-good)}
-  .jw-meter.is-caution .jw-meter__cell.is-on{background:var(--jw-caution)}
-  .jw-meter.is-neutral .jw-meter__cell.is-on{background:var(--jw-gold)}
+
   .jw-note{
     margin:12px 0 0;padding:10px 12px;border-radius:10px;font-size:12.5px;color:#DDD5C7;
     background:rgba(255,255,255,.03);border:1px solid rgba(242,233,220,.1)
   }
   .jw-note--warn{border-color:rgba(217,140,106,.4);background:rgba(217,140,106,.08);color:#F0C3AC}
-  .jw-teaser{
-    margin:18px 0 0;padding:16px 18px;border-radius:12px;font-family:var(--jw-font-serif);
-    font-size:15px;line-height:1.75;color:var(--jw-ink);
-    border:1px solid var(--jw-line);background:linear-gradient(180deg,rgba(212,175,55,.07),rgba(212,175,55,.02))
+
+  /* 월별 흐름 그리드 */
+  .jw-months-wrap{margin:0 0 16px}
+  .jw-months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .jw-month{
+    display:grid;justify-items:center;gap:1px;padding:8px 2px;border-radius:9px;
+    border:1px solid rgba(242,233,220,.12);background:rgba(242,233,220,.03)
   }
+  .jw-month__no{font-size:11.5px;color:var(--jw-ink)}
+  .jw-month__ganji{font-size:11px;color:var(--jw-muted);font-family:var(--jw-font-serif)}
+  .jw-month__tag{font-size:9.5px;color:var(--jw-muted)}
+  .jw-month.is-caution{border-color:rgba(217,140,106,.5);background:rgba(217,140,106,.09)}
+  .jw-month.is-caution .jw-month__tag{color:#F0BFA6}
+  .jw-month.is-good{border-color:rgba(159,201,164,.45);background:rgba(159,201,164,.08)}
+  .jw-month.is-good .jw-month__tag{color:#BEE3C2}
 
   /* locked */
   .jw-lock{
@@ -190,58 +221,35 @@
     background:linear-gradient(180deg,rgba(212,175,55,.09),rgba(212,175,55,.02))
   }
   .jw-lock__head{display:flex;gap:12px;align-items:flex-start}
-  .jw-lock__icon{font-size:20px;line-height:1.2;filter:grayscale(.2)}
+  .jw-lock__icon{font-size:20px;line-height:1.2}
   .jw-lock__head h3{margin:0 0 4px;font-size:15.5px}
   .jw-lock__head p{margin:0;font-size:12.5px;color:var(--jw-muted)}
-  .jw-lock__list{
-    margin:14px 0 16px;padding:0;list-style:none;display:grid;gap:9px;
-    font-size:13.5px;color:#DDD5C7
-  }
-  .jw-lock__list li{position:relative;padding-left:16px}
-  .jw-lock__list li::before{content:"·";position:absolute;left:4px;color:var(--jw-gold)}
-  .jw-blur{filter:blur(5px);opacity:.75;user-select:none;pointer-events:none}
-  .jw-plan__name{line-height:1.45}
-  .jw-plan__price-in{font-family:var(--jw-font-serif);color:var(--jw-gold-soft);font-size:14.5px;white-space:nowrap;margin-left:6px}
-
-  /* 첫 화면 — 39쪽 리포트 예시 스트립(입력 전 이탈 방지) */
-  .jw-sample{
-    display:grid;gap:9px;margin:0 0 14px;padding:11px 12px 12px;border-radius:14px;
-    border:1px solid rgba(242,233,220,.12);background:rgba(255,255,255,.03)
-  }
-  .jw-sample__head{display:flex;align-items:center;gap:8px;margin:0;font-size:11.5px;color:var(--jw-muted);line-height:1.4}
-  .jw-sample__tag{
-    flex:none;padding:2px 8px;border-radius:999px;border:1px solid var(--jw-line-strong);
-    background:rgba(212,175,55,.1);color:var(--jw-gold-soft);font-size:10.5px;letter-spacing:.1em
-  }
-  .jw-sample__shots{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin:0}
-  .jw-sample__shot{display:grid;gap:4px;margin:0;min-width:0}
-  .jw-sample__box{
-    position:relative;display:block;height:72px;overflow:hidden;border-radius:9px;
-    background:#0B0C10;border:1px solid rgba(242,233,220,.1)
-  }
-  .jw-sample__box img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-  .jw-sample__shot--locked .jw-sample__box img{filter:blur(1.2px) saturate(.9);opacity:.88}
-  .jw-sample__lock{
-    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-size:16px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.75)
-  }
-  .jw-sample__shot figcaption{font-size:10px;color:#9A9488;letter-spacing:.02em}
-  .jw-sample__note{margin:0;font-size:10.5px;color:#7E796F;line-height:1.5}
-
-  /* 잠금 문구 — 개인화 + 모자이크 3줄 */
-  .jw-lock__list--redact{gap:8px;margin:14px 0 16px;font-size:12.5px}
+  .jw-blur{filter:blur(5px);opacity:.7;user-select:none;pointer-events:none}
+  .jw-lock__list--redact{gap:8px;margin:14px 0 16px;padding:0;list-style:none;font-size:12.5px;display:grid}
   .jw-lock__list--redact li{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:8px 10px;border-radius:9px;border:1px dashed rgba(242,233,220,.16);
     background:rgba(242,233,220,.035);color:#DDD5C7
   }
-  .jw-lock__list--redact li::before{content:none}
   .jw-redact{
     flex:none;color:var(--jw-gold-soft);font-weight:600;letter-spacing:.14em;
     filter:blur(4px);user-select:none;pointer-events:none
   }
+  .jw-plans{display:grid;gap:10px}
+  .jw-plan{
+    display:grid;gap:2px;text-align:left;cursor:pointer;font-family:inherit;
+    padding:14px 16px;border-radius:12px;background:var(--jw-card);
+    border:1px solid var(--jw-line-strong);color:var(--jw-ink);transition:.16s
+  }
+  .jw-plan:hover{transform:translateY(-1px);border-color:var(--jw-gold)}
+  .jw-plan--full{background:linear-gradient(180deg,rgba(212,175,55,.16),rgba(212,175,55,.06))}
+  .jw-plan__name{font-size:14.5px;font-weight:600;line-height:1.45}
+  .jw-plan__price-in{font-family:var(--jw-font-serif);color:var(--jw-gold-soft);font-size:14.5px;white-space:nowrap;margin-left:6px}
+  .jw-plan__desc{font-size:12px;color:var(--jw-muted)}
+  .jw-lock__note{margin:14px 0 0;font-size:11.5px;color:var(--jw-muted)}
+  .jw-order-out{display:none!important}
 
-  /* 바로 접수 — 이름·이메일 2칸 */
+  /* 바로 접수 — 이름·이메일 2칸(+고민/질문) */
   .jw-order{
     margin-top:18px;border:1px solid var(--jw-line-strong);border-radius:14px;padding:18px;
     background:linear-gradient(180deg,rgba(212,175,55,.1),rgba(212,175,55,.02))
@@ -250,12 +258,13 @@
   .jw-order__lead{margin:0 0 14px;font-size:12.8px;color:var(--jw-muted);line-height:1.62}
   .jw-order__fields{display:grid;gap:10px;margin-bottom:12px}
   .jw-order__f{display:grid;gap:6px;font-size:12.5px;color:var(--jw-gold-soft)}
-  .jw-order input[type="text"],.jw-order input[type="email"]{
+  .jw-order input[type="text"],.jw-order input[type="email"],.jw-order select,.jw-order textarea{
     width:100%;appearance:none;background:var(--jw-card);color:var(--jw-ink);
     border:1px solid rgba(242,233,220,.14);border-radius:10px;padding:11px 12px;
     font-size:15px;font-family:inherit
   }
-  .jw-order input:focus-visible{outline:2px solid var(--jw-gold);outline-offset:2px}
+  .jw-order textarea{min-height:64px;resize:vertical;line-height:1.55}
+  .jw-order input:focus-visible,.jw-order select:focus-visible,.jw-order textarea:focus-visible{outline:2px solid var(--jw-gold);outline-offset:2px}
   .jw-order__submit{
     width:100%;margin-top:12px;border:0;border-radius:12px;cursor:pointer;
     background:linear-gradient(180deg,var(--jw-gold-soft),var(--jw-gold));color:#181509;
@@ -299,50 +308,33 @@
     margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:12px;
     border:1px solid rgba(217,140,106,.5);background:rgba(217,140,106,.1);color:#F0C3AC
   }
-  @media (max-width:360px){
-    .jw-sample__box{height:66px}
-    .jw-lock__list--redact li{font-size:11.5px;padding:7px 9px;gap:6px}
-    .jw-redact{letter-spacing:.06em}
-  }
-  .jw-plans{display:grid;gap:10px}
-  .jw-plan{
-    display:grid;gap:2px;text-align:left;cursor:pointer;font-family:inherit;
-    padding:14px 16px;border-radius:12px;background:var(--jw-card);
-    border:1px solid var(--jw-line-strong);color:var(--jw-ink);transition:.16s
-  }
-  .jw-plan:hover{transform:translateY(-1px);border-color:var(--jw-gold)}
-  .jw-plan--full{background:linear-gradient(180deg,rgba(212,175,55,.16),rgba(212,175,55,.06))}
-  .jw-plan__name{font-size:14.5px;font-weight:600}
-  .jw-plan__price{font-family:var(--jw-font-serif);font-size:19px;color:var(--jw-gold-soft)}
-  .jw-plan__desc{font-size:12px;color:var(--jw-muted)}
-  .jw-lock__note{margin:14px 0 0;font-size:11.5px;color:var(--jw-muted)}
-  .jw-order-out{
-    margin:18px 0 0;padding:12px;border-radius:10px;font-size:11.5px;line-height:1.6;
-    background:#0B0C10;border:1px dashed rgba(242,233,220,.18);color:#B9C3B5;
-    white-space:pre-wrap;word-break:break-all;max-height:280px;overflow:auto
-  }
 
-  /* demo order form */
-  .jw-demo{margin:22px auto 0;max-width:680px;font-size:13px;color:var(--jw-muted)}
-  .jw-demo summary{cursor:pointer;color:var(--jw-gold-soft);font-size:13px}
-  .jw-demo form{display:grid;gap:10px;margin-top:14px;padding:16px;border:1px dashed rgba(242,233,220,.16);border-radius:12px}
-  .jw-demo label{display:grid;gap:4px;font-size:12px}
-  .jw-demo input,.jw-demo select{
-    background:var(--jw-card);border:1px solid rgba(242,233,220,.14);border-radius:8px;
-    padding:8px 10px;color:var(--jw-ink);font-family:inherit;font-size:13px
+  /* 3단 상품 안내 */
+  .jw-ladder{max-width:680px;margin:22px auto 0;display:grid;gap:8px}
+  .jw-ladder__row{
+    display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;
+    padding:12px 14px;border-radius:12px;border:1px solid rgba(242,233,220,.1);background:rgba(255,255,255,.02)
   }
-  .jw-demo .jw-row{grid-template-columns:1fr 1fr}
-  .jw-demo__note{font-size:11.5px;margin:0}
+  .jw-ladder__step{font-family:var(--jw-font-serif);font-size:11px;letter-spacing:.14em;color:var(--jw-gold)}
+  .jw-ladder__name{font-size:13.5px;color:var(--jw-ink);line-height:1.45}
+  .jw-ladder__name em{display:block;font-style:normal;font-size:11.5px;color:var(--jw-muted)}
+  .jw-ladder__price{font-family:var(--jw-font-serif);font-size:15px;color:var(--jw-gold-soft);white-space:nowrap}
 
   .jw-footer{max-width:680px;margin:26px auto 0;font-size:11.5px;color:#7E796F;line-height:1.75;text-align:center}
   .jw-footer p{margin:6px 0}
+  .jw-footer a{color:var(--jw-muted);text-decoration:none;border-bottom:1px solid rgba(242,233,220,.22)}
   @media (max-width:460px){
-    .jw-cards{grid-template-columns:1fr}
     .jw-row--3{grid-template-columns:1fr 1fr}
     .jw-row--3 > :first-child{grid-column:1 / -1}
+    .jw-ladder__row{grid-template-columns:52px 1fr auto;gap:8px;padding:11px 12px}
+    .jw-ladder__name{font-size:12.5px}
   }
-  .jw-order-out{display:none!important}
-  .jw-footer a{color:var(--jw-muted);text-decoration:none;border-bottom:1px solid rgba(242,233,220,.22)}
+  @media (max-width:360px){
+    .jw-pillar{padding:9px 2px 8px}
+    .jw-pillar__ko{font-size:9.5px}
+    .jw-lock__list--redact li{font-size:11.5px;padding:7px 9px;gap:6px}
+    .jw-redact{letter-spacing:.06em}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -354,32 +346,22 @@
   </header>
 
   <div class="jw-hero">
-    <h1>2027년, 내 띠는<br><em>어떤 자리</em>에 서 있을까</h1>
-    <p>내 띠와 연주 오행, 정미년과의 관계까지 먼저 무료로 확인하세요.</p>
+    <h1>2027년, 내 사주 여덟 글자와<br><em>가장 조심할 달</em>까지</h1>
+    <p>생년월일 넣으면 지금 이 화면에서 바로 계산해 무료로 보여드립니다.</p>
+    <ul class="jw-hero__points">
+      <li>사주 8글자 즉시</li>
+      <li>일주 성격 1줄</li>
+      <li>2027 조심할 달 1개</li>
+    </ul>
   </div>
-
-  <section class="jw-sample" aria-label="39쪽 리포트 예시 미리보기">
-    <p class="jw-sample__head"><span class="jw-sample__tag">리포트 예시</span>무료 맛보기 다음에 이어지는 39쪽은 이렇게 나옵니다</p>
-    <div class="jw-sample__shots">
-      <figure class="jw-sample__shot">
-        <span class="jw-sample__box"><img src="../assets/preview/zoom-summary.jpg" alt="39쪽 리포트 첫 장 — 연주·월주·일주·시주 원국표 예시" loading="lazy" decoding="async" width="1001" height="274"></span>
-        <figcaption>1장 · 원국표</figcaption>
-      </figure>
-      <figure class="jw-sample__shot jw-sample__shot--locked">
-        <span class="jw-sample__box"><img src="../assets/preview/zoom-locked.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="821" height="1218"><span class="jw-sample__lock" aria-hidden="true">🔒</span></span>
-        <figcaption>7–39쪽 · 월별 흐름</figcaption>
-      </figure>
-    </div>
-    <p class="jw-sample__note">※ 실제 리포트에서 본인 사주로 다시 계산해 드립니다. 원국표는 무료 맛보기에서도 일부 보입니다.</p>
-  </section>
 
   <section class="jw" id="janwol-preview" data-janwol-widget data-target-year="2027" aria-labelledby="jw-title">
     <form class="jw-form" id="jw-form" novalidate>
       <h2 id="jw-title" class="jw-eyebrow" style="margin:0">무료 맛보기</h2>
 
       <div class="jw-field">
-        <label class="jw-field__label" for="jw-name">이름</label>
-        <input type="text" id="jw-name" name="name" autocomplete="name" maxlength="20" placeholder="리포트에 표시할 이름">
+        <label class="jw-field__label" for="jw-name">이름 <span>선택</span></label>
+        <input type="text" id="jw-name" name="name" autocomplete="name" maxlength="20" placeholder="비우면 '당신'으로 표시됩니다">
       </div>
 
       <div class="jw-field">
@@ -405,7 +387,7 @@
       </div>
 
       <div class="jw-field">
-        <span class="jw-field__label">성별</span>
+        <span class="jw-field__label">성별 <span>대운 방향에만 씁니다</span></span>
         <div class="jw-chips" role="radiogroup" aria-label="성별">
           <label class="jw-chip"><input type="radio" name="jw-gender" value="female" id="jw-gender-female"><span>여성</span></label>
           <label class="jw-chip"><input type="radio" name="jw-gender" value="male" id="jw-gender-male"><span>남성</span></label>
@@ -420,14 +402,31 @@
         </label>
       </div>
 
-      <button type="submit" class="jw-submit" id="jw-submit">무료로 내 띠·기운 보기</button>
+      <button type="submit" class="jw-submit" id="jw-submit">내 사주 8글자 무료로 보기</button>
       <p class="jw-error" id="jw-error" role="alert" hidden></p>
-      <p class="jw-form__note">입력한 정보는 이 페이지 안에서만 계산됩니다. 신청 버튼을 누를 때만 주문에 필요한 정보가 주문 페이지로 넘어갑니다.</p>
+      <p class="jw-form__note">입력한 정보는 이 페이지 안에서만 계산됩니다. 신청 버튼을 누를 때만 주문에 필요한 정보가 전송됩니다.</p>
     </form>
 
     <div class="jw-result" id="jw-result" hidden></div>
   </section>
 
+  <div class="jw-ladder" aria-label="상품 3단 안내">
+    <div class="jw-ladder__row">
+      <span class="jw-ladder__step">STEP 1</span>
+      <span class="jw-ladder__name">2027 타이밍 시그널 카드<em>치고 나갈 달 · 조심할 달 · 피할 행동 3줄</em></span>
+      <span class="jw-ladder__price">4,900원</span>
+    </div>
+    <div class="jw-ladder__row">
+      <span class="jw-ladder__step">STEP 2</span>
+      <span class="jw-ladder__name">고민 1개 + 고전 원문 처방전<em>연애 · 재회 · 이직 · 금전 중 1개</em></span>
+      <span class="jw-ladder__price">9,900원</span>
+    </div>
+    <div class="jw-ladder__row">
+      <span class="jw-ladder__step">STEP 3</span>
+      <span class="jw-ladder__name">39쪽 종합 + 내 질문 2개<em>5대 고전 리포트 + 맞춤 풀이</em></span>
+      <span class="jw-ladder__price">24,900원</span>
+    </div>
+  </div>
 
   <footer class="jw-footer">
     <p>잔월의 무료 맛보기는 전통 명리 이론을 참고자료로 제공합니다. 미래를 확정하거나 의학·법률·투자 판단을 대신하지 않습니다.</p>
@@ -438,20 +437,21 @@
 
 <script src="../config.js"></script>
 <script src="../tracking.js"></script>
-<script src="./preview_widget.js"></script>
+<script src="./saju_widget.js?v=2"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(이름·이메일 2칸) → 입금 계좌 안내
  * ------------------------------------------------------------------
- *  · 이미 입력한 생년월일·띠·성별은 그대로 주문 payload로 넘긴다.
+ *  · 상품 3단: signal(4,900) / single(9,900, 고민 1개) / full(24,900, 질문 2개)
+ *  · 이미 입력한 생년월일·사주는 그대로 주문 payload로 넘긴다.
  *  · 주문은 메인 웹샵(app.js)과 같은 GAS 엔드포인트(config.js formEndpoint)로
  *    같은 필드 이름·같은 형식(JSON, text/plain)으로 보낸다.
- *  · 기존 경로(웹샵 #apply + sessionStorage 'janwol:previewOrder')도 대체 링크로 남긴다.
  */
 (function () {
   var cfg = window.SAJU_CONFIG || {};
   var bank = cfg.bank || {};
   var PLANS = (window.JanwolPreview && window.JanwolPreview.PLANS) || {};
-  var PRODUCT_OF = { single: 'A', full: 'B' };
+  var PRODUCT_OF = { signal: 'C', single: 'A', full: 'B' };
+  var WORRIES = ['연애', '재회', '이직', '금전', '기타(직접 입력)'];
   var current = { payload: null, profile: null };
 
   function esc(v) {
@@ -485,29 +485,19 @@
       var original = btn.textContent;
       btn.textContent = '복사됨';
       btn.classList.add('is-done');
-      setTimeout(function () {
-        btn.textContent = original;
-        btn.classList.remove('is-done');
-      }, 1600);
+      setTimeout(function () { btn.textContent = original; btn.classList.remove('is-done'); }, 1600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(text); done(); });
-    } else {
-      legacyCopy(text);
-      done();
-    }
+    } else { legacyCopy(text); done(); }
   }
   function legacyCopy(text) {
     try {
       var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
     } catch (e) { /* 무시 */ }
   }
 
@@ -516,16 +506,12 @@
     var p = current.payload;
     if (!p) return;
     var data = {
-      plan: p.plan,
-      product: p.productId,
-      price: p.price,
+      plan: p.plan, product: p.formProduct, price: p.price,
       name: name || p.customer.name,
-      gender: p.customer.gender,
-      calendar: p.customer.calendar,
-      birthSolar: p.customer.birthSolar,
-      birthLunar: p.customer.birthLunar,
-      birthTime: p.customer.birthTime,
-      timeKnown: p.customer.timeKnown,
+      gender: p.customer.gender, calendar: p.customer.calendar,
+      birthSolar: p.customer.birthSolar, birthLunar: p.customer.birthLunar,
+      birthTime: p.customer.birthTime, timeKnown: p.customer.timeKnown,
+      worry: p.worry || '', question1: p.question1 || '', question2: p.question2 || '',
       source: p.source
     };
     try { sessionStorage.setItem('janwol:previewOrder', JSON.stringify(data)); } catch (e) { /* 무시 */ }
@@ -537,11 +523,19 @@
     var p = current.payload;
     var cust = p.customer;
     var mode = cust.timeKnown ? 'exact' : 'unknown';
+    var noteParts = [];
+    if (p.plan === 'single' && p.worry) noteParts.push('[고민] ' + p.worry);
+    if (p.plan === 'full') {
+      if (p.question1) noteParts.push('[질문1] ' + p.question1);
+      if (p.question2) noteParts.push('[질문2] ' + p.question2);
+    }
+    if (p.preview) noteParts.push('[사주] ' + (p.preview.pillars ? [p.preview.pillars.year, p.preview.pillars.month, p.preview.pillars.day, p.preview.pillars.hour].filter(Boolean).join(' ') : ''));
     return {
       product: PRODUCT_OF[p.plan] || 'A',
+      plan: p.plan,
       name: name,
       gender: cust.gender === 'female' ? '여' : '남',
-      calendar: 'solar',
+      calendar: cust.calendar || 'solar',
       is_leap: false,
       birth_date: cust.birthSolar,
       birth_time_mode: mode,
@@ -549,12 +543,37 @@
       birth_time: cust.timeKnown ? (cust.birthTime || '') : '',
       time_known: !!cust.timeKnown,
       time_precision: mode,
-      note: '',
+      worry: p.worry || '',
+      question1: p.question1 || '',
+      question2: p.question2 || '',
+      note: noteParts.join(' | '),
       email: email,
       phone: '',
       depositor: name,
       meta: readMeta()
     };
+  }
+
+  function worryFieldHtml(plan, payload) {
+    if (plan !== 'single') return '';
+    var opts = WORRIES.map(function (w) {
+      return '<option value="' + esc(w) + '">' + esc(w) + '</option>';
+    }).join('');
+    return '<label class="jw-order__f">고민 선택' +
+      '<select id="jw-order-worry">' + opts + '</select>' +
+      '</label>' +
+      '<label class="jw-order__f" id="jw-order-worry-custom-wrap" hidden>고민 직접 입력' +
+      '<input type="text" id="jw-order-worry-custom" maxlength="60" placeholder="예: 이번 이직을 해도 될까요">' +
+      '</label>';
+  }
+  function questionFieldsHtml(plan) {
+    if (plan !== 'full') return '';
+    return '<label class="jw-order__f">질문 1' +
+        '<input type="text" id="jw-order-q1" maxlength="80" placeholder="예: 올해 이직운은 어떤가요">' +
+      '</label>' +
+      '<label class="jw-order__f">질문 2' +
+        '<input type="text" id="jw-order-q2" maxlength="80" placeholder="예: 2027년 재물 흐름은">' +
+      '</label>';
   }
 
   function startOrder(payload, profile) {
@@ -566,16 +585,14 @@
     if (!lock) return;
     var plan = PLANS[payload.plan] || {};
     var targetYear = (profile && profile.targetYear) || 2027;
-    var cta = payload.plan === 'full'
-      ? '39쪽 전체 풀이 열기 (' + won(payload.price) + ')'
-      : '내 ' + targetYear + '년 조심할 달 확인하기 (' + won(payload.price) + ')';
+    var cta = plan.cta || ('내 ' + targetYear + '년 흐름 확인하기 (' + won(payload.price) + ')');
     var old = resultBox.querySelector('#jw-order');
     if (old && old.parentNode) old.parentNode.removeChild(old);
 
     var html = '' +
       '<div class="jw-eyebrow">신청 · 확인은 두 칸만</div>' +
       '<h3>' + esc(plan.name || payload.productName || '') + ' · ' + won(payload.price) + '</h3>' +
-      '<p class="jw-order__lead">방금 확인한 생년월일·띠·성별은 그대로 접수됩니다. ' +
+      '<p class="jw-order__lead">방금 확인한 사주는 그대로 접수됩니다. ' +
         '이름과 리포트 받을 이메일만 확인하고 누르면 바로 입금 계좌를 보여드려요.</p>' +
       '<div class="jw-order__fields">' +
         '<label class="jw-order__f">이름' +
@@ -584,9 +601,11 @@
         '<label class="jw-order__f">받을 이메일' +
           '<input type="email" id="jw-order-email" autocomplete="email" inputmode="email" placeholder="example@email.com">' +
         '</label>' +
+        worryFieldHtml(payload.plan, payload) +
+        questionFieldsHtml(payload.plan) +
       '</div>' +
       '<label class="jw-check"><input type="checkbox" id="jw-order-agree"> 개인정보 수집·이용에 동의합니다 *</label>' +
-      '<p class="jw-order__note">수집 항목: 이름·생년월일시·이메일. 목적: 리포트 작성·발송. 보유기간: 발송 완료 후 90일.</p>' +
+      '<p class="jw-order__note">수집 항목: 이름·생년월일시·이메일·(선택)고민·질문. 목적: 리포트 작성·발송. 보유기간: 발송 완료 후 90일.</p>' +
       '<p class="jw-error" id="jw-order-error" role="alert" hidden></p>' +
       '<button type="button" class="jw-order__submit" id="jw-order-submit">' + esc(cta) + '</button>' +
       '<button type="button" class="jw-order__alt" id="jw-order-alt">웹샵 신청서에서 직접 확인하기</button>' +
@@ -600,12 +619,35 @@
     box.innerHTML = html;
     lock.parentNode.insertBefore(box, lock.nextSibling);
 
+    var worrySel = document.getElementById('jw-order-worry');
+    if (worrySel) {
+      worrySel.addEventListener('change', function () {
+        var wrap = document.getElementById('jw-order-worry-custom-wrap');
+        if (wrap) wrap.hidden = worrySel.value.indexOf('기타') !== 0;
+        if (current.payload) current.payload.worry = readWorry();
+      });
+    }
     document.getElementById('jw-order-submit').addEventListener('click', function () { submitOrder(); });
     document.getElementById('jw-order-alt').addEventListener('click', function () {
       legacyHandoff((document.getElementById('jw-order-name').value || '').trim());
     });
     try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
     track('inline_order_open', { product: payload.plan, value: payload.price });
+  }
+
+  function readWorry() {
+    var sel = document.getElementById('jw-order-worry');
+    if (!sel) return '';
+    if (sel.value.indexOf('기타') === 0) {
+      var custom = document.getElementById('jw-order-worry-custom');
+      var v = custom ? custom.value.trim() : '';
+      return v ? '[기타] ' + v : '';
+    }
+    return sel.value;
+  }
+  function readField(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
   }
 
   function submitOrder() {
@@ -621,6 +663,14 @@
     if (!name) problems.push('이름을 입력해 주세요.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problems.push('리포트를 받을 이메일을 정확히 입력해 주세요.');
     if (!agreeEl.checked) problems.push('개인정보 수집·이용에 동의해 주세요.');
+    if (current.payload && current.payload.plan === 'single') {
+      current.payload.worry = readWorry();
+      if (!current.payload.worry) problems.push('풀어 드릴 고민을 골라 주세요.');
+    }
+    if (current.payload && current.payload.plan === 'full') {
+      current.payload.question1 = readField('jw-order-q1');
+      current.payload.question2 = readField('jw-order-q2');
+    }
     if (problems.length) {
       errBox.innerHTML = '<strong>확인해 주세요.</strong><ul>' +
         problems.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
@@ -665,6 +715,9 @@
     html += '<div class="jw-paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
     html += '<dl class="jw-paid__dl">';
     html += '<div><dt>상품</dt><dd>' + esc(plan.name || p.productName || '') + '</dd></div>';
+    if (p.worry) html += '<div><dt>고민</dt><dd>' + esc(p.worry) + '</dd></div>';
+    if (p.question1) html += '<div><dt>질문 1</dt><dd>' + esc(p.question1) + '</dd></div>';
+    if (p.question2) html += '<div><dt>질문 2</dt><dd>' + esc(p.question2) + '</dd></div>';
     html += '<div><dt>은행</dt><dd>' + esc(bank.bankName || '') + '</dd></div>';
     html += '<div><dt>계좌번호</dt><dd><b>' + esc(bank.accountNumber || '') + '</b>' +
       '<button type="button" class="jw-copy" id="jw-copy-account">복사</button></dd></div>';

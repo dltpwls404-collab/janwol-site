@@ -31,8 +31,8 @@
     var form = document.getElementById("apply-form");
     if (!form) return;
 
-    // 1) 상품 — 위젯의 single/full 을 신청서의 A/B 로 옮긴다.
-    var productMap = { single: "A", full: "B" };
+    // 1) 상품 — 위젯의 signal/single/full 을 신청서의 C/A/B 로 옮긴다.
+    var productMap = { signal: "C", single: "A", full: "B" };
     if (productMap[d.plan]) setRadio("product", productMap[d.plan]);
 
     // 2) 성별
@@ -73,6 +73,25 @@
         timeEl.dispatchEvent(new Event("input", { bubbles: true }));
       }
     }
+
+    // 5-1) 고민 · 질문
+    if (d.worry) {
+      var worrySel = document.getElementById("worry");
+      if (worrySel) {
+        if (String(d.worry).indexOf("[기타]") === 0) {
+          worrySel.value = "기타";
+          var custom = document.getElementById("worry_custom");
+          if (custom) custom.value = String(d.worry).replace("[기타]", "").trim();
+        } else {
+          worrySel.value = d.worry;
+        }
+        worrySel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    ["question1", "question2"].forEach(function (key) {
+      var el = document.getElementById(key);
+      if (el && d[key]) el.value = d[key];
+    });
 
     // 6) 안내 문구 + 신청 폼으로 이동
     var note = document.createElement("p");
