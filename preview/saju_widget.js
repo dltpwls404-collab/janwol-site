@@ -1197,6 +1197,38 @@
       }).join('') + '</div>';
   }
 
+  /* 결과 공유용 문구 — 생년월일은 담지 않고 여덟 글자와 조심할 달만 담는다. */
+  function shareTextOf(profile) {
+    var saju = profile.saju, c = profile.target.caution;
+    var eight = [
+      saju.pillars.year.hanja, saju.pillars.month.hanja, saju.pillars.day.hanja,
+      saju.pillars.hour ? saju.pillars.hour.hanja : '?'
+    ];
+    var lines = [
+      '제 사주 여덟 글자는 ' + eight.join(' ') + '.',
+      saju.zodiac.name + ' · 일간 ' + saju.ilju.stem + '(' + ELEMENT_HANJA[saju.ilju.stemElement] + ') · ' + saju.strength + '.',
+      c ? profile.targetYear + '년 ' + profile.targetGanji.label + '년에 가장 조심할 달은 ' + c.startMonth + '월이래요.' : '',
+      '생년월일만 넣으면 무료로 볼 수 있어요 → https://janwol.pages.dev/preview/'
+    ];
+    return lines.filter(Boolean).join('\n');
+  }
+
+  function copyText(text, done) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { /* 무시 */ }
+      if (done) done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { if (done) done(); }, fallback);
+    } else { fallback(); }
+  }
+
   function resultHtml(profile) {
     var saju = profile.saju;
     var target = profile.target;
@@ -1251,6 +1283,25 @@
           '<div class="jw-bars" id="jw-out-elements">' + elementBars(profile.elementCounts) + '</div>' +
         '</article>' +
         boundaryNote +
+        /* 1순위 CTA — 무료 결과 바로 아래, 4,900원 타이밍 카드 */
+        '<article class="jw-cta" id="jw-cta-signal" aria-labelledby="jw-cta-title">' +
+          '<div class="jw-cta__head">' +
+            '<span class="jw-cta__badge">STEP 1 · 가볍게</span>' +
+            '<span class="jw-cta__price">' + PLANS.signal.priceText + '</span>' +
+          '</div>' +
+          '<h3 class="jw-cta__title" id="jw-cta-title">내 ' + profile.targetYear + '년 핵심 전환점 보기</h3>' +
+          '<ul class="jw-cta__list">' +
+            '<li><b>치고 나갈 달</b> — ' + profile.targetYear + '년에 밀어붙여도 되는 시기</li>' +
+            '<li><b>피할 행동 3줄</b> — 그 달에 어긋나기 쉬운 일</li>' +
+          '</ul>' +
+          '<button type="button" class="jw-cta__btn" data-jw-plan="signal">내 타이밍 카드 받기 · ' + PLANS.signal.priceText + '</button>' +
+          '<p class="jw-cta__note">이름·이메일 두 칸이면 끝 — 바로 입금 계좌가 뜹니다 · 카드 한 장 · 제작 착수 전 100% 환불</p>' +
+        '</article>' +
+        '<div class="jw-share">' +
+          '<span class="jw-share__label">내 8글자 결과 공유하기</span>' +
+          '<button type="button" class="jw-share__btn" data-jw-share>복사</button>' +
+          '<p class="jw-share__hint">카톡·스레드에 붙여넣기 · 생년월일은 담기지 않습니다</p>' +
+        '</div>' +
         '<div class="jw-lock" id="jw-lock">' +
           '<div class="jw-lock__head">' +
             '<span class="jw-lock__icon" aria-hidden="true">🔒</span>' +
@@ -1508,6 +1559,25 @@
     root.addEventListener('click', function (event) {
       var trigger = event.target.closest('[data-jw-plan]');
       if (trigger) { event.preventDefault(); selectPlan(trigger.getAttribute('data-jw-plan')); return; }
+      var shareBtn = event.target.closest('[data-jw-share]');
+      if (shareBtn && current.profile) {
+        event.preventDefault();
+        var shareText = shareTextOf(current.profile);
+        copyText(shareText, function () {
+          var label = shareBtn.getAttribute('data-label') || shareBtn.textContent;
+          shareBtn.setAttribute('data-label', label);
+          shareBtn.textContent = '복사했어요';
+          shareBtn.classList.add('is-done');
+          setTimeout(function () {
+            shareBtn.textContent = label;
+            shareBtn.classList.remove('is-done');
+          }, 2200);
+        });
+        if (typeof root.dispatchEvent === 'function') {
+          root.dispatchEvent(new CustomEvent('janwol:shareCopy', { detail: { text: shareText }, bubbles: true }));
+        }
+        return;
+      }
       var resetter = event.target.closest('[data-jw-reset]');
       if (resetter) {
         event.preventDefault();
