@@ -1298,6 +1298,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: #f2f3f5; }
 @media (max-width: 639px) {
   .topbar-tagline { display: none; }
   .topbar { justify-content: space-between; }
+  /* iOS는 입력칸 글자가 16px 미만이면 탭할 때 화면을 확대한다 — 신청서가 확대·축소로 끊기지 않게 16px 유지 */
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"],
+  .field input[type="date"], .field input[type="time"], .field select, .field textarea { font-size: 16px; }
   .hero { padding: 84px 18px 70px; min-height: 88vh; }
   .hero-copy { font-size: 18.5px; }
   .hero-moon { background-position: 64% 16%; background-size: 175%; }

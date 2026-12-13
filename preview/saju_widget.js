@@ -384,6 +384,7 @@
   };
 
   // ---- 3단 상품 ----------------------------------------------------
+  var KAKAO_URL = (window.SAJU_CONFIG && window.SAJU_CONFIG.contact && window.SAJU_CONFIG.contact.kakaoUrl) || '';
   var PLANS = {
     signal: {
       id: 'signal',
@@ -1296,6 +1297,11 @@
           '</ul>' +
           '<button type="button" class="jw-cta__btn" data-jw-plan="signal">내 타이밍 카드 받기 · ' + PLANS.signal.priceText + '</button>' +
           '<p class="jw-cta__note">이름·이메일 두 칸이면 끝 — 바로 입금 계좌가 뜹니다 · 카드 한 장 · 제작 착수 전 100% 환불</p>' +
+          '<p class="jw-cta__trust">' +
+            '<a href="../#reviews" target="_blank" rel="noopener" data-jw-trust="proof">계산 근거 보기</a>' +
+            (KAKAO_URL ? '<span class="jw-cta__dot" aria-hidden="true">·</span><a href="' + escapeHtml(KAKAO_URL) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') +
+            '<span class="jw-cta__dot" aria-hidden="true">·</span>평균 24시간 발송' +
+          '</p>' +
         '</article>' +
         '<div class="jw-share">' +
           '<span class="jw-share__label">내 8글자 결과 공유하기</span>' +
