@@ -701,6 +701,73 @@
     box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
   }
 
+  /* GAS 접수 실패 — "입금 안내"로 넘어가지 않고 재시도 안내 + 카카오톡 폴백을 보여 준다. */
+  function renderGasFailure(err) {
+    var box = document.getElementById("apply-result");
+    if (!box) return;
+    var reason = String((err && err.message) || "");
+    var why;
+    if (reason.indexOf("timeout") === 0) {
+      why = "접수 서버 응답이 25초 안에 오지 않았습니다.";
+    } else if (reason.indexOf("http-") === 0) {
+      why = "접수 서버가 오류를 돌려주었습니다.";
+    } else if (reason.indexOf("server-") === 0) {
+      why = "접수 서버가 신청을 저장하지 못했습니다.";
+    } else {
+      why = "접수 서버에 연결하지 못했습니다.";
+    }
+    box.hidden = false;
+    box.classList.add("is-error");
+    box.innerHTML =
+      "<h3>접수가 완료되지 않았습니다</h3>" +
+      "<p>" + escapeHtml(why) + " 방금 신청은 저장되지 않았을 수 있습니다. 아래 버튼으로 한 번 더 신청해 주세요 — 같은 이름·이메일로 다시 신청해도 중복으로 접수되지 않습니다.</p>" +
+      '<p style="margin-top:12px"><button type="button" class="btn btn-solid" id="apply-retry">다시 신청하기</button></p>' +
+      '<p style="margin-top:10px">계속 안 되면 <a href="https://open.kakao.com/o/p3gkbj1i" target="_blank" rel="noopener">카카오톡 오픈채팅</a>에 이름·생년월일시·이메일만 남겨 주세요. 직접 접수해 드립니다.</p>';
+    var retry = document.getElementById("apply-retry");
+    if (retry) {
+      retry.addEventListener("click", function () {
+        box.hidden = true;
+        var form = document.getElementById("apply-form");
+        if (form) {
+          form.hidden = false;
+          try { form.requestSubmit(); } catch (e) { /* 구브라우저 */ }
+        }
+      });
+    }
+    box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+  }
+
+  /* GAS 웹앱은 script.google.com → script.googleusercontent.com 302, 두 응답 모두
+     Access-Control-Allow-Origin: * (2026-12-15 실측). text/plain 은 preflight 없는 단순 요청. */
+  function postGasOrder(endpoint, payload) {
+    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    return fetch(endpoint, {
+      method: "POST",
+      mode: "cors",
+      cache: "no-store",
+      credentials: "omit",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("http-" + res.status);
+      return res.text();
+    }, function (err) {
+      clearTimeout(timer);
+      throw new Error((err && err.name === "AbortError") ? "timeout" : "network");
+    }).then(function (text) {
+      var data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (!data || data.ok !== true) {
+        throw new Error("server-" + ((data && data.error) ? String(data.error).slice(0, 80) : "no-json"));
+      }
+      return data;
+    });
+  }
+
   function setSubmitting(isSubmitting) {
     var btn = document.getElementById("apply-submit");
     btn.disabled = isSubmitting;
@@ -763,17 +830,24 @@
       var done = function () { submitting = false; setSubmitting(false); };
 
       if (cfg.endpointType === "gas") {
-        fetch(endpoint, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify(payload)
-        }).then(function () {
+        /* 예전에는 mode:"no-cors" 로 보내 응답을 읽지 못했다(불투명 응답).
+           저장 실패·예외든 입금 안내가 떴다. 지금은 text/plain 단순 요청으로
+           보내고 GAS가 돌려준 JSON(ok:true)을 확인한 뒤에만 결제 단계로 간다. */
+        postGasOrder(endpoint, payload).then(function (data) {
           done();
-          openPaymentStep(payload, {}, false);
-        }).catch(function () {
+          if (window.janwolTrack) {
+            window.janwolTrack("submit_order_ok", { product: payload.product });
+          }
+          openPaymentStep(payload, data, false);
+        }).catch(function (err) {
           done();
-          fieldError("_form", "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+          if (window.janwolTrack) {
+            window.janwolTrack("submit_order_failed", {
+              product: payload.product,
+              extra: String((err && err.message) || err).slice(0, 120)
+            });
+          }
+          renderGasFailure(err);
         });
         return;
       }

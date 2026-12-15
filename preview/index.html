@@ -133,6 +133,19 @@
   }
   .jw-error ul{margin:6px 0 0;padding-left:18px}
   .jw-error li{margin:2px 0}
+  .jw-error strong{display:block;margin:0 0 5px;font-size:13.5px;color:#F6D2BF}
+  .jw-error p{margin:5px 0 0;font-size:12.5px;line-height:1.65}
+  .jw-error p b{color:#F6D2BF}
+  .jw-error__retry{
+    display:block;width:100%;margin:11px 0 0;border:0;border-radius:11px;cursor:pointer;
+    background:linear-gradient(180deg,var(--jw-gold-soft),var(--jw-gold));color:#181509;
+    font-family:var(--jw-font-serif);font-weight:700;font-size:14.5px;padding:13px 16px
+  }
+  .jw-error__retry:disabled{opacity:.65;cursor:progress}
+  .jw-error__kakao{
+    display:block;margin:9px 0 0;text-align:center;font-size:12.5px;
+    color:var(--jw-gold-soft);text-decoration:underline
+  }
   .jw-form__note{font-size:12px;color:var(--jw-muted);margin:0}
 
   /* result */
@@ -715,7 +728,7 @@
       '</div>' +
       '<label class="jw-check"><input type="checkbox" id="jw-order-agree"> 개인정보 수집·이용에 동의합니다 *</label>' +
       '<p class="jw-order__note">수집 항목: 이름·생년월일시·이메일·(선택)고민·질문. 목적: 리포트 작성·발송. 보유기간: 발송 완료 후 90일.</p>' +
-      '<p class="jw-error" id="jw-order-error" role="alert" hidden></p>' +
+      '<div class="jw-error" id="jw-order-error" role="alert" hidden></div>' +
       '<button type="button" class="jw-order__submit" id="jw-order-submit">' + esc(cta) + '</button>' +
       '<button type="button" class="jw-order__alt" id="jw-order-alt">웹샵 신청서에서 직접 확인하기</button>' +
       (kakaoUrl ? '<p class="jw-order__note">이름·이메일 넣기 번거로우시면 <a href="' + esc(kakaoUrl) + '" target="_blank" rel="noopener">카톡으로 10초 신청</a>하셔도 됩니다.</p>' : '') +
@@ -796,39 +809,125 @@
     errBox.hidden = true;
 
     var body = gasPayload(name, email);
-    var endpoint = cfg.formEndpoint || '';
-    track('submit_order', { product: body.product, value: current.payload.price });
+    var price = current.payload.price;
+    track('submit_order', { product: body.product, value: price });
 
     var btn = document.getElementById('jw-order-submit');
+    var submitLabel = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
-    function finish(failed) { renderPay(body, failed); }
-    if (!endpoint) { setTimeout(function () { finish(true); }, 150); return; }
-    try {
-      fetch(endpoint, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify(body)
-      }).then(function () { finish(false); }).catch(function () { finish(true); });
-    } catch (e) {
-      finish(true);
-    }
+
+    postOrder(body).then(function (data) {
+      track('submit_order_ok', { product: body.product, value: price });
+      renderPay(body, data);
+    }, function (err) {
+      track('submit_order_failed', {
+        product: body.product, value: price, extra: String((err && err.message) || err).slice(0, 120)
+      });
+      if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = submitLabel; }
+      showOrderFailure(err);
+    });
   }
 
-  function renderPay(body, failed) {
+  /* ── 접수 전송 ─────────────────────────────────────────────────────────
+   * 예전 코드는 mode:'no-cors' 로 보냈다. 그 요청의 응답은 불투명(opaque)이라
+   * 저장 성공·실패를 알 수 없는데도 화면은 늘 '접수 완료·입금 안내'로 넘어갔다.
+   * 이제는 ① text/plain 단순 요청(preflight 없음)으로 보내고
+   *        ② GAS가 돌려주는 JSON을 읽어 ok:true 일 때만 접수 완료 화면으로 간다.
+   * GAS 웹앱은 script.google.com → script.googleusercontent.com 으로 302 하며
+   * 두 응답 모두 Access-Control-Allow-Origin: * 를 준다(2026-12-15 실측).
+   * 네트워크 오류·시간 초과·ok:false·JSON 아님 → 모두 실패로 처리한다.
+   * ------------------------------------------------------------------ */
+  var SUBMIT_TIMEOUT_MS = 25000;
+  var KAKAO_OPENCHAT = 'https://open.kakao.com/o/p3gkbj1i';
+
+  function postOrder(body) {
+    var endpoint = cfg.formEndpoint || '';
+    if (!endpoint) return Promise.reject(new Error('no-endpoint'));
+    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, SUBMIT_TIMEOUT_MS);
+    return fetch(endpoint, {
+      method: 'POST',
+      mode: 'cors',
+      cache: 'no-store',
+      credentials: 'omit',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('http-' + res.status);
+      return res.text();
+    }, function (err) {
+      clearTimeout(timer);
+      throw new Error((err && err.name === 'AbortError') ? 'timeout' : 'network');
+    }).then(function (text) {
+      var data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (!data || data.ok !== true) {
+        throw new Error('server-' + ((data && data.error) ? String(data.error).slice(0, 80) : 'no-json'));
+      }
+      return data;
+    });
+  }
+
+  /* 실패 화면 — '접수 완료'를 절대 띄우지 않는다. 폼은 그대로 두고(입력값 유지)
+     오류 안내 + 다시 접수하기 + 카카오톡 오픈채팅 폴백만 보여 준다. */
+  function showOrderFailure(err) {
+    var errBox = document.getElementById('jw-order-error');
+    if (!errBox) return;
+    var reason = String((err && err.message) || '');
+    var why;
+    if (reason.indexOf('no-endpoint') === 0) {
+      why = '지금은 온라인 접수 연결이 열려 있지 않습니다.';
+    } else if (reason.indexOf('timeout') === 0) {
+      why = '접수 서버 응답이 25초 안에 오지 않았습니다.';
+    } else if (reason.indexOf('http-') === 0) {
+      why = '접수 서버가 오류를 돌려주었습니다.';
+    } else if (reason.indexOf('server-') === 0) {
+      why = '접수 서버가 신청을 저장하지 못했습니다.';
+    } else {
+      why = '네트워크 연결이 끊겼습니다.';
+    }
+    var channel = (cfg.contact && cfg.contact.kakaoUrl) || '';
+    errBox.innerHTML =
+      '<strong>접수가 완료되지 않았습니다.</strong>' +
+      '<p>' + esc(why) + ' 방금 신청은 <b>저장되지 않았을 수 있습니다.</b> ' +
+        '아래 <b>다시 접수하기</b>를 눌러 주세요 — 같은 이름·이메일로 다시 신청해도 중복으로 접수되지 않습니다.</p>' +
+      '<p>계속 안 되면 <b>카카오톡 오픈채팅</b>에 이름·생년월일시·이메일만 남겨 주세요. 제가 직접 접수해 드립니다.</p>' +
+      '<button type="button" class="jw-error__retry" id="jw-order-retry">다시 접수하기</button>' +
+      '<a class="jw-error__kakao" href="' + esc(KAKAO_OPENCHAT) + '" target="_blank" rel="noopener">카카오톡 오픈채팅으로 접수하기</a>' +
+      (channel ? '<p class="jw-error__kakao" style="text-decoration:none">또는 카카오톡 채널 <a href="' + esc(channel) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@잔월</a>로 문의</p>' : '');
+    errBox.hidden = false;
+    var retry = document.getElementById('jw-order-retry');
+    if (retry) {
+      retry.addEventListener('click', function () {
+        errBox.hidden = true;
+        submitOrder();
+      });
+    }
+    try { errBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
+  }
+
+  /* 서버가 ok:true 로 확인해 준 뒤에만 부른다. */
+  function renderPay(body, data) {
     var p = current.payload;
     var box = document.getElementById('jw-order');
     if (!box || !p) return;
     var plan = PLANS[p.plan] || {};
     var amount = plan.price || p.price;
     var kakao = (cfg.contact && cfg.contact.kakaoUrl) || '';
+    var orderId = (data && data.order_id) ? String(data.order_id) : '';
+    var isDup = !!(data && data.duplicate);
     var html = '';
-    if (failed) {
-      html += '<p class="jw-paid__warn">접수가 확인되지 않았습니다. 잠시 후 다시 눌러 주시거나 ' +
-        '아래 카카오톡 채널로 신청 내용을 보내 주세요.</p>';
-    }
     html += '<div class="jw-eyebrow">접수 완료 · 입금 안내</div>';
     html += '<h3>입금해 주시면 리포트를 만들어 보내드립니다</h3>';
+    if (isDup) {
+      html += '<p class="jw-paid__note">이미 접수된 신청입니다. 아래 접수번호로 그대로 진행하시면 됩니다.</p>';
+    }
+    if (orderId) {
+      html += '<p class="jw-paid__note">접수번호 <b>' + esc(orderId) + '</b> — 문의하실 때 이 번호를 알려 주시면 바로 찾을 수 있어요.</p>';
+    }
     html += '<div class="jw-paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
     html += '<div class="jw-paid__acct">' +
       '<span class="jw-paid__acct-bank">' + esc(bank.bankName || '') + ' · 예금주 ' + esc(bank.accountHolder || '') + '</span>' +
@@ -842,6 +941,7 @@
       '<li><span class="jw-steps__no">3</span><span><b>입금 확인은 자동</b>입니다. 확인되는 대로 제작이 시작됩니다.</span></li>' +
       '</ol>';
     html += '<dl class="jw-paid__dl">';
+    if (orderId) html += '<div><dt>접수번호</dt><dd><b>' + esc(orderId) + '</b></dd></div>';
     html += '<div><dt>상품</dt><dd>' + esc(plan.name || p.productName || '') + '</dd></div>';
     if (p.worry) html += '<div><dt>고민</dt><dd>' + esc(p.worry) + '</dd></div>';
     if (p.question1) html += '<div><dt>질문 1</dt><dd>' + esc(p.question1) + '</dd></div>';
