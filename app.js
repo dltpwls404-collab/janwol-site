@@ -64,6 +64,287 @@
   }
 
   /* ---------------------------------------------------------
+     B안 히어로 — 첫 2화면 스크롤 스크럽
+     프레임 시퀀스(모바일 30장 / 데스크톱 48장) + HUD 2026→2027
+     + 대형 워드(대운→세운→2027→잔월) + 진행선. CTA는 건드리지 않는다.
+     --------------------------------------------------------- */
+  function initHeroReel() {
+    var hero = document.querySelector(".hero-reel");
+    if (!hero) return;
+
+    var canvas = hero.querySelector(".reel-canvas");
+    var poster = hero.querySelector(".reel-poster img");
+    var wordWrap = hero.querySelector(".reel-word");
+    var wordEl = document.getElementById("reel-word");
+    var hudEl = document.getElementById("reel-hud");
+    var barEl = document.getElementById("reel-bar");
+    var introEl = hero.querySelector(".hero-inner");
+    var cueEl = hero.querySelector(".reel-cue");
+    var barWrap = hero.querySelector(".reel-bar");
+
+    // 스티키 단이 상단 바 아래에 정확히 맞도록 높이를 넘겨준다
+    function syncTopbar() {
+      var bar = document.querySelector(".topbar");
+      var h = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty("--topbar-h", h + "px");
+    }
+
+    // 모바일 하단 고정 바는 히어로가 화면에 남아 있는 동안만 숨긴다
+    var barTick = false;
+    function syncBar() {
+      barTick = false;
+      var bottom = hero.getBoundingClientRect().bottom;
+      document.body.classList.toggle("reel-live", bottom > window.innerHeight * 0.55);
+    }
+    function onScrollBar() {
+      if (barTick) return;
+      barTick = true;
+      window.requestAnimationFrame(syncBar);
+    }
+
+    syncTopbar();
+    syncBar();
+    window.addEventListener("scroll", onScrollBar, { passive: true });
+    window.addEventListener("resize", function () { syncTopbar(); syncBar(); }, { passive: true });
+    window.addEventListener("load", function () { syncTopbar(); syncBar(); });
+
+    if (!canvas || !canvas.getContext) return;
+    if (reduceMotion) return; // CSS가 정적 포스터만 보여준다
+
+    var ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
+
+    var mqSmall = window.matchMedia("(max-width: 820px)");
+    var isSmall = mqSmall.matches;
+
+    function pickSet(small) {
+      return small
+        ? { dir: "assets/hero-frames/m/", count: 30, pad: 3 }
+        : { dir: "assets/hero-frames/d/", count: 48, pad: 3 };
+    }
+
+    var SET = pickSet(isSmall);
+    var imgs = [];
+    var loaded = [];
+    var imgW = 0;
+    var imgH = 0;
+    var drawn = -1;
+    var current = 0;
+
+    function frameSrc(i) {
+      var n = String(i);
+      while (n.length < SET.pad) n = "0" + n;
+      return SET.dir + "f_" + n + ".webp";
+    }
+
+    function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+
+    /* ---------- 프레임 로드 ---------- */
+    function load(i) {
+      if (i < 0 || i >= SET.count || imgs[i]) return;
+      var im = new Image();
+      im.decoding = "async";
+      im.onload = function () {
+        loaded[i] = true;
+        if (!imgW) {
+          imgW = im.naturalWidth;
+          imgH = im.naturalHeight;
+          resize();
+        }
+        if (i === 0) { drawn = -1; draw(0); }
+        if (i === current) { drawn = -1; draw(i); }
+      };
+      im.onerror = function () { loaded[i] = false; };
+      im.src = frameSrc(i);
+      imgs[i] = im;
+    }
+
+    function loadAround(i, span) {
+      for (var k = -span; k <= span; k++) load(i + k);
+    }
+
+    // 첫 몇 장만 급하게, 나머지는 뒤에서 순서대로
+    function dribble() {
+      var i = 0;
+      (function next() {
+        while (i < SET.count && imgs[i]) i++;
+        if (i >= SET.count) return;
+        load(i);
+        window.setTimeout(next, 80);
+      })();
+    }
+
+    /* ---------- 캔버스 ---------- */
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.round((canvas.clientWidth || 0) * dpr);
+      var h = Math.round((canvas.clientHeight || 0) * dpr);
+      if (!w || !h) return;
+      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = w;
+      canvas.height = h;
+      drawn = -1;
+      draw(current);
+    }
+
+    function draw(i) {
+      var im = imgs[i];
+      if (!im || !loaded[i]) {
+        var best = -1;
+        var bestD = 1e9;
+        for (var k = 0; k < SET.count; k++) {
+          if (!loaded[k]) continue;
+          var d = Math.abs(k - i);
+          if (d < bestD) { bestD = d; best = k; }
+        }
+        if (best < 0) return;
+        im = imgs[best];
+      }
+      if (drawn === i) return;
+      if (!imgW || !imgH) return;
+      drawn = i;
+
+      var cw = canvas.width;
+      var ch = canvas.height;
+      var s = Math.max(cw / imgW, ch / imgH);
+      var w = imgW * s;
+      var h = imgH * s;
+      // object-fit: cover + object-position: 50% 30% 와 같은 정렬
+      ctx.drawImage(im, (cw - w) / 2, (ch - h) * 0.3, w, h);
+
+      canvas.style.opacity = "1";
+      if (poster) poster.style.opacity = "0";
+    }
+
+    /* ---------- 진행률 ---------- */
+    var top = 0;
+    var dist = 1;
+    var smooth = 0;
+    var ticking = false;
+    var lastWord = "";
+
+    var CHAPTERS = [
+      { at: 0.20, text: "대운" },
+      { at: 0.46, text: "세운" },
+      { at: 0.68, text: "2027", num: true },
+      { at: 0.87, text: "잔월" }
+    ];
+
+    function measure() {
+      var r = hero.getBoundingClientRect();
+      top = r.top + (window.pageYOffset || 0);
+      dist = Math.max(hero.offsetHeight - (window.innerHeight || 1), 1);
+    }
+
+    function setWord(ch) {
+      if (!wordEl || lastWord === ch.text) return;
+      lastWord = ch.text;
+      wordEl.textContent = ch.text;
+      wordEl.classList.toggle("is-num", !!ch.num);
+      wordEl.classList.remove("swap");
+      void wordEl.offsetWidth;
+      wordEl.classList.add("swap");
+    }
+
+    function render() {
+      ticking = false;
+      var y = window.pageYOffset || 0;
+      var p = clamp01((y - top) / dist);
+
+      // 스크롤이 멈춰도 목표값까지 수렴시킨다
+      smooth += (p - smooth) * 0.2;
+      if (Math.abs(p - smooth) < 0.0008) smooth = p;
+      else onScroll();
+
+      // 프레임은 원값으로 즉각 반응
+      current = Math.round(p * (SET.count - 1));
+      loadAround(current, 5);
+      draw(current);
+
+      // HUD 2026.00 → 2027.00 — 2027 챕터(0.68)에서 정확히 2027.00에 닿는다
+      if (hudEl) {
+        var t = clamp01((smooth - 0.06) / 0.62);
+        var e = t * t * (3 - 2 * t);
+        hudEl.textContent = (2026 + e).toFixed(2);
+      }
+      if (barEl) barEl.style.width = (smooth * 100).toFixed(2) + "%";
+
+      // 첫 화면 인트로 카피가 물러난다
+      if (introEl) {
+        var out = clamp01((smooth - 0.05) / 0.2);
+        introEl.style.opacity = (1 - out).toFixed(3);
+        introEl.style.transform = "translate3d(0," + (-out * 24).toFixed(1) + "px,0)";
+        introEl.style.pointerEvents = out > 0.55 ? "none" : "";
+      }
+
+      // 대형 워드 등장 + 미세 드리프트
+      if (wordWrap) {
+        var win = clamp01((smooth - 0.17) / 0.14);
+        var sc = (1.06 - win * 0.06) * (1 + Math.max(0, smooth - 0.31) * 0.06);
+        wordWrap.style.opacity = win.toFixed(3);
+        wordWrap.style.transform = "scale(" + sc.toFixed(4) + ")";
+      }
+
+      // SCROLL 큐는 첫 화면에서만
+      if (cueEl) cueEl.style.opacity = clamp01(1 - smooth / 0.05).toFixed(3);
+
+      // 스테이지가 화면에서 빠져나가면 하단 진행선도 함께 사라진다
+      var exitP = clamp01((window.innerHeight - hero.getBoundingClientRect().bottom) / (window.innerHeight * 0.5));
+      if (barWrap) barWrap.style.opacity = (1 - exitP).toFixed(3);
+
+      // 챕터 워드
+      var ch = CHAPTERS[0];
+      for (var i = 0; i < CHAPTERS.length; i++) if (smooth >= CHAPTERS[i].at) ch = CHAPTERS[i];
+      setWord(ch);
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(render);
+    }
+
+    function syncSet() {
+      var small = mqSmall.matches;
+      if (small === isSmall) return;
+      isSmall = small;
+      SET = pickSet(small);
+      imgs = [];
+      loaded = [];
+      imgW = 0;
+      imgH = 0;
+      drawn = -1;
+      load(0);
+      loadAround(0, 4);
+      dribble();
+      draw(current);
+    }
+
+    measure();
+    resize();
+    load(0);
+    loadAround(0, 4);
+    dribble();
+    render();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () {
+      syncSet();
+      measure();
+      resize();
+      render();
+    }, { passive: true });
+    window.addEventListener("orientationchange", function () {
+      window.setTimeout(function () { measure(); resize(); render(); }, 250);
+    });
+    window.addEventListener("load", function () {
+      measure();
+      resize();
+      render();
+    });
+  }
+
+  /* ---------------------------------------------------------
      스크롤 배경 — 밤하늘 → 안개 → 슬레이트 → 비네트
      --------------------------------------------------------- */
   function initScrollFx() {
@@ -885,6 +1166,7 @@
     wireProductFields();
     wireNoteCounter();
     renderSocialProof();
+    initHeroReel();
     initScrollFx();
     initReveal();
     wireForm();

@@ -19,7 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=20261206">
+<link rel="stylesheet" href="style.css?v=20261215b">
+<link rel="preload" as="image" href="assets/hero-frames/poster-d.jpg" media="(min-width: 821px)">
+<link rel="preload" as="image" href="assets/hero-frames/poster-m.jpg" media="(max-width: 820px)">
 <script src="config.js"></script>
 </head>
 <body>
@@ -38,38 +40,41 @@
   <a class="topbar-ig" id="topbar-ig" href="https://instagram.com/janwol.saju" target="_blank" rel="noopener">@janwol.saju</a>
 </header>
 
-<!-- ============ 1. HERO ============ -->
-<header class="hero" id="top" data-atmo="night">
-  <div class="hero-media" aria-hidden="true">
-    <div class="hero-moon"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-haze"></div>
-    <div class="hero-clouds">
-      <span class="cloud c1"></span>
-      <span class="cloud c2"></span>
-      <span class="cloud c3"></span>
+<!-- ============ 1. HERO — B안: 스크롤 스크럽 (첫 2화면) ============ -->
+<header class="hero hero-reel" id="top" data-atmo="night">
+  <div class="reel-stick">
+    <div class="hero-media" aria-hidden="true">
+      <canvas class="reel-canvas" id="reel-canvas"></canvas>
+      <picture class="reel-poster">
+        <source media="(max-width: 820px)" srcset="assets/hero-frames/poster-m.jpg">
+        <img src="assets/hero-frames/poster-d.jpg" alt="" fetchpriority="high" decoding="async" draggable="false">
+      </picture>
+      <div class="reel-scrim"></div>
     </div>
-    <div class="hero-scrim"></div>
-  </div>
 
-  <div class="hero-inner">
-    <h1 class="hero-wordmark" aria-label="잔월">잔월</h1>
-    <p class="hero-roman" aria-hidden="true">J A N W O L</p>
-    <p class="hero-tagline" data-bind="brand.tagline">2027 신년운세 · 5대 고전 정통사주</p>
-    <p class="hero-copy">이유 없이 일이 꼬이고,<br>밤에 잠이 안 오십니까</p>
-    <p class="hero-hook-sub">대운이 바뀌기 직전, 사주가 먼저 보내는 신호입니다</p>
-    <p class="hero-sub">39쪽 · 5대 고전 · 평균 24시간 발송</p>
-    <div class="hero-cta">
+    <div class="reel-word" aria-hidden="true"><b id="reel-word">대운</b></div>
+
+    <div class="hero-inner">
+      <h1 class="hero-wordmark" aria-label="잔월">잔월</h1>
+      <p class="hero-roman" aria-hidden="true">J A N W O L</p>
+      <p class="hero-tagline" data-bind="brand.tagline">2027 신년운세 · 5대 고전 정통사주</p>
+      <p class="hero-copy">이유 없이 일이 꼬이고,<br>밤에 잠이 안 오십니까</p>
+      <p class="hero-hook-sub">대운이 바뀌기 직전, 사주가 먼저 보내는 신호입니다</p>
+      <p class="hero-sub">39쪽 · 5대 고전 · 평균 24시간 발송</p>
+      <p class="hero-sub hero-sub-note">4,900원 타이밍 카드부터 · 39쪽 종합까지</p>
+    </div>
+
+    <div class="reel-hud" aria-hidden="true"><b id="reel-hud">2026.00</b><i>년</i></div>
+    <a class="reel-cue" href="#story" data-scroll aria-label="아래로 스크롤"><span class="reel-cue-line"></span><span>SCROLL</span></a>
+
+    <!-- CTA는 첫 화면 고정 — 스크롤해도 가려지지 않는다 (전환 동선 보존) -->
+    <div class="reel-cta">
       <a href="/preview/" class="btn btn-primary">내 사주 8글자 무료로 보기</a>
       <a href="#apply" class="btn btn-ghost" data-scroll data-product="B">바로 신청하기</a>
     </div>
-    <p class="hero-sub" style="margin-top:10px">4,900원 타이밍 카드부터 · 39쪽 종합까지</p>
-  </div>
 
-  <a class="hero-scroll" href="#story" data-scroll aria-label="아래로">
-    <span class="hero-scroll-line"></span>
-    <span class="hero-scroll-text">SCROLL</span>
-  </a>
+    <div class="reel-bar" aria-hidden="true"><span id="reel-bar"></span></div>
+  </div>
 </header>
 
 <main>
@@ -630,7 +635,7 @@
 </div>
 
 <script src="tracking.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261215b"></script>
 <script src="prefill.js"></script>
 </body>
 </html>
