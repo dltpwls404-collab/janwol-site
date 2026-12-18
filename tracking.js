@@ -11,6 +11,11 @@
  *   - debug: true 로 두면 브라우저 콘솔에 전송 내용을 찍는다.
  * ▸ 쿠키는 쓰지 않는다. localStorage/sessionStorage 에 방문자·세션 ID와
  *   유입 정보만 두고, 이름·생년월일 같은 개인 입력값은 절대 보내지 않는다.
+ * ▸ 유입(UTM)은 sessionStorage(janwol:attr_sess)에 이번 세션 값으로 보관해
+ *   /preview/ → /#apply 같은 내부 이동에서도 유실되지 않는다.
+ *   같은 값을 주문 폼이 읽는 sessionStorage 'saju_meta' 에도 남긴다.
+ * ▸ UTM이 없는 방문은 document.referrer(도메인)와 인앱 브라우저 UA
+ *   (Instagram·Threads·Daangn·Naver·KakaoTalk·TikTok 등)로 inferred_source를 채운다.
  * ▸ ?track_test=1 로 들어오면 그 세션의 모든 이벤트에 TEST 표시가 붙는다.
  */
 window.JANWOL_TRACKING_CONFIG = {
@@ -26,12 +31,15 @@ window.JANWOL_TRACKING_CONFIG = {
   var CFG = window.JANWOL_TRACKING_CONFIG;
   if (!CFG || !CFG.endpoint) return;
 
-  var K_ATTR = "janwol:attr";   // localStorage — 유입(최초 · 최근)
-  var K_SID = "janwol:sid";     // sessionStorage — 세션 ID
-  var K_VID = "janwol:vid";     // localStorage — 방문자 ID
-  var K_Q = "janwol:queue";     // localStorage — 전송 실패분
+  var K_ATTR = "janwol:attr";       // localStorage — 유입(최초 · 최근)
+  var K_ATTR_SESS = "janwol:attr_sess"; // sessionStorage — 이번 세션 유입(페이지 이동 간 유지)
+  var K_META = "saju_meta";         // sessionStorage — 주문 폼(app.js · /preview/)이 읽는 유입 메타
+  var K_SID = "janwol:sid";         // sessionStorage — 세션 ID
+  var K_VID = "janwol:vid";         // localStorage — 방문자 ID
+  var K_Q = "janwol:queue";         // localStorage — 전송 실패분
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
   var CLICK_KEYS = ["gclid", "fbclid", "ref"];
+  var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "referrer", "inferred_source"];
   var MAX_QUEUE = 20;
 
   /* ---------- 저장소 (막혀 있어도 조용히 넘어간다) ---------- */
@@ -73,6 +81,76 @@ window.JANWOL_TRACKING_CONFIG = {
     try { return JSON.parse(lsGet(K_ATTR) || "{}") || {}; } catch (e) { return {}; }
   }
   function saveAttr(o) { lsSet(K_ATTR, JSON.stringify(o)); }
+  function loadSessAttr() {
+    try { return JSON.parse(ssGet(K_ATTR_SESS) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveSessAttr(o) { ssSet(K_ATTR_SESS, JSON.stringify(o)); }
+
+  /* ---------------------------------------------------------------
+     UTM이 없을 때 유입 추정 — document.referrer 도메인 + 인앱 브라우저 UA
+     --------------------------------------------------------------- */
+  var SOURCE_RULES = [
+    { re: /threads/i, src: "threads" },
+    { re: /instagram|instagr\.am/i, src: "instagram" },
+    { re: /tiktok|musical_ly|bytedancewebview|trill/i, src: "tiktok" },
+    { re: /daangn|karrot|당근/i, src: "daangn" },
+    { re: /kakaotalk|pf\.kakao|kakao\.com/i, src: "kakaotalk" },
+    { re: /naver/i, src: "naver" },
+    { re: /daum\.net/i, src: "daum" },
+    { re: /youtube|youtu\.be/i, src: "youtube" },
+    { re: /facebook|l\.fb\.me|fbclid|FBAN|FBAV|FB_IAB/i, src: "facebook" },
+    { re: /(^|[^a-z])(x\.com|twitter\.com|t\.co)([^a-z]|$)/i, src: "x" },
+    { re: /band\.us/i, src: "band" },
+    { re: /linktr\.ee/i, src: "linktree" },
+    { re: /google|\bgsa\//i, src: "google" }
+  ];
+  var SOURCE_TOKENS = {
+    ig: "instagram", insta: "instagram", instagram: "instagram", "인스타": "instagram", "인스타그램": "instagram",
+    th: "threads", threads: "threads", "스레드": "threads",
+    tt: "tiktok", tiktok: "tiktok", "틱톡": "tiktok",
+    daangn: "daangn", karrot: "daangn", "당근": "daangn",
+    naver: "naver", "네이버": "naver",
+    kakao: "kakaotalk", kakaotalk: "kakaotalk", "카톡": "kakaotalk", "카카오톡": "kakaotalk",
+    x: "x", twitter: "x", "트위터": "x",
+    meta: "facebook", fb: "facebook", facebook: "facebook", "페이스북": "facebook",
+    google: "google", "구글": "google", youtube: "youtube", "유튜브": "youtube",
+    band: "band", linktree: "linktree", link: "link"
+  };
+  function hostOf(url) {
+    var m = /^[a-z][a-z0-9+.-]*:\/\/([^\/?#]+)/i.exec(String(url || ""));
+    return m ? m[1].toLowerCase().replace(/^www\./, "") : "";
+  }
+  function isOwnHost(host) {
+    if (!host) return false;
+    var me = (location.hostname || "").toLowerCase();
+    return host === me || host === "janwol.pages.dev";
+  }
+  function sourceFromText(text) {
+    var s = String(text || "");
+    if (!s) return "";
+    for (var i = 0; i < SOURCE_RULES.length; i++) {
+      if (SOURCE_RULES[i].re.test(s)) return SOURCE_RULES[i].src;
+    }
+    return "";
+  }
+  function sourceFromToken(tok) {
+    var raw = String(tok || "").trim();
+    if (!raw) return "";
+    return SOURCE_TOKENS[raw.toLowerCase()] || raw.slice(0, 60);
+  }
+  // 우선순위: ref 파라미터 → referrer의 알려진 채널 도메인 → 인앱 브라우저 UA → 기타 외부 referrer 호스트 → direct
+  function inferSource(referrer, refHint) {
+    if (refHint) return sourceFromToken(refHint);
+    var host = hostOf(referrer);
+    if (host && !isOwnHost(host)) {
+      var hs = sourceFromText(host);
+      if (hs) return hs;
+    }
+    var us = sourceFromText(navigator.userAgent || "");
+    if (us) return us;
+    if (host && !isOwnHost(host)) return host.slice(0, 60);
+    return "direct";
+  }
 
   // 테스트 표시: 이 세션에서 ?track_test=1 로 한 번이라도 들어오면 이후 페이지도 TEST
   function isTest() {
@@ -100,29 +178,71 @@ window.JANWOL_TRACKING_CONFIG = {
 
   var PAGE = pageName();
 
-  // 이번 방문의 유입을 기록하고, 실제로 쓸 유입값을 고른다(최근 유입 우선).
+  function pickAttr(src) {
+    var out = {};
+    ATTR_KEYS.forEach(function (k) { out[k] = (src && src[k]) ? String(src[k]) : ""; });
+    return out;
+  }
+
+  // 주문 폼(app.js · /preview/ 인라인 주문)이 읽는 sessionStorage 'saju_meta' 에도 같은 유입을 남긴다.
+  // /preview/?utm_source=... 에서 /#apply 로 넘어가 주문해도 주문서 meta 에 유입이 붙는다.
+  function syncOrderMeta(a, refParam) {
+    if (!a) return;
+    var hasUtm = !!(a.utm_source || a.utm_medium || a.utm_campaign);
+    if (!hasUtm && !refParam) return;
+    var cur = {};
+    try { cur = JSON.parse(ssGet(K_META) || "null") || {}; } catch (e) { cur = {}; }
+    var changed = false;
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+      if (a[k] && cur[k] !== a[k]) { cur[k] = a[k]; changed = true; }
+    });
+    if (refParam && cur.ref !== refParam) { cur.ref = refParam; changed = true; }
+    if (!changed && ssGet(K_META)) return;
+    ssSet(K_META, JSON.stringify({
+      utm_source: cur.utm_source || "",
+      utm_medium: cur.utm_medium || "",
+      utm_campaign: cur.utm_campaign || "",
+      ref: cur.ref || ""
+    }));
+  }
+
+  // 이번 방문의 유입을 기록하고, 실제로 쓸 유입값을 고른다.
+  //  1) URL에 UTM/클릭ID가 들어오면 세션(sessionStorage)·로컬(localStorage) 모두 갱신
+  //  2) 세션 첫 페이지면 UTM이 없어도 referrer·UA 추정 유입을 세션에 고정
+  //  3) 이후 내부 이동(/preview/ → / 등)에서는 세션 값을 그대로 쓰고, 없으면 로컬 최근/최초 유입으로 보완
   function attribution() {
     var attr = loadAttr();
     var now = readParams();
+    var stamp = new Date().toISOString();
+    var ref = document.referrer || "";
+    var sess = loadSessAttr();
+
     if (hasAny(now)) {
-      var stamp = new Date().toISOString();
-      if (!attr.first || !attr.first.when) {
-        attr.first = { when: stamp, referrer: document.referrer || "" };
-        Object.keys(now).forEach(function (k) { attr.first[k] = now[k]; });
-      }
-      attr.last = { when: stamp, referrer: document.referrer || "" };
-      Object.keys(now).forEach(function (k) { attr.last[k] = now[k]; });
+      var cur = { when: stamp, referrer: ref };
+      UTM_KEYS.forEach(function (k) { cur[k] = now[k] || ""; });
+      Object.keys(now).forEach(function (k) { cur[k] = now[k]; });
+      cur.inferred_source = cur.utm_source ? "" : inferSource(ref, cur.ref || "");
+      if (!attr.first || !attr.first.when) attr.first = cur;
+      attr.last = cur;
       saveAttr(attr);
+      saveSessAttr(cur);
+      sess = cur;
+    } else if (!sess.when) {
+      // 이번 세션 첫 진입(파라미터 없음) — referrer·인앱 UA로 추정한 유입을 세션에 고정
+      sess = { when: stamp, referrer: ref };
+      UTM_KEYS.forEach(function (k) { sess[k] = ""; });
+      sess.inferred_source = inferSource(ref, "");
+      saveSessAttr(sess);
     }
-    var src = attr.last || attr.first || {};
-    return {
-      utm_source: src.utm_source || "",
-      utm_medium: src.utm_medium || "",
-      utm_campaign: src.utm_campaign || "",
-      utm_content: src.utm_content || "",
-      utm_term: src.utm_term || "",
-      referrer: src.referrer || ""
-    };
+
+    var src = (sess && sess.when) ? sess : (attr.last || attr.first || {});
+    var out = pickAttr(src);
+    if (!out.utm_source && !out.inferred_source) {
+      out.inferred_source = inferSource(out.referrer || ref, "");
+    }
+    if (out.utm_source) out.inferred_source = "";
+    syncOrderMeta(out, now.ref || "");
+    return out;
   }
 
   /* ---------------------------------------------------------------
@@ -208,7 +328,8 @@ window.JANWOL_TRACKING_CONFIG = {
         value: p.value ? Number(p.value) : 0,
         utm_source: p.utm_source,
         utm_medium: p.utm_medium,
-        utm_campaign: p.utm_campaign
+        utm_campaign: p.utm_campaign,
+        inferred_source: p.inferred_source
       });
     }
     if (CFG.metaPixel && window.fbq) {
@@ -238,6 +359,7 @@ window.JANWOL_TRACKING_CONFIG = {
       utm_content: a.utm_content,
       utm_term: a.utm_term,
       referrer: a.referrer,
+      inferred_source: a.inferred_source,
       session_id: sessionId(),
       visitor_id: visitorId(),
       ref_url: document.referrer || "",
