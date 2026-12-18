@@ -1,5 +1,5 @@
 /*!
- * 잔월(janwol) · 2027 정미년 실시간 사주 맛보기 v2.0.0
+ * 잔월(janwol) · 2027 정미년 실시간 사주 맛보기 v2.1.0
  * ------------------------------------------------------------------
  * 정적 HTML/CSS/JS 전용. 서버·외부 API·빌드 도구 없이 브라우저에서만 계산합니다.
  *   - 양력/음력 → 양력 변환 (윤달 포함, 1920~2030)
@@ -25,7 +25,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '2.0.0';
+  var VERSION = '2.1.0';
 
   // ==== GENERATED CALENDAR DATA — tools/gen_calendar_tables.py ====
   var LUNAR_TABLE = {
@@ -1230,24 +1230,14 @@
     } else { fallback(); }
   }
 
+  /* 결과 셸 — v1.1.0 리뉴얼 결과(만세력 표 · 오행 게이지 · 소름 3줄 · 가장 조심할 달 ·
+     잠금 2칸 · 4,900원 CTA · 더 깊이 보는 3가지 길)는 preview/renewal.js(JanwolRenewal)가
+     #jw-rn-root 안에 그린다(preview/index.html 의 janwol:preview 리스너).
+     여기서는 무료 헤더 · 절기 경계 안내 · 공유 · 주문 payload 출력만 둔다. */
   function resultHtml(profile) {
     var saju = profile.saju;
-    var target = profile.target;
-    var c = target.caution, g = target.go;
-    var cmm = c ? c.startMonth : null;
-    var gmm = g ? g.startMonth : null;
-
     var boundaryNote = saju.boundary
       ? '<p class="jw-note jw-note--warn" id="jw-boundary-note">' + escapeHtml(saju.boundary) + '</p>' : '';
-
-    var lockList = [
-      ['월별 상세 흐름', '████ ███ ████'],
-      ['치고 나갈 달', '██월 · ██월'],
-      ['피할 행동 3줄', '██████ ████'],
-      ['고민별 해법', '연애 · 재회 · 이직 · 금전']
-    ].map(function (row) {
-      return '<li><span>' + row[0] + '</span><span class="jw-redact">' + row[1] + '</span></li>';
-    }).join('');
 
     return '' +
       '<div class="jw-free">' +
@@ -1260,80 +1250,13 @@
           escapeHtml(profile.solarText) + ' · ' + escapeHtml(profile.timeText) +
           (profile.lunarText ? '<br><span class="jw-sub">' + escapeHtml(profile.lunarText) + '</span>' : '') +
         '</p>' +
-        eightCharsHtml(saju) +
-        '<p class="jw-pillars__meta" id="jw-pillars-meta">' +
-          escapeHtml(saju.zodiac.name) + ' · 일간 ' + saju.ilju.stem + '(' + ELEMENT_HANJA[saju.ilju.stemElement] + ') · ' +
-          escapeHtml(saju.strength) +
-          (saju.dayShifted ? ' · 23시 이후 출생이라 일주를 다음 날로 계산' : '') +
-        '</p>' +
-        '<article class="jw-card jw-card--ilju" id="jw-ilju">' +
-          '<h3>내 일주 <span class="jw-ilju__hanja">' + escapeHtml(saju.ilju.hanja) + '</span> ' + escapeHtml(saju.ilju.key) + '</h3>' +
-          '<p class="jw-ilju__line">' + escapeHtml(saju.ilju.line) + '</p>' +
-        '</article>' +
-        '<article class="jw-card jw-card--caution" id="jw-caution">' +
-          '<h3>' + profile.targetYear + ' ' + escapeHtml(profile.targetGanji.label) + '년 · 가장 조심할 달</h3>' +
-          (c
-            ? '<p class="jw-card__big jw-caution__big">' + escapeHtml(c.labelText) + ' <span class="jw-caution__ganji">' + escapeHtml(c.name) + ' · ' + escapeHtml(c.label) + '월</span></p>' +
-              '<p class="jw-card__sub">' + escapeHtml(c.startText) + ' ~ ' + escapeHtml(c.endText) + ' · ' +
-              escapeHtml(c.careWhy.length ? c.careWhy[0].text : '겹치는 흐름이 많은 달') + '</p>' +
-              (c.note ? '<p class="jw-card__sub">' + escapeHtml(c.note) + '</p>' : '')
-            : '<p class="jw-card__big">크게 부딪히는 달 없음</p>') +
-        '</article>' +
-        '<article class="jw-card jw-card--elements">' +
-          '<h3>오행 기운 <span class="jw-card__unit">여덟 글자 기준</span></h3>' +
-          '<div class="jw-bars" id="jw-out-elements">' + elementBars(profile.elementCounts) + '</div>' +
-        '</article>' +
         boundaryNote +
-        /* 1순위 CTA — 무료 결과 바로 아래, 4,900원 타이밍 카드 */
-        '<article class="jw-cta" id="jw-cta-signal" aria-labelledby="jw-cta-title">' +
-          '<div class="jw-cta__head">' +
-            '<span class="jw-cta__badge">STEP 1 · 가볍게</span>' +
-            '<span class="jw-cta__price">' + PLANS.signal.priceText + '</span>' +
-          '</div>' +
-          '<h3 class="jw-cta__title" id="jw-cta-title">내 ' + profile.targetYear + '년 핵심 전환점 보기</h3>' +
-          '<ul class="jw-cta__list">' +
-            '<li><b>치고 나갈 달</b> — ' + profile.targetYear + '년에 밀어붙여도 되는 시기</li>' +
-            '<li><b>피할 행동 3줄</b> — 그 달에 어긋나기 쉬운 일</li>' +
-          '</ul>' +
-          '<button type="button" class="jw-cta__btn" data-jw-plan="signal">내 타이밍 카드 받기 · ' + PLANS.signal.priceText + '</button>' +
-          '<p class="jw-cta__note">이름·이메일 두 칸이면 끝 — 바로 입금 계좌가 뜹니다 · 카드 한 장 · 제작 착수 전 100% 환불</p>' +
-          '<p class="jw-cta__trust">' +
-            '<a href="../#reviews" target="_blank" rel="noopener" data-jw-trust="proof">계산 근거 보기</a>' +
-            (KAKAO_URL ? '<span class="jw-cta__dot" aria-hidden="true">·</span><a href="' + escapeHtml(KAKAO_URL) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') +
-            '<span class="jw-cta__dot" aria-hidden="true">·</span>평균 24시간 발송' +
-          '</p>' +
-        '</article>' +
+        /* v1.1.0 리뉴얼 결과 섹션 마운트 지점 */
+        '<div id="jw-rn-root"></div>' +
         '<div class="jw-share">' +
           '<span class="jw-share__label">내 8글자 결과 공유하기</span>' +
           '<button type="button" class="jw-share__btn" data-jw-share>복사</button>' +
           '<p class="jw-share__hint">카톡·스레드에 붙여넣기 · 생년월일은 담기지 않습니다</p>' +
-        '</div>' +
-        '<div class="jw-lock" id="jw-lock">' +
-          '<div class="jw-lock__head">' +
-            '<span class="jw-lock__icon" aria-hidden="true">🔒</span>' +
-            '<div>' +
-              '<h3>' + escapeHtml(profile.name) + ' 님의 ' + profile.targetYear + '년, 어느 달에 밀고 어느 달에 멈출지</h3>' +
-              '<p>월별 상세 흐름 · 치고 나갈 달 · 고민별 해법은 잠금을 풀면 바로 보입니다.</p>' +
-            '</div>' +
-          '</div>' +
-          '<ul class="jw-lock__list jw-lock__list--redact" aria-hidden="true">' + lockList + '</ul>' +
-          '<div class="jw-months-wrap">' + monthGridHtml(target, true) + '</div>' +
-          '<div class="jw-plans">' +
-            '<button type="button" class="jw-plan" data-jw-plan="signal">' +
-              '<span class="jw-plan__name">' + escapeHtml(PLANS.signal.name) + '<span class="jw-plan__price-in">(' + PLANS.signal.priceText + ')</span></span>' +
-              '<span class="jw-plan__desc">' + escapeHtml(PLANS.signal.contents.join(' · ')) + '</span>' +
-            '</button>' +
-            '<button type="button" class="jw-plan" data-jw-plan="single">' +
-              '<span class="jw-plan__name">' + escapeHtml(PLANS.single.name) + '<span class="jw-plan__price-in">(' + PLANS.single.priceText + ')</span></span>' +
-              '<span class="jw-plan__desc">' + escapeHtml(PLANS.single.contents.join(' · ')) + '</span>' +
-            '</button>' +
-            '<button type="button" class="jw-plan jw-plan--full" data-jw-plan="full">' +
-              '<span class="jw-plan__name">' + escapeHtml(PLANS.full.name) + '<span class="jw-plan__price-in">(' + PLANS.full.priceText + ')</span></span>' +
-              '<span class="jw-plan__desc">' + escapeHtml(PLANS.full.contents.join(' · ')) + '</span>' +
-            '</button>' +
-          '</div>' +
-          '<p class="jw-lock__note">상품을 고르면 이 화면에서 이름·이메일 두 칸만 확인하고 바로 입금 계좌를 받습니다. ' +
-            '생년월일·태어난 시간은 주문에 필요한 범위에서만 사용합니다.</p>' +
         '</div>' +
         '<pre class="jw-order-out" id="jw-order-out" hidden></pre>' +
       '</div>';

@@ -21,6 +21,9 @@
 <meta name="twitter:title" content="2027 내 사주, 언제 터지고 언제 막힐까?">
 <meta name="twitter:description" content="사주 8글자 · 조심할 달 무료 확인 · 지금 바로">
 <meta name="twitter:image" content="https://janwol.pages.dev/assets/preview/og-2027.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
 <style>
   :root{
     --jw-bg:#0D0E12;
@@ -440,6 +443,8 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
+<link rel="stylesheet" href="./renewal.css?v=1">
 </head>
 <body>
 <div class="jw-page">
@@ -453,8 +458,9 @@
     <p>생년월일만 넣으면 <em>결제·회원가입 없이</em> 지금 이 화면에서 바로 계산해 보여드립니다.</p>
     <ul class="jw-hero__points">
       <li>사주 8글자 즉시</li>
-      <li>일주 성격 1줄</li>
+      <li>소름 3줄 성격·돈 급소</li>
       <li>2027 조심할 달 1개</li>
+      <li>돈 들어오는 달 · 전환점 달 잠금</li>
     </ul>
   </div>
 
@@ -546,7 +552,9 @@
 
 <script src="../config.js"></script>
 <script src="../tracking.js"></script>
-<script src="./saju_widget.js?v=4"></script>
+<script src="./saju_widget.js?v=5"></script>
+<script src="./copy_pool.js?v=1"></script>
+<script src="./renewal.js?v=1"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(이름·이메일 2칸) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -562,6 +570,22 @@
   var PRODUCT_OF = { signal: 'C', single: 'A', full: 'B' };
   var WORRIES = ['연애', '재회', '이직', '금전', '기타(직접 입력)'];
   var current = { payload: null, profile: null };
+
+  /* v1.1.0 리뉴얼 결과 섹션 마운트 (renewal.js) — 반드시 다른 janwol:preview 리스너보다 먼저 등록한다.
+     같은 이벤트 턴에서 #jw-rn-root 를 채워야 아래 cta_view 관찰·하단 고정 CTA 가 #jw-cta-signal 을 찾는다. */
+  (function () {
+    var widget = document.getElementById('janwol-preview');
+    if (!widget || !window.JanwolRenewal) return;
+    widget.addEventListener('janwol:preview', function (e) {
+      var root = document.getElementById('jw-rn-root');
+      if (!root) return;
+      window.JanwolRenewal.mount(root, e.detail, {
+        pool: window.JANWOL_COPY_POOL,
+        ctaId: 'jw-cta-signal',
+        kakaoUrl: (cfg.contact && cfg.contact.kakaoUrl) || ''
+      });
+    });
+  })();
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -702,8 +726,7 @@
     current.payload = payload;
     if (profile) current.profile = profile;
     var resultBox = document.getElementById('jw-result');
-    var lock = resultBox && resultBox.querySelector('#jw-lock');
-    if (!lock) return;
+    if (!resultBox) return;
     var plan = PLANS[payload.plan] || {};
     var targetYear = (profile && profile.targetYear) || 2027;
     var kakaoUrl = (cfg.contact && cfg.contact.kakaoUrl) || '';
@@ -740,12 +763,16 @@
     box.setAttribute('role', 'region');
     box.setAttribute('aria-live', 'polite');
     box.innerHTML = html;
-    /* 누른 자리 바로 아래에 붙인다 — CTA 카드면 카드 밑(맥락 유지), 잠금 영역 상품 버튼이면 그 버튼들 밑.
-       예전에는 늘 잠금 영역 끝에 붙어서 모바일에서 1,200px 넘게 튀어내려갔다. */
-    var fromLock = lastPlanTrigger && lastPlanTrigger.closest && lastPlanTrigger.closest('#jw-lock');
-    var plansBox = resultBox.querySelector('#jw-lock .jw-plans');
+    /* 누른 자리 바로 아래에 붙인다 (리뉴얼 v1.1.0 레이아웃) —
+       · 1순위 4,900원 시그널 카드(#jw-cta-signal) → 카드 바로 밑
+       · '상황에 맞게 더 깊이 보는 3가지 길'(#jw-rn-more)의 4,900/9,900/24,900 버튼 → 3가지 길 섹션 바로 밑
+       · 하단 고정 CTA → 1순위 시그널 카드 밑 */
+    var trigger = lastPlanTrigger;
+    lastPlanTrigger = null;
+    var fromMore = trigger && trigger.closest && trigger.closest('#jw-rn-more');
     var ctaCard = resultBox.querySelector('#jw-cta-signal');
-    var anchor = (fromLock && plansBox) ? plansBox : (ctaCard || lock);
+    var moreSec = resultBox.querySelector('#jw-rn-more');
+    var anchor = (fromMore && moreSec) ? moreSec : (ctaCard || moreSec || resultBox.lastElementChild);
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
     var worrySel = document.getElementById('jw-order-worry');
