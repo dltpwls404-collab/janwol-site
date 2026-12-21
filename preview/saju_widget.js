@@ -416,14 +416,14 @@
       id: 'full',
       productId: 'janwol-2027-full-39p',
       formProduct: 'B',
-      name: '39쪽 종합 + 내 질문 2개',
-      shortName: '종합 39쪽',
+      name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이',
+      shortName: '종합 40쪽',
       price: 24900,
       priceText: '24,900원',
       currency: 'KRW',
-      pages: '39쪽',
-      contents: ['39쪽 5대 고전 리포트', '내 질문 2개 맞춤 풀이', '2027 월별·대운 흐름'],
-      cta: '39쪽 전체 풀이 열기'
+      pages: '40쪽',
+      contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'],
+      cta: '40쪽 전체 풀이 열기'
     }
   };
 

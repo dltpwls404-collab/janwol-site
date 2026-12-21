@@ -657,7 +657,7 @@ body{
   background:var(--jw-rn-card-bg); border:1px solid var(--jw-rn-border);
   box-shadow:var(--jw-rn-card-shadow);
 }
- /* 24,900원(39쪽 종합) — 상세페이지 compare-card-featured 톤 */
+ /* 24,900원(40쪽 종합) — 상세페이지 compare-card-featured 톤 */
 .jw-rn-path--full{
   border-color:var(--jw-rn-accent);
   box-shadow:var(--jw-rn-featured-ring);

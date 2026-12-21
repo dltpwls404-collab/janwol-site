@@ -407,7 +407,7 @@
           '<li><b>피할 행동 3줄</b> — 그 달에 어긋나기 쉬운 선택</li>' +
         '</ul>' +
         '<ul class="jw-rn-cta__proof" aria-label="잔월 신뢰 안내">' +
-          '<li><b>전체 풀이 39쪽</b> · 질문 2개 포함 <span>(상위 리포트)</span></li>' +
+          '<li><b>전체 풀이 40쪽</b> · 질문 Q1·Q2 전용 풀이 장 포함 <span>(상위 리포트)</span></li>' +
           '<li><b>제작 착수 전 전액 환불</b></li>' +
           '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
         '</ul>' +
@@ -452,12 +452,12 @@
   var PATH_CARDS = [
     { id: 'signal', step: 'STEP 1 · 가볍게', meta: '카드 1장 · 지금 위에서 고른 카드', btn: '4,900원으로 신청하기', cls: 'jw-rn-path--signal' },
     { id: 'single', step: 'STEP 2 · 고민 하나', meta: '8~10쪽 PDF · 연애·재회·이직·금전 중 1가지 고민', btn: '9,900원으로 신청하기', cls: 'jw-rn-path--single' },
-    { id: 'full', step: 'STEP 3 · 39쪽 전체 · 추천', meta: '39쪽 PDF · 정통 사주 풀 리포트 + 개인 질문 2개', btn: '24,900원으로 신청하기', cls: 'jw-rn-path--full' }
+    { id: 'full', step: 'STEP 3 · 40쪽 전체 · 추천', meta: '40쪽 PDF · 정통 사주 풀 리포트 + 질문 Q1·Q2 전용 풀이', btn: '24,900원으로 신청하기', cls: 'jw-rn-path--full' }
   ];
   var PATH_FALLBACK = {
     signal: { name: '2027 타이밍 시그널 카드', priceText: '4,900원', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄'] },
     single: { name: '고민 1개 + 고전 원문 처방전', priceText: '9,900원', contents: ['연애·재회·이직·금전 중 1개', '고전 원문 + 쉬운 풀이', '2027 월별 흐름'] },
-    full: { name: '39쪽 종합 + 내 질문 2개', priceText: '24,900원', contents: ['39쪽 5대 고전 리포트', '내 질문 2개 맞춤 풀이', '2027 월별·대운 흐름'] }
+    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '24,900원', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
   };
 
   function pathsHtml(v, opts) {
@@ -490,7 +490,7 @@
         '<div class="jw-rn-more__head">' +
           '<span class="jw-rn-eyebrow">더 깊이 · 상품 3가지 길</span>' +
           '<h3 id="jw-rn-more-title">상황에 맞게 더 깊이 보는 3가지 길</h3>' +
-          '<p>가볍게 타이밍만 볼지, 고민 하나를 파고들지, 39쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이름·이메일 두 칸으로 바로 접수합니다.</p>' +
+          '<p>가볍게 타이밍만 볼지, 고민 하나를 파고들지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이름·이메일 두 칸으로 바로 접수합니다.</p>' +
         '</div>' +
         '<div class="jw-rn-paths">' + cards + '</div>' +
         '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>입금 계좌가 바로</b> · 평균 24시간 발송 · 제작 착수 전 100% 환불</p>' +

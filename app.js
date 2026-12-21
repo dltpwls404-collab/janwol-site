@@ -475,7 +475,7 @@
     }
   }
 
-  // 39쪽 미리보기는 확대 컷(정적 마크업)만 쓰고, 잠금 카드는 열리지 않는다.
+  // 40쪽 미리보기는 확대 컷(정적 마크업)만 쓰고, 잠금 카드는 열리지 않는다.
   function wireFeaturePreview() {
     document.querySelectorAll(".feature-figure img").forEach(function (img) {
       img.parentNode.classList.add("is-zoomable");

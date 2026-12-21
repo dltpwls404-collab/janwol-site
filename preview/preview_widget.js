@@ -359,12 +359,12 @@
     full: {
       id: 'full',
       productId: 'janwol-2027-full-39p',
-      name: '정통사주 종합 리포트 (39쪽)',
-      shortName: '종합 39쪽',
+      name: '정통사주 종합 리포트 (40쪽)',
+      shortName: '종합 40쪽',
       price: 24900,
       priceText: '24,900원',
       currency: 'KRW',
-      pages: 39,
+      pages: 40,
       contents: ['원국·일간·월지 해석', '2027 세운·대운', '재물·관계·건강', '월별 흐름과 개운법']
     }
   };
@@ -986,9 +986,9 @@
               '<span class="jw-plan__desc">' + escapeHtml(PLANS.single.contents.join(' · ')) + '</span>' +
             '</button>' +
             '<button type="button" class="jw-plan jw-plan--full" data-jw-plan="full">' +
-              '<span class="jw-plan__name">39쪽 전체 풀이 열기' +
+              '<span class="jw-plan__name">40쪽 전체 풀이 열기' +
                 '<span class="jw-plan__price-in">(' + PLANS.full.priceText + ')</span></span>' +
-              '<span class="jw-plan__desc">39쪽 · ' + escapeHtml(PLANS.full.contents.join(' · ')) + '</span>' +
+              '<span class="jw-plan__desc">40쪽 · ' + escapeHtml(PLANS.full.contents.join(' · ')) + '</span>' +
             '</button>' +
           '</div>' +
           '<p class="jw-lock__note">상품을 고르면 이 화면에서 이름·이메일 두 칸만 확인하고 바로 입금 계좌를 받습니다. ' +
