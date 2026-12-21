@@ -25,10 +25,10 @@ window.SAJU_CONFIG = {
     },
     B: {
       id: "B",
-      name: "39쪽 종합 + 내 질문 2개",
+      name: "40쪽 종합 + 내 질문 Q1·Q2 전용 풀이",
       price: 24900,
-      pages: "39쪽",
-      desc: "5대 고전 39쪽 리포트 + 질문 2개 맞춤 풀이"
+      pages: "40쪽",
+      desc: "5대 고전 40쪽 리포트 + 2027 월별 흐름 별첨 + 질문 Q1·Q2 전용 풀이"
     }
   },
 
@@ -44,9 +44,9 @@ window.SAJU_CONFIG = {
     kakaoPayLink: ""
   },
 
-  // 39쪽 미리보기 — 화면은 web/index.html 의 확대 컷 카드(zoom-*.jpg)를 쓴다.
+  // 40쪽 미리보기 — 화면은 web/index.html 의 확대 컷 카드(zoom-*.jpg)를 쓴다.
   preview: {
-    totalPages: 39          // 리포트 전체 쪽수(안내 문구용)
+    totalPages: 40          // 리포트 전체 쪽수(안내 문구용, 월별 흐름 별첨 1쪽 포함)
   },
 
   delivery: {

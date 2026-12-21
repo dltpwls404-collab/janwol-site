@@ -662,7 +662,7 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
 .how-toc li:first-child { border-top: 0; padding-top: 0; }
 .how-toc em { font-style: normal; color: var(--text-faint); flex-shrink: 0; }
 
-/* 39쪽 목차 */
+/* 40쪽 목차 */
 .toc-block { margin-top: 10px; }
 .toc-list {
   list-style: none;
@@ -987,6 +987,44 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
 .compare-dl dt { color: var(--text-dim); width: 64px; flex-shrink: 0; }
 .compare-dl dd { margin: 0; }
 .compare-price { font-size: 21px; font-weight: 700; color: var(--accent); margin: 0 0 14px; }
+.compare-toc {
+  margin: 0 0 14px;
+  padding: 12px 13px 11px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: rgba(242, 243, 245, 0.045);
+}
+.compare-toc__head {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+.compare-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+.compare-toc__list li {
+  position: relative;
+  padding-left: 11px;
+}
+.compare-toc__list li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
 
 /* =========================================================
    LIVE 피드
@@ -1323,7 +1361,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: #f2f3f5; }
     margin-bottom: 2px;
   }
   .why-table tbody td:nth-of-type(1)::before { content: "생년월일만 입력한 경우"; }
-  .why-table tbody td:nth-of-type(2)::before { content: "잔월 39쪽"; }
+  .why-table tbody td:nth-of-type(2)::before { content: "잔월 40쪽"; }
 
   .story-hook { font-size: 16px; padding: 0 2px 22px; }
   .story-block { padding: 17px 16px 17px 17px; }
