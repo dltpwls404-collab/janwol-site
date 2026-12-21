@@ -377,7 +377,18 @@
       '</section>';
   }
 
-  /* ── ⑤ 4,900원 시그널 카드 CTA ───────────────────────────────── */
+  /* ── ⑤ 4,900원 시그널 카드 CTA ─────────────────────────────────
+     뮤즈 1차(2026-12-22): 가격 버튼 → '결과 이어보기'. 무료로 공개된 '가장 조심할 달'과
+     이어지는 미완성 문장(열린 고리)을 CTA 맨 위에 두고, 신뢰 증거 3줄을 버튼 바로 위에 고정. */
+  function ctaLoopLine(v) {
+    var c = v.target && v.target.caution;
+    var m = (c && c.startMonth) ? c.startMonth + '월' : '';
+    if (m) {
+      return esc(v.year) + '년 가장 조심할 달은 <b>' + esc(m) + '</b>. 그런데 <b>돈이 붙는 달</b>은 다른 달이고, 그 달에 조심할 한 가지는…';
+    }
+    return esc(v.year) + '년 <b>돈이 붙는 달</b>은 ○월, 그 달에 조심할 한 가지는…';
+  }
+
   function ctaHtml(v, opts) {
     var yr = v.year;
     var kakao = (opts && opts.kakaoUrl) || '';
@@ -388,14 +399,21 @@
           '<span class="jw-rn-cta__badge">STEP 1 · 2027 타이밍 시그널 카드</span>' +
           '<span class="jw-rn-cta__price">4,900원</span>' +
         '</div>' +
+        '<p class="jw-rn-cta__loop">' + ctaLoopLine(v) + '</p>' +
         '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">4,900원 시그널 카드에서<br>내 12개월 타이밍 바로 열람</h3>' +
         '<ul class="jw-rn-cta__list">' +
           '<li><b>' + esc(yr) + '년 돈 들어오는 달</b> — 언제 들어오고 어디로 새는지</li>' +
           '<li><b>최고의 전환점 달</b> — 그 달에 시작할 일과 미룰 일</li>' +
           '<li><b>피할 행동 3줄</b> — 그 달에 어긋나기 쉬운 선택</li>' +
         '</ul>' +
-        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">4,900원 시그널 카드로<br>내 12개월 타이밍 바로 열람하기</button>' +
-        '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌가 바로</b> 뜹니다 · 평균 24시간 발송 · <b>제작 착수 전 100% 환불</b></p>' +
+        '<ul class="jw-rn-cta__proof" aria-label="잔월 신뢰 안내">' +
+          '<li><b>전체 풀이 39쪽</b> · 질문 2개 포함 <span>(상위 리포트)</span></li>' +
+          '<li><b>제작 착수 전 전액 환불</b></li>' +
+          '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
+        '</ul>' +
+        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">내 ' + esc(yr) + ' 타이밍 카드 열기 · 4,900원</button>' +
+        '<p class="jw-rn-cta__helper">생년월일만으로 바로 확인 · 태어난 시간 몰라도 됩니다</p>' +
+        '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌가 바로</b> 뜹니다 · 평균 24시간 발송</p>' +
         '<p class="jw-rn-cta__note">이름·이메일 두 칸이면 끝 · 카드 결제 없이 계좌이체로 접수' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
       '</section>';

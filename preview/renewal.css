@@ -573,6 +573,29 @@ body{
   .jw-rn-cta__trust b{color:var(--jw-rn-text); font-weight:700}
   .jw-rn-cta__note{margin:10px 0 0; font-size:11px; color:var(--jw-rn-text-faint); line-height:1.62}
   .jw-rn-cta__note a{color:var(--jw-rn-text); text-decoration:none; border-bottom:1px solid var(--jw-rn-border)}
+  /* 뮤즈 1차(2026-12-22) — 결과 이어보기(열린 고리) + 신뢰 증거 3줄 + 버튼 보조줄 */
+  .jw-rn-cta__loop{
+    margin:0 0 14px; padding:12px 14px; border-radius:12px; text-align:left;
+    font-family:var(--jw-rn-font-body); font-size:14px; line-height:1.68; color:var(--jw-rn-text);
+    background:rgba(242, 243, 245, 0.06); border:1px dashed var(--jw-rn-border);
+  }
+  .jw-rn-cta__loop b{color:var(--jw-rn-text); font-weight:700}
+  .jw-rn-cta__proof{
+    margin:0 0 14px; padding:10px 12px; list-style:none; display:grid; gap:4px;
+    text-align:left; border-radius:12px; background:var(--jw-rn-panel-soft);
+    border:1px solid var(--jw-rn-border-soft);
+  }
+  .jw-rn-cta__proof li{
+    position:relative; padding-left:16px; font-size:12px; line-height:1.62; color:var(--jw-rn-text-dim);
+  }
+  .jw-rn-cta__proof li::before{
+    content:"✓"; position:absolute; left:0; top:0; font-size:11px; font-weight:700; color:var(--jw-rn-accent);
+  }
+  .jw-rn-cta__proof b{color:var(--jw-rn-text); font-weight:700}
+  .jw-rn-cta__proof span{font-size:10.5px; color:var(--jw-rn-text-faint)}
+  .jw-rn-cta__helper{
+    margin:8px 0 0; font-size:11.5px; line-height:1.6; color:var(--jw-rn-text-dim);
+  }
 
   /* 좁은 화면 (≤360px) */
   @media (max-width:360px){
@@ -674,4 +697,20 @@ body{
   .jw-rn-path{padding:14px 12px 12px}
   .jw-rn-path__name{font-size:16.5px}
   .jw-rn-path__btn{font-size:13.5px}
+}
+
+/* ── 1-A 보완(2026-12-22): 390×844 첫 화면에서 '내 사주 8글자 무료로 보기' 버튼 하단 14px 잘림 수정
+   — 세로 여백만 압축(입력칸 16px·칩·체크·버튼 터치 타깃 크기는 유지). 데스크톱(>560px) 무변경. ── */
+@media (max-width:560px){
+  body{padding-top:10px}
+  .jw-brand{margin-top:2px;margin-bottom:0}
+  .jw-hero{margin-top:8px;margin-bottom:12px}
+  .jw-hero h1{line-height:1.32;margin-bottom:6px}
+  .jw-hero p{line-height:1.5}
+  .jw-hero__points{margin-top:8px;gap:4px}
+  .jw-hero__points li{padding:2px 9px}
+  .jw{padding-top:14px;padding-bottom:14px}
+  .jw-form{gap:12px}
+  .jw-field{gap:6px}
+  .jw-submit{margin-top:0}
 }
