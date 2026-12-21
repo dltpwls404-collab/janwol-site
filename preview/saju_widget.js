@@ -1364,6 +1364,7 @@
     var leapHint = $('jw-leap-hint');
     var timeInput = $('jw-time');
     var timeUnknown = $('jw-time-unknown');
+    var submitBtn = $('jw-submit');
 
     var current = { profile: null };
 
@@ -1417,6 +1418,8 @@
       var unknown = !!timeUnknown.checked;
       timeInput.disabled = unknown;
       if (unknown) timeInput.value = '';
+      // 뮤즈 3차: 생시 모름을 체크하면 버튼 문구도 '시간 없이'로 바꿔 완료율을 올린다.
+      if (submitBtn) submitBtn.textContent = unknown ? '시간 없이 무료로 보기' : '내 사주 8글자 무료로 보기';
     }
     function readInput() {
       return {
