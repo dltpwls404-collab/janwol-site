@@ -415,14 +415,14 @@
     },
     full: {
       id: 'full',
-      productId: 'janwol-2027-full-39p',
-      name: 'Full Reading — 39 Pages',
+      productId: 'janwol-2027-full-40p',
+      name: 'Full Reading — 40 Pages',
       shortName: 'Full reading',
       price: 29,
       priceText: '$29',
       currency: 'USD',
-      pages: '39 pages',
-      contents: ['39 pages, fifteen chapters', 'Three 10-Year Luck Cycles, 2026–2030', '2027 with three dated windows'],
+      pages: '40 pages',
+      contents: ['40 pages, fifteen chapters', 'Three 10-Year Luck Cycles, 2026–2030', '2027 with three dated windows'],
       url: GUMROAD + '?option=0ETB3sePabpwN2klhePlkA%3D%3D&utm_source=janwol_site&utm_medium=preview',
       cta: 'Open the full reading — $29'
     },
@@ -434,7 +434,7 @@
       price: 49,
       priceText: '$49',
       currency: 'USD',
-      pages: '39 pages + 3–5',
+      pages: '40 pages + 3–5',
       contents: ['Everything in the Full Reading', 'One question answered in writing', 'Delivered within 48 hours'],
       url: GUMROAD + '?option=WHpSSOp-XrnSmxdjvqh5XA%3D%3D&utm_source=janwol_site&utm_medium=preview',
       cta: 'Reading and my question — $49'
