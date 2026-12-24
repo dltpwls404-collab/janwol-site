@@ -795,10 +795,12 @@ body{
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   ⑤-c 예시 사주 실제 풀이 문장 1덩어리 + 맞춤 개운법 3개 (2026-12-24)
-   · 문장: 40쪽 실제 산출 샘플(report.pdf 7쪽 ′쉽게 풀면′) 원문 그대로
-   · 개운법 3줄: 같은 샘플 37쪽 ′지금 해볼 것′ 3항목 원문 그대로
-   · 흰 종이 카드로 리포트 본문 톤을 살리고, 모바일에서 본문 17px 이상으로 크게 읽힌다.
+   ⑤-c 예시 사주 실제 풀이 문장(문단 3개) + 오행 비방 3선 (2026-12-24)
+   · 문장: 40쪽 실제 산출 샘플(report.pdf 7쪽 ′쉽게 풀면′) 원문 그대로 — 단어는 그대로, 문단 3개로만 분리
+   · 오행 비방 3선: 샘플 45개 ′지금 해볼 것′ 은 전부 웰빙형이라, 같은 샘플의 실제 오행 분포
+     (水 33.7% 최다 · 火 12.5% 최박 · 용신 火 · 희신 土)에 근거해 새로 쓴 방위·색상·시간 비방
+   · 흰 종이 카드로 리포트 본문 톤을 살리고, 문단 3개로 나눠 모바일에서도 한눈에 들어오게 정돈한다.
+   · 문단 크기: 390px 14.8px / 360px 14px · 문단 사이 11px
    ══════════════════════════════════════════════════════════════════════════ */
 .jw-rn-quote{
   position:relative; margin:0 0 12px; padding:18px 16px 14px;
@@ -813,9 +815,11 @@ body{
 }
 .jw-rn-quote__text{
   margin:0; font-family:var(--jw-rn-font-body); font-weight:400;
-  font-size:clamp(17px,4.7vw,20px); line-height:1.82; letter-spacing:-.01em;
+  font-size:clamp(14px,3.8vw,16px); line-height:1.72; letter-spacing:-.01em;
   color:#24221d; word-break:keep-all; text-wrap:pretty;
 }
+.jw-rn-quote__p{margin:0}
+.jw-rn-quote__p + .jw-rn-quote__p{margin-top:11px}
 .jw-rn-quote__mark{color:#b9a14a; font-family:var(--jw-rn-font-display); font-size:1.1em; line-height:0}
 .jw-rn-quote__src{
   margin:10px 0 0; text-align:right;
@@ -854,8 +858,8 @@ body{
   letter-spacing:.08em; color:var(--jw-rn-text-dim);
 }
 .jw-rn-gaeun__txt{
-  font-family:var(--jw-rn-font-body); font-size:clamp(15px,4vw,16.5px);
-  line-height:1.62; color:var(--jw-rn-text); word-break:keep-all;
+  font-family:var(--jw-rn-font-body); font-size:clamp(14px,3.72vw,15.5px);
+  line-height:1.65; color:var(--jw-rn-text); word-break:keep-all; text-wrap:pretty;
 }
 .jw-rn-gaeun__more{
   margin:12px 0 0; padding-top:11px; border-top:1px dashed rgba(242,243,245,.18);
@@ -864,9 +868,9 @@ body{
 }
 @media (max-width:360px){
   .jw-rn-quote{padding:15px 12px 12px}
-  .jw-rn-quote__text{font-size:16.5px; line-height:1.78}
+  .jw-rn-quote__text{font-size:14px; line-height:1.72}
   .jw-rn-gaeun{padding:14px 11px 12px}
   .jw-rn-gaeun__list li{gap:8px; padding:10px}
-  .jw-rn-gaeun__txt{font-size:14.5px}
+  .jw-rn-gaeun__txt{font-size:14px}
   .jw-rn-gaeun__more{font-size:12.5px}
 }

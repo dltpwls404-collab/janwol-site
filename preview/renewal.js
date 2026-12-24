@@ -517,10 +517,13 @@
       '</section>';
   }
 
-  /* ── ⑤-b 실제 리포트 미리보기 — 2026-12-24 추가 / 같은 날 예시문·개운법 3개 보강 ───
+  /* ── ⑤-b 실제 리포트 미리보기 — 2026-12-24 추가 / 같은 날 예시문·오행 비방 3개 보강 ───
      상세페이지(/)의 실제 발췌 컷(zoom-summary.jpg)과 샘플 3쪽 PDF, 그리고 40쪽 목차 실측값만 사용.
      예시 풀이 문장 1덩어리 = 잔월 40쪽 실제 산출 샘플(work/saju-pdf/samples/saju-sample-v2/report.pdf
-     7쪽 ′쉽게 풀면 이런 뜻이에요′ 원문), 개운법 3줄 = 같은 샘플 15장 개운법(37쪽) ′지금 해볼 것′ 3항목 원문 그대로.
+     7쪽 ′쉽게 풀면 이런 뜻이에요′ 원문 — 원문 단어는 그대로 두고 문단 3개로만 분리.
+     오행 비방 3선 = 샘플 45개 ′지금 해볼 것′ 은 전부 웰빙형이라, 같은 샘플의 실제 오행 분포
+     (水 33.7% 최다 · 火 12.5% 최박 · 용신 火 · 희신 土 · 기신 水 · 仇神 金, answers.md 12장)에
+     근거해 전통 명리·오행·풍수의 방위·색상·소재·시간 비방 3가지를 새로 작성. 샘플 45개 원문이 아님.
      공개 샘플 예시 사주 기준이며 고객 이름·생년월일은 넣지 않는다. */
   function sampleHtml(v) {
     return '' +
@@ -532,18 +535,24 @@
         '</div>' +
         '<figure class="jw-rn-quote" aria-label="실제 리포트 풀이 문장 예시">' +
           '<figcaption class="jw-rn-quote__tag">실제 리포트 본문 · ′쉽게 풀면 이런 뜻이에요′ 中</figcaption>' +
-          '<blockquote class="jw-rn-quote__text"><span class="jw-rn-quote__mark" aria-hidden="true">“</span>이 사주는 돈이 안 들어오는 게 아니라 들어온 뒤에 새는 게 문제예요. 사람 때문에 쓰는 돈, 시작했다가 접는 일에 들어간 돈이 많아요. 그래서 큰돈보다 작은 돈이 자주 드나드는 구조를 만들면 오히려 남아요. 사람도 마찬가지예요. 넓게 만나는 힘은 이미 충분하니, 깊게 남길 사람 다섯 명을 정해 두는 쪽이 오래 갑니다.<span class="jw-rn-quote__mark" aria-hidden="true">”</span></blockquote>' +
+          '<blockquote class="jw-rn-quote__text">' +
+            '<p class="jw-rn-quote__p"><span class="jw-rn-quote__mark" aria-hidden="true">“</span>이 사주는 돈이 안 들어오는 게 아니라 들어온 뒤에 새는 게 문제예요. 사람 때문에 쓰는 돈, 시작했다가 접는 일에 들어간 돈이 많아요.</p>' +
+            ' ' +
+            '<p class="jw-rn-quote__p">그래서 큰돈보다 작은 돈이 자주 드나드는 구조를 만들면 오히려 남아요.</p>' +
+            ' ' +
+            '<p class="jw-rn-quote__p">사람도 마찬가지예요. 넓게 만나는 힘은 이미 충분하니, 깊게 남길 사람 다섯 명을 정해 두는 쪽이 오래 갑니다.<span class="jw-rn-quote__mark" aria-hidden="true">”</span></p>' +
+          '</blockquote>' +
           '<p class="jw-rn-quote__src">예시 사주 기준 · 40쪽 리포트 원문 그대로</p>' +
         '</figure>' +
         '<div class="jw-rn-gaeun" aria-labelledby="jw-rn-gaeun-title">' +
-          '<p class="jw-rn-gaeun__tag">맞춤 개운법 45개 중 3개만 미리 공개</p>' +
-          '<h4 class="jw-rn-gaeun__title" id="jw-rn-gaeun-title">오늘부터 바로 해볼 수 있는 것, 셋</h4>' +
+          '<p class="jw-rn-gaeun__tag">예시 사주(火 부족) 기준 · 오행 비방 3선</p>' +
+          '<h4 class="jw-rn-gaeun__title" id="jw-rn-gaeun-title">오늘부터 해볼 수 있는 전통 비방, 셋</h4>' +
           '<ol class="jw-rn-gaeun__list">' +
-            '<li><span class="jw-rn-gaeun__no">01</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">매일 아침</em><span class="jw-rn-gaeun__txt">오늘부터 아침 햇빛 10분과 따뜻한 물 한 잔을 시작하기.</span></span></li>' +
-            '<li><span class="jw-rn-gaeun__no">02</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">잠들기 전</em><span class="jw-rn-gaeun__txt">잠들기 전 오늘 있었던 좋은 일 한 줄 적기.</span></span></li>' +
-            '<li><span class="jw-rn-gaeun__no">03</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">이번 주</em><span class="jw-rn-gaeun__txt">이번 주에 “아무것도 안 만드는 반나절”을 달력에 넣기.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">01</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">방위·자리 · 매일</em><span class="jw-rn-gaeun__txt">책상·침대 머리는 남쪽(火 방위)으로 두고, 방 북쪽의 어항·큰 물병처럼 찬 水 물건은 치우기.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">02</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">물건·색상 · 이번 주</em><span class="jw-rn-gaeun__txt">책상에 붉은 소품·황토 도자기 그릇을 두고, 검은 지갑은 붉은색·갈색으로 바꿔 영수증 비우기. 현관 매트 밑엔 동전 한 닢.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">03</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">시간·의식 · 자시 전</em><span class="jw-rn-gaeun__txt">해 질 녘(유시)엔 따뜻한 조명 켜기. 자시(밤 11시) 전엔 불 끄고 따뜻한 물에 손발 담그기.</span></span></li>' +
           '</ol>' +
-          '<p class="jw-rn-gaeun__more">나머지 42개와 내 원국 맞춤 풀이는 리포트에 포함</p>' +
+          '<p class="jw-rn-gaeun__more">예시 사주는 水 33.7%·火 12.5%로 火가 가장 얇아요. 내 부족 오행에 맞춘 개운법 45개는 종합(40쪽) 리포트에 포함.</p>' +
         '</div>' +
         '<figure class="jw-rn-sample__fig">' +
           '<img src="../assets/preview/zoom-summary.jpg" alt="잔월 40쪽 리포트 한눈에 보기 — 연주·월주·일주·시주 사주 원국표 발췌" loading="lazy" width="1001" height="274">' +
