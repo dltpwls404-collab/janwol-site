@@ -987,6 +987,13 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
 .compare-dl dt { color: var(--text-dim); width: 64px; flex-shrink: 0; }
 .compare-dl dd { margin: 0; }
 .compare-price { font-size: 21px; font-weight: 700; color: var(--accent); margin: 0 0 14px; }
+.compare-price--sale { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
+.compare-price .price-was { font-size: 13px; font-weight: 400; color: var(--text-dim); text-decoration: line-through; }
+.compare-price .price-now { color: var(--accent); }
+.sale-badge { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; line-height: 1.7; color: var(--accent); background: rgba(212,175,55,.14); padding: 1px 8px; border-radius: 999px; vertical-align: middle; white-space: nowrap; }
+.compare-sale-note { margin: -2px 0 16px; font-size: 12.5px; color: var(--text-dim); line-height: 1.6; }
+.compare-sale-note b { color: var(--accent); }
+.mobile-cta-price .price-was { font-size: 11px; font-weight: 400; color: var(--text-dim); text-decoration: line-through; margin-right: 2px; }
 .compare-toc {
   margin: 0 0 14px;
   padding: 12px 13px 11px;

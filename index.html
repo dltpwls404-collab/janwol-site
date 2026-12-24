@@ -30,10 +30,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=20261222a">
+<link rel="stylesheet" href="style.css?v=20261224a">
 <link rel="preload" as="image" href="assets/hero-frames/poster-d.jpg" media="(min-width: 821px)">
 <link rel="preload" as="image" href="assets/hero-frames/poster-m.jpg" media="(max-width: 820px)">
-<script src="config.js?v=20261223a"></script>
+<script src="config.js?v=20261224a"></script>
 </head>
 <body>
 
@@ -72,7 +72,7 @@
       <p class="hero-copy">이유 없이 일이 꼬이고,<br>밤에 잠이 안 오십니까</p>
       <p class="hero-hook-sub">대운이 바뀌기 직전, 사주가 먼저 보내는 신호입니다</p>
       <p class="hero-sub">40쪽 · 5대 고전 · 평균 24시간 발송</p>
-      <p class="hero-sub hero-sub-note">4,900원 타이밍 카드부터 · 40쪽 종합까지</p>
+      <p class="hero-sub hero-sub-note">연말 첫 주문 특가 · 타이밍 카드 2,900원(정가 4,900원)부터 · 40쪽 종합 14,900원</p>
     </div>
 
     <div class="reel-hud" aria-hidden="true"><b id="reel-hud">2026.00</b><i>년</i></div>
@@ -393,6 +393,7 @@
 <!-- ============ 6. 상품 비교 ============ -->
 <section class="compare" id="compareSec" data-atmo="slate" aria-labelledby="compare-title">
   <h2 id="compare-title">어떤 리포트가 맞을까요</h2>
+  <p class="compare-sale-note">연말 첫 주문 특가 진행 중 — 시그널 카드 정가 4,900원 → <b>2,900원</b> · 40쪽 종합 정가 24,900원 → <b>14,900원</b>(PDF 업그레이드)</p>
   <div class="compare-grid compare-grid--3">
     <div class="compare-card reveal">
       <p class="compare-tag compare-tag--muted">가볍게</p>
@@ -403,7 +404,7 @@
         <div><dt>받는 것</dt><dd>휴대폰에 저장하는 이미지 카드 1장</dd></div>
         <div><dt>전달 기간</dt><dd>입금 확인 후 평균 24시간(최대 48시간)</dd></div>
       </dl>
-      <p class="compare-price"><span data-bind="products.C.price" data-format="price">4,900</span>원</p>
+      <p class="compare-price compare-price--sale"><s class="price-was">정가 4,900원</s><span class="price-now"><span data-bind="products.C.price" data-format="price">2,900</span>원</span><span class="sale-badge">연말 첫 주문 특가</span></p>
       <button type="button" class="btn btn-outline" data-select-product="C">이 상품 신청</button>
     </div>
     <div class="compare-card reveal">
@@ -437,7 +438,7 @@
           <li>질문 Q2 전용 풀이</li>
         </ul>
       </div>
-      <p class="compare-price"><span data-bind="products.B.price" data-format="price">24,900</span>원</p>
+      <p class="compare-price compare-price--sale"><s class="price-was">정가 24,900원</s><span class="price-now"><span data-bind="products.B.price" data-format="price">14,900</span>원</span><span class="sale-badge">연말 첫 주문 특가</span></p>
       <button type="button" class="btn btn-primary" data-select-product="B">이 상품 신청</button>
     </div>
   </div>
@@ -481,7 +482,7 @@
           <input type="radio" name="product" value="C" required>
           <span class="product-radio-card">
             <strong data-bind="products.C.name">2027 타이밍 시그널 카드</strong>
-            <em><span data-bind="products.C.price" data-format="price">4,900</span>원 · <span data-bind="products.C.pages">카드 1장</span></em>
+            <em><s class="price-was">4,900</s> <span data-bind="products.C.price" data-format="price">2,900</span>원 · <span data-bind="products.C.pages">카드 1장</span> · <b class="sale-badge">연말 첫 주문 특가</b></em>
           </span>
         </label>
         <label class="product-radio">
@@ -495,7 +496,7 @@
           <input type="radio" name="product" value="B" required checked>
           <span class="product-radio-card">
             <strong data-bind="products.B.name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이</strong>
-            <em><span data-bind="products.B.price" data-format="price">24,900</span>원 · <span data-bind="products.B.pages">40쪽</span></em>
+            <em><s class="price-was">24,900</s> <span data-bind="products.B.price" data-format="price">14,900</span>원 · <span data-bind="products.B.pages">40쪽</span> · <b class="sale-badge">연말 첫 주문 특가</b></em>
           </span>
         </label>
       </div>
@@ -651,8 +652,8 @@
 
 <div class="mobile-cta-bar" id="mobile-cta-bar">
   <div class="mobile-cta-price">
-    <span>시그널 카드부터</span>
-    <strong><span data-bind="products.C.price" data-format="price">4,900</span>원~</strong>
+    <span>연말 첫 주문 특가 · 시그널 카드</span>
+    <strong><s class="price-was">4,900</s> <span data-bind="products.C.price" data-format="price">2,900</span>원~</strong>
   </div>
   <a href="#apply" class="btn btn-primary" data-scroll>신청하기</a>
 </div>
@@ -663,7 +664,7 @@
 </div>
 
 <script src="tracking.js"></script>
-<script src="app.js?v=20261215b"></script>
+<script src="app.js?v=20261224a"></script>
 <script src="prefill.js"></script>
 </body>
 </html>

@@ -265,7 +265,7 @@
   .jw-lock__note{margin:14px 0 0;font-size:11.5px;color:var(--jw-muted)}
   .jw-order-out{display:none!important}
 
-  /* 1순위 CTA — 무료 결과 바로 아래 4,900원 카드 */
+  /* 1순위 CTA — 무료 결과 바로 아래 2,900원 카드 */
   .jw-cta{
     margin:18px 0 0;padding:18px 16px;border-radius:14px;
     border:1px solid var(--jw-line-strong);
@@ -420,6 +420,8 @@
   .jw-ladder__name{font-size:13.5px;color:var(--jw-ink);line-height:1.45}
   .jw-ladder__name em{display:block;font-style:normal;font-size:11.5px;color:var(--jw-muted)}
   .jw-ladder__price{font-family:var(--jw-font-serif);font-size:15px;color:var(--jw-gold-soft);white-space:nowrap}
+  .jw-was{font-size:.8em;font-weight:400;color:var(--jw-muted);text-decoration:line-through;margin-right:4px}
+  .jw-ladder__sale{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;font-family:var(--jw-font-sans);font-size:10px;font-weight:700;letter-spacing:0;color:#181509;background:var(--jw-gold-soft);vertical-align:2px;white-space:nowrap}
 
   .jw-footer{max-width:680px;margin:26px auto 0;font-size:11.5px;color:#7E796F;line-height:1.75;text-align:center}
   .jw-footer p{margin:6px 0}
@@ -444,7 +446,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=7">
+<link rel="stylesheet" href="./renewal.css?v=8">
 </head>
 <body>
 <div class="jw-page">
@@ -523,14 +525,14 @@
   <!-- 모바일 고정 CTA — 무료 결과가 나오고 1순위 카드가 화면 밖일 때만 보인다 -->
   <div class="jw-sticky" id="jw-sticky-cta" hidden>
     <div class="jw-sticky__txt">내 2027년 핵심 전환점<span>치고 나갈 달 · 피할 행동 3줄</span></div>
-    <button type="button" class="jw-sticky__btn" id="jw-sticky-btn">4,900원 보기</button>
+    <button type="button" class="jw-sticky__btn" id="jw-sticky-btn">2,900원 보기</button>
   </div>
 
   <div class="jw-ladder" aria-label="상품 3단 안내">
     <div class="jw-ladder__row">
       <span class="jw-ladder__step">STEP 1</span>
-      <span class="jw-ladder__name">2027 타이밍 시그널 카드<em>치고 나갈 달 · 조심할 달 · 피할 행동 3줄</em></span>
-      <span class="jw-ladder__price">4,900원</span>
+      <span class="jw-ladder__name">2027 타이밍 시그널 카드<em>치고 나갈 달 · 조심할 달 · 피할 행동 3줄 · 연말 첫 주문 특가</em></span>
+      <span class="jw-ladder__price"><s class="jw-was">4,900원</s>2,900원</span>
     </div>
     <div class="jw-ladder__row">
       <span class="jw-ladder__step">STEP 2</span>
@@ -539,8 +541,8 @@
     </div>
     <div class="jw-ladder__row">
       <span class="jw-ladder__step">STEP 3</span>
-      <span class="jw-ladder__name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em>5대 고전 리포트 + 2027 월별 흐름 별첨</em></span>
-      <span class="jw-ladder__price">24,900원</span>
+      <span class="jw-ladder__name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em>5대 고전 리포트 + 2027 월별 흐름 별첨 · 연말 첫 주문 특가</em></span>
+      <span class="jw-ladder__price"><s class="jw-was">24,900원</s>14,900원</span>
     </div>
   </div>
 
@@ -551,15 +553,15 @@
   </footer>
 </div>
 
-<script src="../config.js?v=20261223a"></script>
+<script src="../config.js?v=20261224a"></script>
 <script src="../tracking.js"></script>
-<script src="./saju_widget.js?v=8"></script>
+<script src="./saju_widget.js?v=9"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=7"></script>
+<script src="./renewal.js?v=8"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(이름·이메일 2칸) → 입금 계좌 안내
  * ------------------------------------------------------------------
- *  · 상품 3단: signal(4,900) / single(9,900, 고민 1개) / full(24,900, 질문 2개)
+ *  · 상품 3단: signal(2,900 · 정가 4,900) / single(9,900, 고민 1개) / full(14,900 · 정가 24,900, 질문 2개)
  *  · 이미 입력한 생년월일·사주는 그대로 주문 payload로 넘긴다.
  *  · 주문은 메인 웹샵(app.js)과 같은 GAS 엔드포인트(config.js formEndpoint)로
  *    같은 필드 이름·같은 형식(JSON, text/plain)으로 보낸다.
@@ -667,6 +669,9 @@
     return {
       product: PRODUCT_OF[p.plan] || 'A',
       plan: p.plan,
+      price: p.price,
+      amount: p.price,
+      regular_price: (PLANS[p.plan] && PLANS[p.plan].regularPrice) || '',
       name: name,
       gender: cust.gender === 'female' ? '여' : '남',
       calendar: cust.calendar || 'solar',
@@ -737,7 +742,7 @@
 
     var html = '' +
       '<div class="jw-eyebrow">신청 · 확인은 두 칸만</div>' +
-      '<h3>' + esc(plan.name || payload.productName || '') + ' · ' + won(payload.price) + '</h3>' +
+      '<h3>' + esc(plan.name || payload.productName || '') + ' · ' + won(payload.price) + ' ' + (plan.regularPrice ? '<s class="jw-was">' + won(plan.regularPrice) + '</s>' : '') + '</h3>' +
       '<p class="jw-order__lead">방금 확인한 사주는 그대로 접수됩니다. ' +
         '이름과 리포트 받을 이메일만 확인하고 누르면 바로 입금 계좌를 보여드려요.</p>' +
       '<div class="jw-order__fields">' +
@@ -765,8 +770,8 @@
     box.setAttribute('aria-live', 'polite');
     box.innerHTML = html;
     /* 누른 자리 바로 아래에 붙인다 (리뉴얼 v1.1.0 레이아웃) —
-       · 1순위 4,900원 시그널 카드(#jw-cta-signal) → 카드 바로 밑
-       · '상황에 맞게 더 깊이 보는 3가지 길'(#jw-rn-more)의 4,900/9,900/24,900 버튼 → 3가지 길 섹션 바로 밑
+       · 1순위 2,900원 시그널 카드(#jw-cta-signal) → 카드 바로 밑
+       · '상황에 맞게 더 깊이 보는 3가지 길'(#jw-rn-more)의 2,900/9,900/14,900 버튼 → 3가지 길 섹션 바로 밑
        · 하단 고정 CTA → 1순위 시그널 카드 밑 */
     var trigger = lastPlanTrigger;
     lastPlanTrigger = null;
@@ -957,6 +962,9 @@
       html += '<p class="jw-paid__note">접수번호 <b>' + esc(orderId) + '</b> — 문의하실 때 이 번호를 알려 주시면 바로 찾을 수 있어요.</p>';
     }
     html += '<div class="jw-paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
+    if (plan.regularPrice) {
+      html += '<p class="jw-paid__note"><strong>' + esc(plan.saleLabel || '연말 첫 주문 특가') + '</strong> 적용 — 정가 <s>' + won(plan.regularPrice) + '</s> → <b>' + won(amount) + '</b></p>';
+    }
     html += '<div class="jw-paid__acct">' +
       '<span class="jw-paid__acct-bank">' + esc(bank.bankName || '') + ' · 예금주 ' + esc(bank.accountHolder || '') + '</span>' +
       '<b>' + esc(bank.accountNumber || '') + '</b>' +
@@ -978,6 +986,9 @@
     html += '<div><dt>받을 이메일</dt><dd>' + esc(body.email) + '</dd></div>';
     html += '</dl>';
     html += '<p class="jw-paid__note">입금자명이 신청한 성함과 다르면 <strong>아래 카카오톡 채널로</strong> 한 줄만 남겨 주세요.</p>';
+    if (p.plan === 'signal' && PLANS.full && PLANS.full.regularPrice) {
+      html += '<p class="jw-paid__note">40쪽 종합이 필요하시면 <strong>PDF 업그레이드</strong> — 정가 <s>' + won(PLANS.full.regularPrice) + '</s> → ' + esc(PLANS.full.saleLabel || '연말 첫 주문 특가') + ' <strong>' + won(PLANS.full.price) + '</strong>. 아래 ‘상황에 맞게 더 깊이 보는 3가지 길’에서 40쪽 종합을 선택해 이어서 신청할 수 있어요.</p>';
+    }
     html += '<p class="jw-paid__note">' +
       esc((cfg.delivery && cfg.delivery.etaText) || '입금 확인 후 평균 24시간, 접수 집중 시 최대 48시간 이내 발송.') + '</p>';
     if (kakao) {
@@ -1038,7 +1049,7 @@
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          track('cta_view', { product: 'signal', value: 4900 });
+          track('cta_view', { product: 'signal', value: 2900 });
           io.unobserve(en.target);
         });
       }, { threshold: 0.45 });
@@ -1076,7 +1087,7 @@
     });
     widget.addEventListener('click', function () { setTimeout(sync, 60); });
     btn.addEventListener('click', function () {
-      track('sticky_cta_click', { product: 'signal', value: 4900 });
+      track('sticky_cta_click', { product: 'signal', value: 2900 });
       bar.hidden = true;
       document.body.style.paddingBottom = '';
       var ctrl = widget.__janwolInit;

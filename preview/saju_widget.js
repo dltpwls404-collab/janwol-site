@@ -7,7 +7,7 @@
  *   - 사주 여덟 글자(년·월·일·시), 일진은 2000-01-07 甲子 기준 일수 계산
  *   - 천간 십신, 일주(60갑자) 성격 한 줄
  *   - 2027 정미년 월별 길흉 점수 → 조심할 달 · 치고 나갈 달
- *   - 3단 상품(4,900 / 9,900 / 24,900) 잠금 해제 훅(onSelectPlan / 'janwol:selectPlan')
+ *   - 3단 상품(2,900 / 9,900 / 14,900 · 정가 4,900 / 9,900 / 24,900) 잠금 해제 훅(onSelectPlan / 'janwol:selectPlan')
  *
  * 공개 API
  *   JanwolPreview.init(rootEl, options) / configure({...}) / computeProfile(input)
@@ -392,8 +392,11 @@
       formProduct: 'C',
       name: '2027 타이밍 시그널 카드',
       shortName: '시그널 카드',
-      price: 4900,
-      priceText: '4,900원',
+      price: 2900,
+      priceText: '2,900원',
+      regularPrice: 4900,
+      regularPriceText: '4,900원',
+      saleLabel: '연말 첫 주문 특가',
       currency: 'KRW',
       pages: '카드 1장',
       contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄', '2쪽 근거·해법'],
@@ -418,8 +421,11 @@
       formProduct: 'B',
       name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이',
       shortName: '종합 40쪽',
-      price: 24900,
-      priceText: '24,900원',
+      price: 14900,
+      priceText: '14,900원',
+      regularPrice: 24900,
+      regularPriceText: '24,900원',
+      saleLabel: '연말 첫 주문 특가',
       currency: 'KRW',
       pages: '40쪽',
       contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'],

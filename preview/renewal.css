@@ -6,7 +6,7 @@
    ② 리뉴얼 결과 섹션(.jw-rn-*) — 김하늘 님 피클 패키지 v1.1.0 스니펫 스타일 그대로
       (Song Myung + Gowun Batang + Noto Serif KR, #f7f5ef 종이 발췌 카드 포함)
    ③ 2027 가장 조심할 달(무료 공개) 카드 · 상황에 맞게 더 깊이 보는 3가지 길
-      (4,900 · 9,900 · 24,900) 추가분
+      (2,900 · 9,900 · 14,900 — 정가 4,900 · 9,900 · 24,900) 추가분
    · 이 파일은 preview/index.html 의 인라인 <style> 뒤에 로드되어 같은 우선순위에서 덮어쓴다.
    ══════════════════════════════════════════════════════════════════════════ */
 
@@ -523,7 +523,7 @@ body{
   }
   .jw-rn-vault__hint b{color:var(--jw-rn-gold-line); font-weight:700}
 
-  /* ── ⑤ 4,900원 시그널 카드 CTA — 실서버 .pay-step ───────────────── */
+  /* ── ⑤ 2,900원 시그널 카드 CTA (정가 4,900원) — 실서버 .pay-step ──────── */
   .jw-rn-cta{
     margin:0; padding:24px 20px 20px; border-radius:16px;
     border:1px solid var(--jw-rn-accent);
@@ -642,7 +642,7 @@ body{
 .jw-rn-caution__sub{margin:0; font-size:12.5px; line-height:1.65; color:var(--jw-rn-text-dim)}
 .jw-rn-caution__note{margin:6px 0 0; font-size:12px; line-height:1.65; color:var(--jw-rn-text-dim)}
 
-/* ── ⑥ 상황에 맞게 더 깊이 보는 3가지 길 (4,900 · 9,900 · 24,900) ──────── */
+/* ── ⑥ 상황에 맞게 더 깊이 보는 3가지 길 (2,900 · 9,900 · 14,900) ──────── */
 .jw-rn-more{margin:22px 0 0}
 .jw-rn-more__head{margin:0 0 12px}
 .jw-rn-more__head h3{
@@ -874,3 +874,27 @@ body{
   .jw-rn-gaeun__txt{font-size:14px}
   .jw-rn-gaeun__more{font-size:12.5px}
 }
+
+/* ── ⑦ 연말 첫 주문 특가(2026-12-24) — 취소선 정가 · 특가 배지 ─────────── */
+.jw-rn-was{
+  font-family:var(--jw-rn-font-body); font-weight:400;
+  font-size:.72em; color:var(--jw-rn-text-faint);
+  text-decoration:line-through; text-decoration-thickness:1px;
+  margin-right:5px; opacity:.9;
+}
+.jw-rn-path__tags{display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap}
+.jw-rn-path__sale{
+  display:inline-block; padding:2px 8px; border-radius:999px;
+  font-family:var(--jw-rn-font-body); font-size:10.5px; font-weight:700;
+  letter-spacing:.02em; line-height:1.6; white-space:nowrap;
+  color:var(--jw-rn-btn-color); background:var(--jw-rn-accent);
+}
+.jw-rn-cta__upsell{
+  margin:10px 0 0; padding:10px 12px; border-radius:12px;
+  font-family:var(--jw-rn-font-body); font-size:12px; line-height:1.62;
+  color:var(--jw-rn-text-dim); background:var(--jw-rn-panel-soft);
+  border:1px solid var(--jw-rn-border-soft); text-align:center;
+}
+.jw-rn-cta__upsell s{color:var(--jw-rn-text-faint)}
+.jw-rn-cta__upsell b{color:var(--jw-rn-text); font-weight:700}
+.jw-rn-cta__price .jw-rn-was{font-size:.72em; margin-right:5px}

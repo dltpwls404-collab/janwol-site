@@ -3,7 +3,7 @@
    ──────────────────────────────────────────────────────────────────────
    · 만세력 8글자 표(시·일·월·년) + 오행 밸런스 게이지 + 소름 3줄 급소 카드
      + 2027 가장 조심할 달(무료 공개) + 2027 핵심 달 블러 잠금 2카드
-     + 4,900원 시그널 카드 CTA + 상황에 맞게 더 깊이 보는 3가지 길(4,900·9,900·24,900)
+     + 2,900원 시그널 카드 CTA + 상황에 맞게 더 깊이 보는 3가지 길(2,900·9,900·14,900)
    · 카피 풀(0-janwol_preview_copy_pool.json)을 그대로 받아 일주/일간×신강약/십성 훅에 매핑
    · 의존성 없음(ES5). live 위젯(SAJU 위젯)의 profile 객체를 그대로 넘기면 됩니다.
    사용:
@@ -442,9 +442,9 @@
     return '' +
       '<section class="jw-rn-vault" id="jw-rn-vault" aria-labelledby="jw-rn-vault-title">' +
         '<div class="jw-rn-vault__head">' +
-          '<span class="jw-rn-eyebrow">' + esc(yr) + ' ' + esc(gl) + '년 · 4,900원 카드에 담기는 것</span>' +
+          '<span class="jw-rn-eyebrow">' + esc(yr) + ' ' + esc(gl) + '년 · 2,900원 카드에 담기는 것</span>' +
           '<h3 id="jw-rn-vault-title">무료 결과에는 아직 없는 3가지</h3>' +
-          '<p>무료 맛보기에서 ′가장 조심할 달′까지 열었습니다. 나머지 세 가지는 4,900원 시그널 카드(A4 2쪽 PDF)에 담겨 있습니다.</p>' +
+          '<p>무료 맛보기에서 ′가장 조심할 달′까지 열었습니다. 나머지 세 가지는 2,900원 시그널 카드(A4 2쪽 PDF)에 담겨 있습니다.</p>' +
         '</div>' +
         '<div class="jw-rn-vault__grid">' +
           card('go', '치고 나갈 달', goB, '<b>' + esc(goT.head) + '</b>' + (goT.tail ? '. ' + esc(goT.tail) : '.')) +
@@ -464,11 +464,11 @@
           '</div>' +
           '<p class="jw-rn-lockcard__teaser"><b>2쪽 ′근거와 해법′</b>에는 왜 그 달인지 합·충·형 점수와, 그 달에 대신 할 일 4줄이 함께 적힙니다.</p>' +
         '</article>' +
-        '<p class="jw-rn-vault__hint">잠금은 <b>4,900원 시그널 카드</b> 열람 화면에서 바로 풀립니다.</p>' +
+        '<p class="jw-rn-vault__hint">잠금은 <b>2,900원 시그널 카드</b> 열람 화면에서 바로 풀립니다.</p>' +
       '</section>';
   }
 
-  /* ── ⑤ 4,900원 시그널 카드 CTA ─────────────────────────────────
+  /* ── ⑤ 2,900원 시그널 카드 CTA (연말 첫 주문 특가 · 정가 4,900원) ──
      뮤즈 1차(2026-12-22): 가격 버튼 → '결과 이어보기'. 무료로 공개된 '가장 조심할 달'과
      이어지는 미완성 문장(열린 고리)을 CTA 맨 위에 두고, 신뢰 증거 3줄을 버튼 바로 위에 고정. */
   /* 2026-12-24: '돈이 붙는 달·최고의 전환점 달' → 상품 C에 실제로 들어가는 '치고 나갈 달'로 정렬 */
@@ -493,11 +493,11 @@
     return '' +
       '<section class="jw-rn-cta" id="' + esc(ctaId) + '" aria-labelledby="' + esc(ctaId) + '-title">' +
         '<div class="jw-rn-cta__head">' +
-          '<span class="jw-rn-cta__badge">STEP 1 · 2027 타이밍 시그널 카드</span>' +
-          '<span class="jw-rn-cta__price">4,900원</span>' +
+          '<span class="jw-rn-cta__badge">STEP 1 · 연말 첫 주문 특가</span>' +
+          '<span class="jw-rn-cta__price"><s class="jw-rn-was">4,900원</s>2,900원</span>' +
         '</div>' +
         '<p class="jw-rn-cta__loop">' + ctaLoopLine(v) + '</p>' +
-        '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">4,900원 시그널 카드에서<br>내 12개월 타이밍 바로 열람</h3>' +
+        '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">2,900원 시그널 카드에서<br>내 12개월 타이밍 바로 열람</h3>' +
         '<ul class="jw-rn-cta__list">' +
           '<li><b>치고 나갈 달</b> — 절기 경계일까지 날짜로, 왜 그 달인지 근거와 함께</li>' +
           '<li><b>두 번째 조심할 달</b> — ' + (cm ? esc(cm) + ' 말고 한 번 더' : '조심할 달 말고 한 번 더') + '</li>' +
@@ -509,8 +509,9 @@
           '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
           '<li><b>절입 시각(KASI) 기준 만세력</b> · 합·충·형 점수 근거 2쪽</li>' +
         '</ul>' +
-        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">내 ' + esc(yr) + ' 타이밍 카드 열기 · 4,900원</button>' +
+        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">내 ' + esc(yr) + ' 타이밍 카드 열기 · 2,900원</button>' +
         '<p class="jw-rn-cta__helper">생년월일만으로 바로 확인 · 태어난 시간 몰라도 됩니다</p>' +
+        '<p class="jw-rn-cta__upsell">40쪽 종합 PDF가 필요하면 업그레이드 — 정가 <s>24,900원</s> <b>연말 첫 주문 특가 14,900원</b></p>' +
         '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(' + esc(bankName) + (holder ? ' · 예금주 ' + esc(holder) : '') + ')가 바로</b> 뜹니다 · <b>입금 확인 후 평균 24시간</b> 내 이메일로 PDF 발송</p>' +
         '<p class="jw-rn-cta__note">이름·이메일 두 칸이면 끝 · 카드 결제 없이 계좌이체로 접수' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
@@ -532,7 +533,7 @@
         '<div class="jw-rn-sample__head">' +
           '<span class="jw-rn-eyebrow">실제 리포트 미리보기</span>' +
           '<h3 id="jw-rn-sample-title">잔월 리포트는 이렇게 생겼습니다</h3>' +
-          '<p>종합(40쪽) 리포트의 실제 본문과 ′한눈에 보기′ 발췌입니다. 4,900원 시그널 카드는 카드 1쪽 + 근거·해법 1쪽, A4 2쪽 PDF로 옵니다.</p>' +
+          '<p>종합(40쪽) 리포트의 실제 본문과 ′한눈에 보기′ 발췌입니다. 2,900원 시그널 카드는 카드 1쪽 + 근거·해법 1쪽, A4 2쪽 PDF로 옵니다.</p>' +
         '</div>' +
         '<figure class="jw-rn-quote" aria-label="실제 리포트 풀이 문장 예시">' +
           '<figcaption class="jw-rn-quote__tag">실제 리포트 본문 · ′쉽게 풀면 이런 뜻이에요′ 中</figcaption>' +
@@ -560,7 +561,7 @@
           '<figcaption>실제 40쪽 리포트 ′한눈에 보기′ 발췌 · 예시 사주입니다</figcaption>' +
         '</figure>' +
         '<div class="jw-rn-sample__toc" aria-label="40쪽 리포트 실제 목차 일부">' +
-          '<p class="jw-rn-sample__toc-head">40쪽 종합(24,900원) 실제 목차 중</p>' +
+          '<p class="jw-rn-sample__toc-head">40쪽 종합(정가 24,900원 → 연말 첫 주문 특가 14,900원) 실제 목차 중</p>' +
           '<ul>' +
             '<li><span class="jw-rn-sample__no">02</span><span class="jw-rn-sample__t">가장 고단한 시절</span><em>2쪽</em></li>' +
             '<li><span class="jw-rn-sample__no">06</span><span class="jw-rn-sample__t">평안한 시기와 그 사주적 이유</span><em>2쪽</em></li>' +
@@ -603,19 +604,19 @@
       '</section>';
   }
 
-  /* ── ⑥ 상황에 맞게 더 깊이 보는 3가지 길 (4,900 · 9,900 · 24,900) ──
+  /* ── ⑥ 상황에 맞게 더 깊이 보는 3가지 길 (2,900 · 9,900 · 14,900) ──
      상품명·가격·구성은 live 위젯 PLANS(JanwolPreview.PLANS)에서 그대로 읽어
      상세페이지·주문 흐름과 어긋나지 않게 한다. 버튼은 [data-jw-plan] 이라
      위젯의 selectPlan → preview/index.html 의 인라인 접수 폼(고민/질문 포함)이 그대로 뜬다. */
   var PATH_CARDS = [
-    { id: 'signal', step: 'STEP 1 · 가볍게', meta: 'PDF 2쪽 · 카드 1쪽 + 근거·해법 1쪽', btn: '4,900원으로 신청하기', cls: 'jw-rn-path--signal' },
+    { id: 'signal', step: 'STEP 1 · 가볍게', meta: 'PDF 2쪽 · 카드 1쪽 + 근거·해법 1쪽', btn: '2,900원으로 신청하기', cls: 'jw-rn-path--signal' },
     { id: 'single', step: 'STEP 2 · 고민 하나', meta: '8~10쪽 PDF · 연애·재회·이직·금전 중 1가지 고민', btn: '9,900원으로 신청하기', cls: 'jw-rn-path--single' },
-    { id: 'full', step: 'STEP 3 · 40쪽 전체 · 추천', meta: '40쪽 PDF · 정통 사주 풀 리포트 + 질문 Q1·Q2 전용 풀이', btn: '24,900원으로 신청하기', cls: 'jw-rn-path--full' }
+    { id: 'full', step: 'STEP 3 · 40쪽 전체 · 추천', meta: '40쪽 PDF · 정통 사주 풀 리포트 + 질문 Q1·Q2 전용 풀이', btn: '14,900원으로 신청하기', cls: 'jw-rn-path--full' }
   ];
   var PATH_FALLBACK = {
-    signal: { name: '2027 타이밍 시그널 카드', priceText: '4,900원', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄', '2쪽 근거·해법'] },
+    signal: { name: '2027 타이밍 시그널 카드', priceText: '2,900원', regularPriceText: '4,900원', saleLabel: '연말 첫 주문 특가', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄', '2쪽 근거·해법'] },
     single: { name: '고민 1개 + 고전 원문 처방전', priceText: '9,900원', contents: ['연애·재회·이직·금전 중 1개', '고전 원문 + 쉬운 풀이', '2027 월별 흐름'] },
-    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '24,900원', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
+    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '14,900원', regularPriceText: '24,900원', saleLabel: '연말 첫 주문 특가', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
   };
 
   function pathsHtml(v, opts) {
@@ -626,13 +627,17 @@
       var fb = PATH_FALLBACK[pc.id];
       var name = src.name || fb.name;
       var price = src.priceText || fb.priceText;
+      var regPrice = src.regularPriceText || fb.regularPriceText || '';
+      var saleLabel = src.saleLabel || fb.saleLabel || '';
       var contents = (src.contents && src.contents.length) ? src.contents : fb.contents;
       var list = contents.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
       return '' +
         '<article class="jw-rn-path ' + pc.cls + '" data-path="' + esc(pc.id) + '">' +
           '<div class="jw-rn-path__top">' +
-            '<span class="jw-rn-path__step">' + esc(pc.step) + '</span>' +
-            '<span class="jw-rn-path__price">' + esc(price) + '</span>' +
+            '<span class="jw-rn-path__tags"><span class="jw-rn-path__step">' + esc(pc.step) + '</span>' +
+              (saleLabel ? '<span class="jw-rn-path__sale">' + esc(saleLabel) + '</span>' : '') +
+            '</span>' +
+            '<span class="jw-rn-path__price">' + (regPrice ? '<s class="jw-rn-was">' + esc(regPrice) + '</s>' : '') + esc(price) + '</span>' +
           '</div>' +
           '<h4 class="jw-rn-path__name">' + esc(name) + '</h4>' +
           '<p class="jw-rn-path__meta">' + esc(pc.meta) + '</p>' +

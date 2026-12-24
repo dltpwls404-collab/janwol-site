@@ -815,8 +815,12 @@
     if (q1) noteParts.push("[질문1] " + q1);
     if (q2) noteParts.push("[질문2] " + q2);
     if (form.note.value.trim()) noteParts.push(form.note.value.trim());
+    var priceInfo = (cfg.products && cfg.products[form.product.value]) || {};
     return {
       product: form.product.value,
+      price: priceInfo.price || "",
+      amount: priceInfo.price || "",
+      regular_price: priceInfo.regularPrice || "",
       name: form.name.value.trim(),
       gender: form.gender.value,
       calendar: form.calendar.value,
@@ -896,6 +900,9 @@
     html += '<div class="pay-amount"><span>입금 금액</span><strong>';
     html += fmtPrice(product.price || 0) + "원";
     html += "</strong></div>";
+    if (product.regularPrice) {
+      html += '<p class="pay-note"><strong>' + escapeHtml(product.saleLabel || "연말 첫 주문 특가") + '</strong> 적용 — 정가 ' + fmtPrice(product.regularPrice) + '원 → ' + fmtPrice(product.price || 0) + '원</p>';
+    }
 
     html += '<dl class="pay-dl">';
     html += "<div><dt>상품</dt><dd>" + escapeHtml(product.name || payload.product) + "</dd></div>";
