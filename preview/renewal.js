@@ -517,15 +517,33 @@
       '</section>';
   }
 
-  /* ── ⑤-b 실제 리포트 미리보기 — 2026-12-24 추가 ───────────────────
-     상세페이지(/)의 실제 발췌 컷(zoom-summary.jpg)과 샘플 3쪽 PDF, 그리고 40쪽 목차 실측값만 사용 */
+  /* ── ⑤-b 실제 리포트 미리보기 — 2026-12-24 추가 / 같은 날 예시문·개운법 3개 보강 ───
+     상세페이지(/)의 실제 발췌 컷(zoom-summary.jpg)과 샘플 3쪽 PDF, 그리고 40쪽 목차 실측값만 사용.
+     예시 풀이 문장 1덩어리 = 잔월 40쪽 실제 산출 샘플(work/saju-pdf/samples/saju-sample-v2/report.pdf
+     7쪽 ′쉽게 풀면 이런 뜻이에요′ 원문), 개운법 3줄 = 같은 샘플 15장 개운법(37쪽) ′지금 해볼 것′ 3항목 원문 그대로.
+     공개 샘플 예시 사주 기준이며 고객 이름·생년월일은 넣지 않는다. */
   function sampleHtml(v) {
     return '' +
       '<section class="jw-rn-sample" id="jw-rn-sample" aria-labelledby="jw-rn-sample-title">' +
         '<div class="jw-rn-sample__head">' +
           '<span class="jw-rn-eyebrow">실제 리포트 미리보기</span>' +
           '<h3 id="jw-rn-sample-title">잔월 리포트는 이렇게 생겼습니다</h3>' +
-          '<p>종합(40쪽) 리포트 첫 장 ′한눈에 보기′의 실제 발췌입니다. 4,900원 시그널 카드는 카드 1쪽 + 근거·해법 1쪽, A4 2쪽 PDF로 옵니다.</p>' +
+          '<p>종합(40쪽) 리포트의 실제 본문과 ′한눈에 보기′ 발췌입니다. 4,900원 시그널 카드는 카드 1쪽 + 근거·해법 1쪽, A4 2쪽 PDF로 옵니다.</p>' +
+        '</div>' +
+        '<figure class="jw-rn-quote" aria-label="실제 리포트 풀이 문장 예시">' +
+          '<figcaption class="jw-rn-quote__tag">실제 리포트 본문 · ′쉽게 풀면 이런 뜻이에요′ 中</figcaption>' +
+          '<blockquote class="jw-rn-quote__text"><span class="jw-rn-quote__mark" aria-hidden="true">“</span>이 사주는 돈이 안 들어오는 게 아니라 들어온 뒤에 새는 게 문제예요. 사람 때문에 쓰는 돈, 시작했다가 접는 일에 들어간 돈이 많아요. 그래서 큰돈보다 작은 돈이 자주 드나드는 구조를 만들면 오히려 남아요. 사람도 마찬가지예요. 넓게 만나는 힘은 이미 충분하니, 깊게 남길 사람 다섯 명을 정해 두는 쪽이 오래 갑니다.<span class="jw-rn-quote__mark" aria-hidden="true">”</span></blockquote>' +
+          '<p class="jw-rn-quote__src">예시 사주 기준 · 40쪽 리포트 원문 그대로</p>' +
+        '</figure>' +
+        '<div class="jw-rn-gaeun" aria-labelledby="jw-rn-gaeun-title">' +
+          '<p class="jw-rn-gaeun__tag">맞춤 개운법 45개 중 3개만 미리 공개</p>' +
+          '<h4 class="jw-rn-gaeun__title" id="jw-rn-gaeun-title">오늘부터 바로 해볼 수 있는 것, 셋</h4>' +
+          '<ol class="jw-rn-gaeun__list">' +
+            '<li><span class="jw-rn-gaeun__no">01</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">매일 아침</em><span class="jw-rn-gaeun__txt">오늘부터 아침 햇빛 10분과 따뜻한 물 한 잔을 시작하기.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">02</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">잠들기 전</em><span class="jw-rn-gaeun__txt">잠들기 전 오늘 있었던 좋은 일 한 줄 적기.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">03</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">이번 주</em><span class="jw-rn-gaeun__txt">이번 주에 “아무것도 안 만드는 반나절”을 달력에 넣기.</span></span></li>' +
+          '</ol>' +
+          '<p class="jw-rn-gaeun__more">나머지 42개와 내 원국 맞춤 풀이는 리포트에 포함</p>' +
         '</div>' +
         '<figure class="jw-rn-sample__fig">' +
           '<img src="../assets/preview/zoom-summary.jpg" alt="잔월 40쪽 리포트 한눈에 보기 — 연주·월주·일주·시주 사주 원국표 발췌" loading="lazy" width="1001" height="274">' +

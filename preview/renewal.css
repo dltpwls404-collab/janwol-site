@@ -793,3 +793,80 @@ body{
   .jw-rn-sample__toc li{font-size:12px; gap:6px}
   .jw-rn-sample__no{min-width:34px}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑤-c 예시 사주 실제 풀이 문장 1덩어리 + 맞춤 개운법 3개 (2026-12-24)
+   · 문장: 40쪽 실제 산출 샘플(report.pdf 7쪽 ′쉽게 풀면′) 원문 그대로
+   · 개운법 3줄: 같은 샘플 37쪽 ′지금 해볼 것′ 3항목 원문 그대로
+   · 흰 종이 카드로 리포트 본문 톤을 살리고, 모바일에서 본문 17px 이상으로 크게 읽힌다.
+   ══════════════════════════════════════════════════════════════════════════ */
+.jw-rn-quote{
+  position:relative; margin:0 0 12px; padding:18px 16px 14px;
+  background:linear-gradient(180deg,#fffdf7 0%,#fbf7ec 100%);
+  border:1px solid rgba(0,0,0,.12); border-left:4px solid #b9a14a; border-radius:6px;
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.jw-rn-quote__tag{
+  margin:0 0 10px; padding-left:8px; border-left:2px solid #b9b09c;
+  font-family:var(--jw-rn-font-body); font-size:10.5px; font-weight:700;
+  letter-spacing:.1em; color:#8b8577;
+}
+.jw-rn-quote__text{
+  margin:0; font-family:var(--jw-rn-font-body); font-weight:400;
+  font-size:clamp(17px,4.7vw,20px); line-height:1.82; letter-spacing:-.01em;
+  color:#24221d; word-break:keep-all; text-wrap:pretty;
+}
+.jw-rn-quote__mark{color:#b9a14a; font-family:var(--jw-rn-font-display); font-size:1.1em; line-height:0}
+.jw-rn-quote__src{
+  margin:10px 0 0; text-align:right;
+  font-family:var(--jw-rn-font-body); font-size:10.5px; line-height:1.5; color:#8b8577;
+}
+
+.jw-rn-gaeun{
+  margin:0 0 12px; padding:16px 14px 14px; border-radius:12px;
+  border:1px solid rgba(212,175,55,.36);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(212,175,55,.12) 0%, rgba(212,175,55,0) 60%),
+    var(--jw-rn-panel-dark);
+}
+.jw-rn-gaeun__tag{
+  display:inline-block; margin:0 0 8px; padding:4px 10px; border-radius:999px;
+  background:rgba(212,175,55,.16); color:var(--jw-rn-accent);
+  font-family:var(--jw-rn-font-body); font-size:12px; font-weight:700; letter-spacing:.02em;
+}
+.jw-rn-gaeun__title{
+  margin:0 0 10px; font-family:var(--jw-rn-font-display); font-weight:400;
+  font-size:clamp(17px,4.4vw,20px); line-height:1.4; color:var(--jw-rn-text);
+}
+.jw-rn-gaeun__list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.jw-rn-gaeun__list li{
+  display:flex; align-items:flex-start; gap:10px; padding:11px 12px;
+  border-radius:10px; border:1px solid var(--jw-rn-border-soft);
+  background:rgba(242,243,245,.04);
+}
+.jw-rn-gaeun__no{
+  flex:none; margin-top:1px; font-family:var(--jw-rn-font-display);
+  font-size:13px; letter-spacing:.04em; color:#b9a14a;
+}
+.jw-rn-gaeun__body{display:grid; gap:4px; min-width:0}
+.jw-rn-gaeun__when{
+  font-style:normal; font-family:var(--jw-rn-font-body); font-size:10.5px;
+  letter-spacing:.08em; color:var(--jw-rn-text-dim);
+}
+.jw-rn-gaeun__txt{
+  font-family:var(--jw-rn-font-body); font-size:clamp(15px,4vw,16.5px);
+  line-height:1.62; color:var(--jw-rn-text); word-break:keep-all;
+}
+.jw-rn-gaeun__more{
+  margin:12px 0 0; padding-top:11px; border-top:1px dashed rgba(242,243,245,.18);
+  font-family:var(--jw-rn-font-body); font-size:13.5px; line-height:1.55;
+  color:var(--jw-rn-text-dim); text-align:center; word-break:keep-all; text-wrap:balance;
+}
+@media (max-width:360px){
+  .jw-rn-quote{padding:15px 12px 12px}
+  .jw-rn-quote__text{font-size:16.5px; line-height:1.78}
+  .jw-rn-gaeun{padding:14px 11px 12px}
+  .jw-rn-gaeun__list li{gap:8px; padding:10px}
+  .jw-rn-gaeun__txt{font-size:14.5px}
+  .jw-rn-gaeun__more{font-size:12.5px}
+}
