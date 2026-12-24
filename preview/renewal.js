@@ -519,6 +519,9 @@
   }
 
   /* ── ⑤-b 실제 리포트 미리보기 — 2026-12-24 추가 / 같은 날 예시문·오행 비방 3개 보강 ───
+     2026-12-25: 렌더 순서를 vault → sample → cta(2,900원) → paths 로 옮겼다(오행 비방 3선·잠긴 목차 대비를
+     결제 버튼 바로 위로). sample 안부 순서는 예시문 → 한눈에 보기 발췌 → 샘플 PDF 링크 → 잠긴 목차(흐림 대비)
+     → 오행 비방 3선(45개 중 3개만 미리 공개) 이고, 마지막 블록 바로 아래에 CTA 가 이어지게 끝낸다.
      상세페이지(/)의 실제 발췌 컷(zoom-summary.jpg)과 샘플 3쪽 PDF, 그리고 40쪽 목차 실측값만 사용.
      예시 풀이 문장 1덩어리 = 잔월 40쪽 실제 산출 샘플(work/saju-pdf/samples/saju-sample-v2/report.pdf
      7쪽 ′쉽게 풀면 이런 뜻이에요′ 원문 — 원문 단어는 그대로 두고 문단 3개로만 분리.
@@ -546,22 +549,13 @@
           '</blockquote>' +
           '<p class="jw-rn-quote__src">예시 사주 기준 · 40쪽 리포트 원문 그대로</p>' +
         '</figure>' +
-        '<div class="jw-rn-gaeun" aria-labelledby="jw-rn-gaeun-title">' +
-          '<p class="jw-rn-gaeun__tag">전통 오행 비방 · 예시 사주 기준</p>' +
-          '<h4 class="jw-rn-gaeun__title" id="jw-rn-gaeun-title">맞춤 개운법 45개 중 3개만 미리 공개</h4>' +
-          '<ol class="jw-rn-gaeun__list">' +
-            '<li><span class="jw-rn-gaeun__no">01</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">火 채우기 · 매일</em><span class="jw-rn-gaeun__txt">붉은 소품 하나, 자리는 남향으로.</span></span></li>' +
-            '<li><span class="jw-rn-gaeun__no">02</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">土 받치기 · 이번 주</em><span class="jw-rn-gaeun__txt">흙색 화분·도자기로 책상 정리.</span></span></li>' +
-            '<li><span class="jw-rn-gaeun__no">03</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">水 덜기 · 자시 전</em><span class="jw-rn-gaeun__txt">자시(밤 11시) 전 등불 끄기.</span></span></li>' +
-          '</ol>' +
-          '<p class="jw-rn-gaeun__more">리포트 15장 원문(붉은 소품·남향·밤 일 줄이기)과 용신 火·희신 土에 근거. 나머지 42개와 내 원국 맞춤 풀이는 종합(40쪽)에 포함.</p>' +
-        '</div>' +
         '<figure class="jw-rn-sample__fig">' +
           '<img src="../assets/preview/zoom-summary.jpg" alt="잔월 40쪽 리포트 한눈에 보기 — 연주·월주·일주·시주 사주 원국표 발췌" loading="lazy" width="1001" height="274">' +
           '<figcaption>실제 40쪽 리포트 ′한눈에 보기′ 발췌 · 예시 사주입니다</figcaption>' +
         '</figure>' +
-        '<div class="jw-rn-sample__toc" aria-label="40쪽 리포트 실제 목차 일부">' +
-          '<p class="jw-rn-sample__toc-head">40쪽 종합(정가 24,900원 → 연말 첫 주문 특가 14,900원) 실제 목차 중</p>' +
+        '<a class="jw-rn-sample__link" href="../sample/janwol-sample-3p.pdf" target="_blank" rel="noopener" data-jw-sample="1">샘플 3쪽 PDF 직접 보기 →</a>' +
+        '<div class="jw-rn-sample__toc jw-rn-sample__toc--locked" aria-label="40쪽 리포트 실제 목차 일부 — 잠긴 목차">' +
+          '<p class="jw-rn-sample__toc-head"><span class="jw-rn-sample__lock" aria-hidden="true">' + LOCK_SVG + '</span>40쪽 종합(정가 24,900원 → 연말 첫 주문 특가 14,900원) 실제 목차 중</p>' +
           '<ul>' +
             '<li><span class="jw-rn-sample__no">02</span><span class="jw-rn-sample__t">가장 고단한 시절</span><em>2쪽</em></li>' +
             '<li><span class="jw-rn-sample__no">06</span><span class="jw-rn-sample__t">평안한 시기와 그 사주적 이유</span><em>2쪽</em></li>' +
@@ -574,7 +568,16 @@
           '</ul>' +
           '<p class="jw-rn-sample__more">5대 고전(적천수·자평진전·궁통보감·삼명통회·연해자평) 인용 9곳 · 15개 장 · 40쪽</p>' +
         '</div>' +
-        '<a class="jw-rn-sample__link" href="../sample/janwol-sample-3p.pdf" target="_blank" rel="noopener" data-jw-sample="1">샘플 3쪽 PDF 직접 보기 →</a>' +
+        '<div class="jw-rn-gaeun" aria-labelledby="jw-rn-gaeun-title">' +
+          '<p class="jw-rn-gaeun__tag">전통 오행 비방 · 예시 사주 기준</p>' +
+          '<h4 class="jw-rn-gaeun__title" id="jw-rn-gaeun-title">맞춤 개운법 45개 중 3개만 미리 공개</h4>' +
+          '<ol class="jw-rn-gaeun__list">' +
+            '<li><span class="jw-rn-gaeun__no">01</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">火 채우기 · 매일</em><span class="jw-rn-gaeun__txt">붉은 소품 하나, 자리는 남향으로.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">02</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">土 받치기 · 이번 주</em><span class="jw-rn-gaeun__txt">흙색 화분·도자기로 책상 정리.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">03</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">水 덜기 · 자시 전</em><span class="jw-rn-gaeun__txt">자시(밤 11시) 전 등불 끄기.</span></span></li>' +
+          '</ol>' +
+          '<p class="jw-rn-gaeun__more">리포트 15장 원문(붉은 소품·남향·밤 일 줄이기)과 용신 火·희신 土에 근거. 나머지 42개와 내 원국 맞춤 풀이는 종합(40쪽)에 포함.</p>' +
+        '</div>' +
       '</section>';
   }
 
@@ -672,8 +675,8 @@
       gistHtml(v, lk) +
       cautionHtml(v) +
       vaultHtml(v, opts) +
-      ctaHtml(v, opts) +
       sampleHtml(v) +
+      ctaHtml(v, opts) +
       pathsHtml(v, opts) +
       '</div>';
   }

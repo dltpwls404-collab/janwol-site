@@ -734,13 +734,13 @@ body{
    ⑤-b 실제 리포트 미리보기 (2026-12-24) — 40쪽 리포트 실제 발췌 + 실측 목차 + 샘플 3쪽 PDF
    ══════════════════════════════════════════════════════════════════════════ */
 .jw-rn-sample{
-  margin:14px 0 0; padding:20px 16px 16px;
+  margin:14px 0 14px; padding:16px 14px 14px;
   border:1px solid var(--jw-rn-border);
   border-radius:var(--jw-rn-card-radius);
   background:var(--jw-rn-card-bg);
   box-shadow:var(--jw-rn-card-shadow);
 }
-.jw-rn-sample__head{margin:0 0 12px}
+.jw-rn-sample__head{margin:0 0 10px}
 .jw-rn-sample__head h3{
   margin:0 0 5px; font-family:var(--jw-rn-font-display); font-weight:400;
   font-size:clamp(18px,4.6vw,21px); line-height:1.42; letter-spacing:-.01em; color:var(--jw-rn-text);
@@ -755,7 +755,7 @@ body{
   margin:7px 4px 2px; font-size:10.5px; line-height:1.5; color:var(--jw-rn-gold-paper);
 }
 .jw-rn-sample__toc{
-  padding:12px 12px 10px; border-radius:12px;
+  margin:12px 0 0; padding:12px 12px 10px; border-radius:12px;
   background:var(--jw-rn-panel-soft); border:1px solid var(--jw-rn-border-soft);
 }
 .jw-rn-sample__toc-head{
@@ -764,7 +764,7 @@ body{
 }
 .jw-rn-sample__toc ul{list-style:none; margin:0; padding:0; display:grid}
 .jw-rn-sample__toc li{
-  display:flex; align-items:baseline; gap:8px; padding:7px 0;
+  display:flex; align-items:baseline; gap:8px; padding:6px 0;
   border-top:1px solid var(--jw-rn-border-soft);
   font-size:12.5px; line-height:1.5; color:var(--jw-rn-text-dim);
 }
@@ -803,7 +803,7 @@ body{
    · 문단 크기: 390px 14.8px / 360px 14px · 문단 사이 11px
    ══════════════════════════════════════════════════════════════════════════ */
 .jw-rn-quote{
-  position:relative; margin:0 0 12px; padding:18px 16px 14px;
+  position:relative; margin:0 0 10px; padding:15px 13px 12px;
   background:linear-gradient(180deg,#fffdf7 0%,#fbf7ec 100%);
   border:1px solid rgba(0,0,0,.12); border-left:4px solid #b9a14a; border-radius:6px;
   box-shadow:0 14px 30px -18px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.6);
@@ -827,7 +827,7 @@ body{
 }
 
 .jw-rn-gaeun{
-  margin:0 0 12px; padding:16px 14px 14px; border-radius:12px;
+  margin:12px 0 0; padding:15px 13px 13px; border-radius:12px;
   border:1px solid rgba(212,175,55,.36);
   background:
     radial-gradient(120% 80% at 0% 0%, rgba(212,175,55,.12) 0%, rgba(212,175,55,0) 60%),
@@ -839,12 +839,12 @@ body{
   font-family:var(--jw-rn-font-body); font-size:12px; font-weight:700; letter-spacing:.02em;
 }
 .jw-rn-gaeun__title{
-  margin:0 0 10px; font-family:var(--jw-rn-font-display); font-weight:400;
+  margin:0 0 9px; font-family:var(--jw-rn-font-display); font-weight:400;
   font-size:clamp(17px,4.4vw,20px); line-height:1.4; color:var(--jw-rn-text);
 }
-.jw-rn-gaeun__list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.jw-rn-gaeun__list{list-style:none; margin:0; padding:0; display:grid; gap:6px}
 .jw-rn-gaeun__list li{
-  display:flex; align-items:flex-start; gap:10px; padding:11px 12px;
+  display:flex; align-items:flex-start; gap:10px; padding:9px 11px;
   border-radius:10px; border:1px solid var(--jw-rn-border-soft);
   background:rgba(242,243,245,.04);
 }
@@ -862,7 +862,7 @@ body{
   line-height:1.65; color:var(--jw-rn-text); word-break:keep-all; text-wrap:pretty;
 }
 .jw-rn-gaeun__more{
-  margin:12px 0 0; padding-top:11px; border-top:1px dashed rgba(242,243,245,.18);
+  margin:10px 0 0; padding-top:9px; border-top:1px dashed rgba(242,243,245,.18);
   font-family:var(--jw-rn-font-body); font-size:13.5px; line-height:1.55;
   color:var(--jw-rn-text-dim); text-align:center; word-break:keep-all; text-wrap:balance;
 }
@@ -898,3 +898,23 @@ body{
 .jw-rn-cta__upsell s{color:var(--jw-rn-text-faint)}
 .jw-rn-cta__upsell b{color:var(--jw-rn-text); font-weight:700}
 .jw-rn-cta__price .jw-rn-was{font-size:.72em; margin-right:5px}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑧ 2026-12-25: 오행 비방 3선·잠긴 목차 대비를 CTA 위로 — 잠긴 목차 흐림 처리
+   · vault → sample(예시문 → 한눈에 보기 → 샘플 PDF → 잠긴 목차 → 오행 비방 3선) → CTA(2,900원) → paths
+   · 잠긴 목차: 제목은 흐리게(blur) 두고 장 번호·쪽수만 또렷하게 남겨 '잠긴 40쪽 목차' 대비를 만든다.
+   · 마지막 오행 비방 3선 카드 바로 아래에 CTA 카드가 14px 간격으로 붙는다(.jw-rn-sample margin-bottom).
+   ══════════════════════════════════════════════════════════════════════════ */
+.jw-rn-sample__toc--locked{position:relative}
+.jw-rn-sample__toc--locked .jw-rn-sample__toc-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap; letter-spacing:.08em}
+.jw-rn-sample__lock{
+  flex:none; width:18px; height:18px; border-radius:50%; display:inline-grid; place-items:center;
+  background:var(--jw-rn-panel-soft); border:1px solid var(--jw-rn-border); color:var(--jw-rn-accent);
+}
+.jw-rn-sample__lock svg{width:9px; height:9px; display:block}
+.jw-rn-sample__toc--locked .jw-rn-sample__t{
+  filter:blur(.9px); opacity:.82; user-select:none; -webkit-user-select:none; pointer-events:none;
+}
+@media (max-width:360px){
+  .jw-rn-sample__toc--locked .jw-rn-sample__t{filter:blur(.8px)}
+}
