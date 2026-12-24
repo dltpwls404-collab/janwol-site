@@ -340,39 +340,130 @@
       '</article>';
   }
 
-  /* ── ④ 2027 핵심 달 블러 잠금 2카드 ───────────────────────────── */
+  /* ── ④ 잠긴 3가지 — 무료 위젯이 실제로 계산한 '치고 나갈 달'·'두 번째 조심할 달'·'피할 행동 3줄'
+     2026-12-24: 상품 C(2027 타이밍 시그널 카드, A4 2쪽 PDF)에 실제로 들어가는 항목만으로
+     다시 짰다. 예전 '○○월' 자리표시자 대신 실제 계산값을 blur 뒤에 두고, 앞에는 관계 종류만
+     문장으로 보여 준다(달·간지는 blur 밖으로 새지 않는다). */
+  var REL_LABEL = { chung: '충(沖)', hyung: '형(刑)', pa: '파(破)', hae: '해(害)', liuhe: '육합(六合)', banhe: '반합(半合)', fanghe: '방합(方合)' };
+  var REL_MEAN_KO = {
+    chung: '정면으로 부딪히는 달 — 자리·관계·기준이 바뀌는 일이 겹치기 쉽습니다',
+    hyung: '미뤄 둔 매듭이 드러나는 달 — 손대지 않은 일을 정리하게 됩니다',
+    pa: '조건이 어긋나기 쉬운 달 — 약속과 돈은 말보다 글로 남기세요',
+    hae: '은근히 기운을 나눠 쓰는 달 — 사람 사이 거리를 조절하세요',
+    liuhe: '사람을 통해 문이 열리는 달 — 소개·추천이 실제 일이 됩니다',
+    banhe: '함께할 때 힘이 붙는 달 — 혼자보다 같이 움직이세요',
+    fanghe: '같은 계절 기운을 함께 쓰는 달 — 자기 속도를 지키면 편합니다'
+  };
+
+  function monthRangeText(mo) {
+    if (!mo) return '';
+    var s = mo.startText || '', e = mo.endText || '';
+    return (s && e) ? (s + ' ~ ' + e) : '';
+  }
+
+  /* 위젯이 계산한 달(go / second)을 잠금 카드용 두 줄로 — 실제 값은 blur 안에만 둔다 */
+  function blurMonth(mo, yr) {
+    if (!mo) return { big: '○○월', sub: '' };
+    var big = mo.startMonth ? (mo.startMonth + '월') : (mo.labelText || '○○월');
+    var yearNote = '';
+    if (mo.labelText && String(mo.labelText).indexOf(String(yr)) !== 0) yearNote = String(yr + 1) + '년';
+    var range = monthRangeText(mo);
+    var ganji = mo.label ? (mo.label + '월') : '';
+    var sub = [yearNote, range, ganji].filter(Boolean).join(' · ');
+    return { big: big, sub: sub };
+  }
+
+  /* '치고 나갈 달'의 1순위 이유에서 달 간지를 빼고 관계 종류만 문장으로 — 상품 C 1쪽 '치고 나갈 달' 문구와 같은 톤 */
+  function goTeaser(go) {
+    var why = (go && go.goWhy && go.goWhy[0]) || null;
+    if (!why) return { head: '정미년 12개월 중 점수가 가장 높은 달', tail: '' };
+    var kind = why.kind || '';
+    var ko = REL_LABEL[kind] || '';
+    var tail = REL_MEAN_KO[kind] || '';
+    var t = String(why.text || '');
+    var head;
+    if (t.indexOf('일지') === 0) head = '일지와 ' + ko + '이 걸리는 달';
+    else if (t.indexOf('월간') === 0) head = '월간 천간이 일간을 도와주는 달';
+    else if (/^(월지|년지|시지)/.test(t)) head = t.slice(0, 2) + '와 ' + ko + '이 걸리는 달';
+    else head = '정미년 12개월 중 점수가 가장 높은 달';
+    return { head: head, tail: tail };
+  }
+
+  /* 두 번째 조심할 달 — 상품 C 2쪽 근거의 '두 번째 조심할 달'과 같은 기준(일지 가중 + 합산 점수 차선) */
+  function secondCautionOf(t) {
+    var caution = t && t.caution;
+    var months = (t && t.months) || [];
+    if (!caution || !months.length) return null;
+    var best = null;
+    months.forEach(function (m) {
+      if (m === caution) return;
+      if (caution.no && m.no === caution.no) return;
+      if (!best || (m.dayCare * 100 + m.care) > (best.dayCare * 100 + best.care)) best = m;
+    });
+    return best;
+  }
+
   function vaultHtml(v, opts) {
-    var locked = (opts && opts.locked) || {};
-    var money = locked.money || DEFAULT_LOCKED.money;
-    var turn = locked.turn || DEFAULT_LOCKED.turn;
+    var t = v.target || {};
     var yr = v.year;
-    function card(kind, title, data, teaser) {
+    var gl = (v.targetGanji && v.targetGanji.label) || '정미';
+    var caution = t.caution || null;
+    var go = t.go || null;
+    var second = secondCautionOf(t);
+    var goT = goTeaser(go);
+    var goB = blurMonth(go, yr);
+    var secondB = blurMonth(second, yr);
+
+    function card(kind, badge, b, teaser) {
       return '' +
         '<article class="jw-rn-lockcard" data-lock="' + kind + '">' +
           '<div class="jw-rn-lockcard__top">' +
-            '<span class="jw-rn-lockcard__badge">' + esc(title) + '</span>' +
+            '<span class="jw-rn-lockcard__badge">' + esc(badge) + '</span>' +
             '<span class="jw-rn-lockcard__lock" aria-label="잠김">' + LOCK_SVG + '</span>' +
           '</div>' +
           '<div class="jw-rn-lockcard__stage" aria-hidden="true">' +
             '<div class="jw-rn-lockcard__blur" data-jw-rn-blur="' + kind + '">' +
-              '<span class="jw-rn-lockcard__month">' + esc(data.month || '○○월') + '</span>' +
-              '<span class="jw-rn-lockcard__line">' + esc(data.detail || '') + '</span>' +
+              '<span class="jw-rn-lockcard__month">' + esc(b.big) + '</span>' +
+              '<span class="jw-rn-lockcard__line">' + esc(b.sub) + '</span>' +
             '</div>' +
           '</div>' +
           '<p class="jw-rn-lockcard__teaser">' + teaser + '</p>' +
         '</article>';
     }
+
+    var avoidLines = [
+      (caution && caution.startText && caution.endText)
+        ? (caution.startText + '~' + caution.endText + ', 이사·이직·큰 계약·보증은 ' + caution.endText + ' 뒤로.')
+        : '조심할 달에는 이사·이직·큰 계약·보증을 미룹니다.',
+      '다툼·급한 연락·밤늦은 감정적인 말은 하루 뒤로.',
+      '지인 돈거래·공동 투자·새 빚은 이 달에 시작하지 않기.'
+    ];
+
     return '' +
       '<section class="jw-rn-vault" id="jw-rn-vault" aria-labelledby="jw-rn-vault-title">' +
         '<div class="jw-rn-vault__head">' +
-          '<span class="jw-rn-eyebrow">' + esc(yr) + ' ' + esc((v.targetGanji && v.targetGanji.label) || '정미') + '년 · 잠긴 2가지</span>' +
-          '<h3 id="jw-rn-vault-title">돈이 들어오는 달, 최고의 전환점 달</h3>' +
-          '<p>무료 결과에서 이 두 가지만 잠겨 있습니다. 4,900원 시그널 카드로 바로 열립니다.</p>' +
+          '<span class="jw-rn-eyebrow">' + esc(yr) + ' ' + esc(gl) + '년 · 4,900원 카드에 담기는 것</span>' +
+          '<h3 id="jw-rn-vault-title">무료 결과에는 아직 없는 3가지</h3>' +
+          '<p>무료 맛보기에서 ′가장 조심할 달′까지 열었습니다. 나머지 세 가지는 4,900원 시그널 카드(A4 2쪽 PDF)에 담겨 있습니다.</p>' +
         '</div>' +
         '<div class="jw-rn-vault__grid">' +
-          card('money', yr + '년 돈 들어오는 달', money, '<b>돈이 들어오는 문</b>이 열리는 달 — 어디서 들어오고 어디로 새는지까지.') +
-          card('turn', '최고의 전환점 달', turn, '<b>한 해의 판이 바뀌는 달</b> — 그 달에 시작할 일과 미룰 일을 짚어 드립니다.') +
+          card('go', '치고 나갈 달', goB, '<b>' + esc(goT.head) + '</b>' + (goT.tail ? '. ' + esc(goT.tail) : '.')) +
+          card('second', '두 번째 조심할 달', secondB, '<b>조심할 달 다음으로 겹침이 큰 달</b> — 한 해에 조심할 달은 두 번입니다. 큰 결정을 한 번 더 미룰 기간.') +
         '</div>' +
+        '<article class="jw-rn-lockcard jw-rn-lockcard--wide" data-lock="avoid">' +
+          '<div class="jw-rn-lockcard__top">' +
+            '<span class="jw-rn-lockcard__badge">피할 행동 3줄 · 근거와 해법</span>' +
+            '<span class="jw-rn-lockcard__lock" aria-label="잠김">' + LOCK_SVG + '</span>' +
+          '</div>' +
+          '<div class="jw-rn-lockcard__stage jw-rn-lockcard__stage--wide" aria-hidden="true">' +
+            '<div class="jw-rn-lockcard__blur" data-jw-rn-blur="avoid">' +
+              avoidLines.map(function (line, i) {
+                return '<span class="jw-rn-lockcard__line"><b>' + (i + 1) + '.</b> ' + esc(line) + '</span>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<p class="jw-rn-lockcard__teaser"><b>2쪽 ′근거와 해법′</b>에는 왜 그 달인지 합·충·형 점수와, 그 달에 대신 할 일 4줄이 함께 적힙니다.</p>' +
+        '</article>' +
         '<p class="jw-rn-vault__hint">잠금은 <b>4,900원 시그널 카드</b> 열람 화면에서 바로 풀립니다.</p>' +
       '</section>';
   }
@@ -380,19 +471,25 @@
   /* ── ⑤ 4,900원 시그널 카드 CTA ─────────────────────────────────
      뮤즈 1차(2026-12-22): 가격 버튼 → '결과 이어보기'. 무료로 공개된 '가장 조심할 달'과
      이어지는 미완성 문장(열린 고리)을 CTA 맨 위에 두고, 신뢰 증거 3줄을 버튼 바로 위에 고정. */
+  /* 2026-12-24: '돈이 붙는 달·최고의 전환점 달' → 상품 C에 실제로 들어가는 '치고 나갈 달'로 정렬 */
   function ctaLoopLine(v) {
     var c = v.target && v.target.caution;
     var m = (c && c.startMonth) ? c.startMonth + '월' : '';
     if (m) {
-      return esc(v.year) + '년 가장 조심할 달은 <b>' + esc(m) + '</b>. 그런데 <b>돈이 붙는 달</b>은 다른 달이고, 그 달에 조심할 한 가지는…';
+      return esc(v.year) + '년 가장 조심할 달은 <b>' + esc(m) + '</b>. 그런데 <b>치고 나갈 달</b>은 다른 달이고, 그 달에 무엇을 먼저 해야 하는지는…';
     }
-    return esc(v.year) + '년 <b>돈이 붙는 달</b>은 ○월, 그 달에 조심할 한 가지는…';
+    return esc(v.year) + '년 <b>치고 나갈 달</b>은 ○월, 그 달에 무엇을 먼저 해야 하는지는…';
   }
 
   function ctaHtml(v, opts) {
     var yr = v.year;
     var kakao = (opts && opts.kakaoUrl) || '';
     var ctaId = (opts && opts.ctaId) || 'jw-rn-cta'; /* live 스크립트의 #jw-cta-signal 추적·고정 CTA와 연결하려면 ctaId:'jw-cta-signal' */
+    var cfgBank = (global.SAJU_CONFIG && global.SAJU_CONFIG.bank) || {};
+    var bankName = cfgBank.bankName || '신한은행';
+    var holder = cfgBank.accountHolder || '';
+    var c = v.target && v.target.caution;
+    var cm = (c && c.startMonth) ? c.startMonth + '월' : '';
     return '' +
       '<section class="jw-rn-cta" id="' + esc(ctaId) + '" aria-labelledby="' + esc(ctaId) + '-title">' +
         '<div class="jw-rn-cta__head">' +
@@ -402,20 +499,53 @@
         '<p class="jw-rn-cta__loop">' + ctaLoopLine(v) + '</p>' +
         '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">4,900원 시그널 카드에서<br>내 12개월 타이밍 바로 열람</h3>' +
         '<ul class="jw-rn-cta__list">' +
-          '<li><b>' + esc(yr) + '년 돈 들어오는 달</b> — 언제 들어오고 어디로 새는지</li>' +
-          '<li><b>최고의 전환점 달</b> — 그 달에 시작할 일과 미룰 일</li>' +
-          '<li><b>피할 행동 3줄</b> — 그 달에 어긋나기 쉬운 선택</li>' +
+          '<li><b>치고 나갈 달</b> — 절기 경계일까지 날짜로, 왜 그 달인지 근거와 함께</li>' +
+          '<li><b>두 번째 조심할 달</b> — ' + (cm ? esc(cm) + ' 말고 한 번 더' : '조심할 달 말고 한 번 더') + '</li>' +
+          '<li><b>피할 행동 3줄</b> — 그 달에 피해야 할 선택</li>' +
+          '<li><b>2쪽 근거·해법</b> — 만세력 원국 · 오행 분포 · 점수 근거 · 해법 4줄</li>' +
         '</ul>' +
         '<ul class="jw-rn-cta__proof" aria-label="잔월 신뢰 안내">' +
-          '<li><b>전체 풀이 40쪽</b> · 질문 Q1·Q2 전용 풀이 장 포함 <span>(상위 리포트)</span></li>' +
-          '<li><b>제작 착수 전 전액 환불</b></li>' +
+          '<li><b>제작 착수 전 100% 환불</b></li>' +
           '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
+          '<li><b>절입 시각(KASI) 기준 만세력</b> · 합·충·형 점수 근거 2쪽</li>' +
         '</ul>' +
         '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">내 ' + esc(yr) + ' 타이밍 카드 열기 · 4,900원</button>' +
         '<p class="jw-rn-cta__helper">생년월일만으로 바로 확인 · 태어난 시간 몰라도 됩니다</p>' +
-        '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌가 바로</b> 뜹니다 · 평균 24시간 발송</p>' +
+        '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(' + esc(bankName) + (holder ? ' · 예금주 ' + esc(holder) : '') + ')가 바로</b> 뜹니다 · <b>입금 확인 후 평균 24시간</b> 내 이메일로 PDF 발송</p>' +
         '<p class="jw-rn-cta__note">이름·이메일 두 칸이면 끝 · 카드 결제 없이 계좌이체로 접수' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
+      '</section>';
+  }
+
+  /* ── ⑤-b 실제 리포트 미리보기 — 2026-12-24 추가 ───────────────────
+     상세페이지(/)의 실제 발췌 컷(zoom-summary.jpg)과 샘플 3쪽 PDF, 그리고 40쪽 목차 실측값만 사용 */
+  function sampleHtml(v) {
+    return '' +
+      '<section class="jw-rn-sample" id="jw-rn-sample" aria-labelledby="jw-rn-sample-title">' +
+        '<div class="jw-rn-sample__head">' +
+          '<span class="jw-rn-eyebrow">실제 리포트 미리보기</span>' +
+          '<h3 id="jw-rn-sample-title">잔월 리포트는 이렇게 생겼습니다</h3>' +
+          '<p>종합(40쪽) 리포트 첫 장 ′한눈에 보기′의 실제 발췌입니다. 4,900원 시그널 카드는 카드 1쪽 + 근거·해법 1쪽, A4 2쪽 PDF로 옵니다.</p>' +
+        '</div>' +
+        '<figure class="jw-rn-sample__fig">' +
+          '<img src="../assets/preview/zoom-summary.jpg" alt="잔월 40쪽 리포트 한눈에 보기 — 연주·월주·일주·시주 사주 원국표 발췌" loading="lazy" width="1001" height="274">' +
+          '<figcaption>실제 40쪽 리포트 ′한눈에 보기′ 발췌 · 예시 사주입니다</figcaption>' +
+        '</figure>' +
+        '<div class="jw-rn-sample__toc" aria-label="40쪽 리포트 실제 목차 일부">' +
+          '<p class="jw-rn-sample__toc-head">40쪽 종합(24,900원) 실제 목차 중</p>' +
+          '<ul>' +
+            '<li><span class="jw-rn-sample__no">02</span><span class="jw-rn-sample__t">가장 고단한 시절</span><em>2쪽</em></li>' +
+            '<li><span class="jw-rn-sample__no">06</span><span class="jw-rn-sample__t">평안한 시기와 그 사주적 이유</span><em>2쪽</em></li>' +
+            '<li><span class="jw-rn-sample__no">07</span><span class="jw-rn-sample__t">현재 상황에서 5년 내 굵직한 사건</span><em>3쪽</em></li>' +
+            '<li><span class="jw-rn-sample__no">09</span><span class="jw-rn-sample__t">나락의 시기와 가장 조심할 것</span><em>2쪽</em></li>' +
+            '<li><span class="jw-rn-sample__no">13</span><span class="jw-rn-sample__t">합과 극·형·파·충 — 챙길 것과 타파법</span><em>2쪽</em></li>' +
+            '<li><span class="jw-rn-sample__no">15</span><span class="jw-rn-sample__t">일상에서 리추얼화하는 개운법(실행 항목 45개)</span><em>2쪽</em></li>' +
+            '<li><span class="jw-rn-sample__no">별첨</span><span class="jw-rn-sample__t">2027 정미년 12개월 월별 흐름</span><em>1쪽</em></li>' +
+            '<li><span class="jw-rn-sample__no">16·17</span><span class="jw-rn-sample__t">추가 질문 Q1·Q2 전용 풀이</span><em>전용 장</em></li>' +
+          '</ul>' +
+          '<p class="jw-rn-sample__more">5대 고전(적천수·자평진전·궁통보감·삼명통회·연해자평) 인용 9곳 · 15개 장 · 40쪽</p>' +
+        '</div>' +
+        '<a class="jw-rn-sample__link" href="../sample/janwol-sample-3p.pdf" target="_blank" rel="noopener" data-jw-sample="1">샘플 3쪽 PDF 직접 보기 →</a>' +
       '</section>';
   }
 
@@ -450,12 +580,12 @@
      상세페이지·주문 흐름과 어긋나지 않게 한다. 버튼은 [data-jw-plan] 이라
      위젯의 selectPlan → preview/index.html 의 인라인 접수 폼(고민/질문 포함)이 그대로 뜬다. */
   var PATH_CARDS = [
-    { id: 'signal', step: 'STEP 1 · 가볍게', meta: '카드 1장 · 지금 위에서 고른 카드', btn: '4,900원으로 신청하기', cls: 'jw-rn-path--signal' },
+    { id: 'signal', step: 'STEP 1 · 가볍게', meta: 'PDF 2쪽 · 카드 1쪽 + 근거·해법 1쪽', btn: '4,900원으로 신청하기', cls: 'jw-rn-path--signal' },
     { id: 'single', step: 'STEP 2 · 고민 하나', meta: '8~10쪽 PDF · 연애·재회·이직·금전 중 1가지 고민', btn: '9,900원으로 신청하기', cls: 'jw-rn-path--single' },
     { id: 'full', step: 'STEP 3 · 40쪽 전체 · 추천', meta: '40쪽 PDF · 정통 사주 풀 리포트 + 질문 Q1·Q2 전용 풀이', btn: '24,900원으로 신청하기', cls: 'jw-rn-path--full' }
   ];
   var PATH_FALLBACK = {
-    signal: { name: '2027 타이밍 시그널 카드', priceText: '4,900원', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄'] },
+    signal: { name: '2027 타이밍 시그널 카드', priceText: '4,900원', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄', '2쪽 근거·해법'] },
     single: { name: '고민 1개 + 고전 원문 처방전', priceText: '9,900원', contents: ['연애·재회·이직·금전 중 1개', '고전 원문 + 쉬운 풀이', '2027 월별 흐름'] },
     full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '24,900원', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
   };
@@ -510,6 +640,7 @@
       cautionHtml(v) +
       vaultHtml(v, opts) +
       ctaHtml(v, opts) +
+      sampleHtml(v) +
       pathsHtml(v, opts) +
       '</div>';
   }

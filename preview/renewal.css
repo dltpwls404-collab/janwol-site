@@ -714,3 +714,82 @@ body{
   .jw-field{gap:6px}
   .jw-submit{margin-top:0}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ④ 보강(2026-12-24): 잠금 카드 실제 값 블러 + 피할 행동 3줄 와이드 행
+   · 예전 '○○월' 자리표시자 → 위젯이 실제로 계산한 달(치고 나갈 달·두 번째 조심할 달)을
+     blur(7px) 안에 둔다. 앞의 티저 문장에는 달·간지가 새지 않는다.
+   ══════════════════════════════════════════════════════════════════════════ */
+.jw-rn-lockcard__blur{filter:blur(7px); opacity:.9}
+.jw-rn-lockcard__stage--wide{display:block; min-height:0; padding:9px 10px 10px; border-radius:10px}
+.jw-rn-lockcard__stage--wide .jw-rn-lockcard__blur{display:block}
+.jw-rn-lockcard__stage--wide .jw-rn-lockcard__line{display:block; font-size:11.5px; line-height:1.55}
+.jw-rn-lockcard__stage--wide .jw-rn-lockcard__line + .jw-rn-lockcard__line{margin-top:5px}
+.jw-rn-lockcard__stage--wide .jw-rn-lockcard__line b{color:var(--jw-rn-accent); font-weight:700}
+.jw-rn-lockcard--wide{min-height:0; margin-top:8px; gap:7px}
+.jw-rn-lockcard--wide .jw-rn-lockcard__teaser{font-size:11.5px}
+.jw-rn-lockcard--wide .jw-rn-lockcard__stage::after{content:none}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑤-b 실제 리포트 미리보기 (2026-12-24) — 40쪽 리포트 실제 발췌 + 실측 목차 + 샘플 3쪽 PDF
+   ══════════════════════════════════════════════════════════════════════════ */
+.jw-rn-sample{
+  margin:14px 0 0; padding:20px 16px 16px;
+  border:1px solid var(--jw-rn-border);
+  border-radius:var(--jw-rn-card-radius);
+  background:var(--jw-rn-card-bg);
+  box-shadow:var(--jw-rn-card-shadow);
+}
+.jw-rn-sample__head{margin:0 0 12px}
+.jw-rn-sample__head h3{
+  margin:0 0 5px; font-family:var(--jw-rn-font-display); font-weight:400;
+  font-size:clamp(18px,4.6vw,21px); line-height:1.42; letter-spacing:-.01em; color:var(--jw-rn-text);
+}
+.jw-rn-sample__head p{margin:0; font-size:12px; line-height:1.65; color:var(--jw-rn-text-dim)}
+.jw-rn-sample__fig{
+  margin:0 0 12px; padding:6px; border-radius:12px;
+  background:var(--jw-rn-paper-panel); border:1px solid var(--jw-rn-paper-border-strong);
+}
+.jw-rn-sample__fig img{display:block; width:100%; height:auto; border-radius:4px; background:var(--jw-rn-paper)}
+.jw-rn-sample__fig figcaption{
+  margin:7px 4px 2px; font-size:10.5px; line-height:1.5; color:var(--jw-rn-gold-paper);
+}
+.jw-rn-sample__toc{
+  padding:12px 12px 10px; border-radius:12px;
+  background:var(--jw-rn-panel-soft); border:1px solid var(--jw-rn-border-soft);
+}
+.jw-rn-sample__toc-head{
+  margin:0 0 6px; font-size:10.5px; font-weight:700; letter-spacing:.12em;
+  color:var(--jw-rn-gold-paper);
+}
+.jw-rn-sample__toc ul{list-style:none; margin:0; padding:0; display:grid}
+.jw-rn-sample__toc li{
+  display:flex; align-items:baseline; gap:8px; padding:7px 0;
+  border-top:1px solid var(--jw-rn-border-soft);
+  font-size:12.5px; line-height:1.5; color:var(--jw-rn-text-dim);
+}
+.jw-rn-sample__toc li:first-child{border-top:0}
+.jw-rn-sample__no{
+  flex:none; min-width:38px; font-family:var(--jw-rn-font-display);
+  font-size:11px; color:var(--jw-rn-gold-line); letter-spacing:.04em;
+}
+.jw-rn-sample__t{flex:1 1 auto; min-width:0}
+.jw-rn-sample__toc li em{
+  flex:none; font-style:normal; font-size:10.5px; color:var(--jw-rn-text-faint); white-space:nowrap;
+}
+.jw-rn-sample__more{margin:10px 0 0; font-size:11px; line-height:1.6; color:var(--jw-rn-text-faint)}
+.jw-rn-sample__link{
+  display:block; margin:12px 0 0; padding:12px 14px; border-radius:10px;
+  border:1px solid var(--jw-rn-border); text-align:center; text-decoration:none;
+  font-family:var(--jw-rn-font-display); font-size:14px; line-height:1.4;
+  color:var(--jw-rn-text); background:transparent;
+  transition:transform .18s ease, border-color .18s ease;
+}
+.jw-rn-sample__link:hover{transform:translateY(-1px); border-color:var(--jw-rn-accent)}
+.jw-rn-sample__link:focus-visible{outline:2px solid var(--jw-rn-accent); outline-offset:2px}
+
+@media (max-width:360px){
+  .jw-rn-sample{padding:16px 12px 12px}
+  .jw-rn-sample__toc li{font-size:12px; gap:6px}
+  .jw-rn-sample__no{min-width:34px}
+}
