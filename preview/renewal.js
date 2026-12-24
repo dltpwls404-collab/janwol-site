@@ -521,9 +521,10 @@
      상세페이지(/)의 실제 발췌 컷(zoom-summary.jpg)과 샘플 3쪽 PDF, 그리고 40쪽 목차 실측값만 사용.
      예시 풀이 문장 1덩어리 = 잔월 40쪽 실제 산출 샘플(work/saju-pdf/samples/saju-sample-v2/report.pdf
      7쪽 ′쉽게 풀면 이런 뜻이에요′ 원문 — 원문 단어는 그대로 두고 문단 3개로만 분리.
-     오행 비방 3선 = 샘플 45개 ′지금 해볼 것′ 은 전부 웰빙형이라, 같은 샘플의 실제 오행 분포
-     (水 33.7% 최다 · 火 12.5% 최박 · 용신 火 · 희신 土 · 기신 水 · 仇神 金, answers.md 12장)에
-     근거해 전통 명리·오행·풍수의 방위·색상·소재·시간 비방 3가지를 새로 작성. 샘플 45개 원문이 아님.
+     오행 개운법 3선 = 샘플 15장 개운법 원문(801행 火 리추얼 ′붉은 계열의 소품, 남향의 자리′,
+     650행 ′방이나 책상에 붉은 계열 소품 하나 두기′, 826행 水 줄이기 ′밤늦게까지 이어지는 일 줄이기′,
+     603행 土 = 안정된 공간·정리, 音신 火·희신 土)과 광고 소재 3줄(火 채우기·土 받치기·水 덜기)을
+     같은 톤으로 맞춘 것. 샘플 45개 ′지금 해볼 것′ 원문 축약이 아니라 오행 기준 재구성임을 밝힌다.
      공개 샘플 예시 사주 기준이며 고객 이름·생년월일은 넣지 않는다. */
   function sampleHtml(v) {
     return '' +
@@ -545,14 +546,14 @@
           '<p class="jw-rn-quote__src">예시 사주 기준 · 40쪽 리포트 원문 그대로</p>' +
         '</figure>' +
         '<div class="jw-rn-gaeun" aria-labelledby="jw-rn-gaeun-title">' +
-          '<p class="jw-rn-gaeun__tag">예시 사주(火 부족) 기준 · 오행 비방 3선</p>' +
-          '<h4 class="jw-rn-gaeun__title" id="jw-rn-gaeun-title">오늘부터 해볼 수 있는 전통 비방, 셋</h4>' +
+          '<p class="jw-rn-gaeun__tag">전통 오행 비방 · 예시 사주 기준</p>' +
+          '<h4 class="jw-rn-gaeun__title" id="jw-rn-gaeun-title">맞춤 개운법 45개 중 3개만 미리 공개</h4>' +
           '<ol class="jw-rn-gaeun__list">' +
-            '<li><span class="jw-rn-gaeun__no">01</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">방위·자리 · 매일</em><span class="jw-rn-gaeun__txt">책상·침대 머리는 남쪽(火 방위)으로 두고, 방 북쪽의 어항·큰 물병처럼 찬 水 물건은 치우기.</span></span></li>' +
-            '<li><span class="jw-rn-gaeun__no">02</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">물건·색상 · 이번 주</em><span class="jw-rn-gaeun__txt">책상에 붉은 소품·황토 도자기 그릇을 두고, 검은 지갑은 붉은색·갈색으로 바꿔 영수증 비우기. 현관 매트 밑엔 동전 한 닢.</span></span></li>' +
-            '<li><span class="jw-rn-gaeun__no">03</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">시간·의식 · 자시 전</em><span class="jw-rn-gaeun__txt">해 질 녘(유시)엔 따뜻한 조명 켜기. 자시(밤 11시) 전엔 불 끄고 따뜻한 물에 손발 담그기.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">01</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">火 채우기 · 매일</em><span class="jw-rn-gaeun__txt">붉은 소품 하나, 자리는 남향으로.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">02</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">土 받치기 · 이번 주</em><span class="jw-rn-gaeun__txt">흙색 화분·도자기로 책상 정리.</span></span></li>' +
+            '<li><span class="jw-rn-gaeun__no">03</span><span class="jw-rn-gaeun__body"><em class="jw-rn-gaeun__when">水 덜기 · 자시 전</em><span class="jw-rn-gaeun__txt">자시(밤 11시) 전 등불 끄기.</span></span></li>' +
           '</ol>' +
-          '<p class="jw-rn-gaeun__more">예시 사주는 水 33.7%·火 12.5%로 火가 가장 얇아요. 내 부족 오행에 맞춘 개운법 45개는 종합(40쪽) 리포트에 포함.</p>' +
+          '<p class="jw-rn-gaeun__more">리포트 15장 원문(붉은 소품·남향·밤 일 줄이기)과 용신 火·희신 土에 근거. 나머지 42개와 내 원국 맞춤 풀이는 종합(40쪽)에 포함.</p>' +
         '</div>' +
         '<figure class="jw-rn-sample__fig">' +
           '<img src="../assets/preview/zoom-summary.jpg" alt="잔월 40쪽 리포트 한눈에 보기 — 연주·월주·일주·시주 사주 원국표 발췌" loading="lazy" width="1001" height="274">' +
