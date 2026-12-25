@@ -7,8 +7,15 @@ window.SAJU_CONFIG = {
     tagline: "2027 신년운세 · 5대 고전 정통사주"
   },
 
-  // 3단 상품 사다리 — C(2,900 · 정가 4,900) → A(9,900) → B(14,900 · 정가 24,900)
+  // 상품 사다리 — C(2,900 · 정가 4,900) → A(9,900 · 특가 기간 숨김) → B(9,900 · 정가 24,900)
   // 2026-12-24 연말 첫 주문 특가: C 4,900→2,900, B(40쪽 종합 PDF 업그레이드) 24,900→14,900
+  // 2026-12-26 선착순 10명 한정 특가: B(40쪽 종합) 14,900→9,900 — A(고민 처방전 9,900)는 가격이 겹쳐 특가 기간 숨김(hidden:true)
+  //   복구: flashSale.enabled=false · products.A.hidden 제거 · products.B 14900 / 연말 첫 주문 특가 · preview 쪽 SHOW_SINGLE=true
+  flashSale: {
+    enabled: true,
+    label: "선착순 10명 한정 특가",
+    limit: 10
+  },
   products: {
     C: {
       id: "C",
@@ -23,15 +30,16 @@ window.SAJU_CONFIG = {
       id: "A",
       name: "고민 1개 + 고전 원문 처방전",
       price: 9900,
+      hidden: true, // 2026-12-26 특가 기간 숨김(B 9,900과 겹침 방지) — 삭제 아님, 이 줄을 지우면 복구
       pages: "8~10쪽",
       desc: "연애·재회·이직·금전 중 1개 고민 풀이"
     },
     B: {
       id: "B",
       name: "40쪽 종합 + 내 질문 Q1·Q2 전용 풀이",
-      price: 14900,
+      price: 9900,
       regularPrice: 24900,
-      saleLabel: "연말 첫 주문 특가",
+      saleLabel: "선착순 10명 한정 특가",
       pages: "40쪽",
       desc: "5대 고전 40쪽 리포트 + 2027 월별 흐름 별첨 + 질문 Q1·Q2 전용 풀이"
     }

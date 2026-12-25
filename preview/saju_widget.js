@@ -7,7 +7,7 @@
  *   - 사주 여덟 글자(년·월·일·시), 일진은 2000-01-07 甲子 기준 일수 계산
  *   - 천간 십신, 일주(60갑자) 성격 한 줄
  *   - 2027 정미년 월별 길흉 점수 → 조심할 달 · 치고 나갈 달
- *   - 3단 상품(2,900 / 9,900 / 14,900 · 정가 4,900 / 9,900 / 24,900) 잠금 해제 훅(onSelectPlan / 'janwol:selectPlan')
+ *   - 2단 상품(2026-12-26 특가: 2,900 / 9,900 · 정가 4,900 / 24,900) 잠금 해제 훅(onSelectPlan / 'janwol:selectPlan')
  *
  * 공개 API
  *   JanwolPreview.init(rootEl, options) / configure({...}) / computeProfile(input)
@@ -383,7 +383,10 @@
       description: '미(未)와 합도 충도 없는 자리입니다. 올해 흐름은 사주 안의 다른 글자가 방향을 정합니다.' }
   };
 
-  // ---- 3단 상품 ----------------------------------------------------
+  // ---- 상품 (2026-12-26 선착순 10명 한정 특가 · 2단 표시) ---------------
+  //  · signal(C 2,900 · 정가 4,900) / full(B 9,900 · 정가 24,900)
+  //  · single(A 9,900)은 B 특가와 가격이 겹쳐 hidden:true — PLANS 에는 그대로 남겨 두어
+  //    hidden 을 지우고 renewal.js SHOW_SINGLE · config.js products.A.hidden 을 되돌리면 복구된다.
   var KAKAO_URL = (window.SAJU_CONFIG && window.SAJU_CONFIG.contact && window.SAJU_CONFIG.contact.kakaoUrl) || '';
   var PLANS = {
     signal: {
@@ -410,6 +413,7 @@
       shortName: '고민 처방전',
       price: 9900,
       priceText: '9,900원',
+      hidden: true, /* 2026-12-26 특가 기간 숨김(A 9,900 = B 9,900 겹침 방지) — 플래그만 지우면 복구 */
       currency: 'KRW',
       pages: '8~10쪽',
       contents: ['연애·재회·이직·금전 중 1개', '고전 원문 + 쉬운 풀이', '2027 월별 흐름'],
@@ -421,11 +425,11 @@
       formProduct: 'B',
       name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이',
       shortName: '종합 40쪽',
-      price: 14900,
-      priceText: '14,900원',
+      price: 9900,
+      priceText: '9,900원',
       regularPrice: 24900,
       regularPriceText: '24,900원',
-      saleLabel: '연말 첫 주문 특가',
+      saleLabel: '선착순 10명 한정 특가',
       currency: 'KRW',
       pages: '40쪽',
       contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'],

@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="style.css?v=20261224a">
 <link rel="preload" as="image" href="assets/hero-frames/poster-d.jpg" media="(min-width: 821px)">
 <link rel="preload" as="image" href="assets/hero-frames/poster-m.jpg" media="(max-width: 820px)">
-<script src="config.js?v=20261224a"></script>
+<script src="config.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -72,7 +72,7 @@
       <p class="hero-copy">이유 없이 일이 꼬이고,<br>밤에 잠이 안 오십니까</p>
       <p class="hero-hook-sub">대운이 바뀌기 직전, 사주가 먼저 보내는 신호입니다</p>
       <p class="hero-sub">40쪽 · 5대 고전 · 평균 24시간 발송</p>
-      <p class="hero-sub hero-sub-note">연말 첫 주문 특가 · 타이밍 카드 2,900원(정가 4,900원)부터 · 40쪽 종합 14,900원</p>
+      <p class="hero-sub hero-sub-note">타이밍 카드 2,900원(정가 4,900원) · 40쪽 종합 선착순 10명 한정 특가 9,900원(정가 24,900원)</p>
     </div>
 
     <div class="reel-hud" aria-hidden="true"><b id="reel-hud">2026.00</b><i>년</i></div>
@@ -344,7 +344,7 @@
         <h3>나머지 34쪽은 신청 후</h3>
         <p>2026년 남은 두 달과 2027 정미년 12개월 월별 흐름 별첨, 질문을 적어 주신 경우 질문 Q1·Q2 전용 풀이 장, 대운·세운 표, 합·충·형·파, 개운법 45개가 이어집니다.</p>
         <a href="#apply" class="btn btn-primary btn-block" data-scroll data-product="B">40쪽 전체 신청하기</a>
-        <p class="feature-caption">※ 미리보기는 종합(40쪽) 기준입니다. 단품은 8~10쪽으로 구성됩니다.</p>
+        <p class="feature-caption">※ 미리보기는 종합(40쪽) 기준입니다.</p>
       </div>
     </article>
 
@@ -393,8 +393,8 @@
 <!-- ============ 6. 상품 비교 ============ -->
 <section class="compare" id="compareSec" data-atmo="slate" aria-labelledby="compare-title">
   <h2 id="compare-title">어떤 리포트가 맞을까요</h2>
-  <p class="compare-sale-note">연말 첫 주문 특가 진행 중 — 시그널 카드 정가 4,900원 → <b>2,900원</b> · 40쪽 종합 정가 24,900원 → <b>14,900원</b>(PDF 업그레이드)</p>
-  <div class="compare-grid compare-grid--3">
+  <p class="compare-sale-note">40쪽 종합 선착순 10명 한정 특가 진행 중 — 시그널 카드 정가 4,900원 → <b>2,900원</b> · 40쪽 종합 정가 24,900원 → <b>9,900원</b></p>
+  <div class="compare-grid">
     <div class="compare-card reveal">
       <p class="compare-tag compare-tag--muted">가볍게</p>
       <h3 data-bind="products.C.name">2027 타이밍 시그널 카드</h3>
@@ -407,6 +407,8 @@
       <p class="compare-price compare-price--sale"><s class="price-was">정가 4,900원</s><span class="price-now"><span data-bind="products.C.price" data-format="price">2,900</span>원</span><span class="sale-badge">연말 첫 주문 특가</span></p>
       <button type="button" class="btn btn-outline" data-select-product="C">이 상품 신청</button>
     </div>
+    <!-- [특가 기간 숨김 · 2026-12-26] A(고민 1개 + 고전 원문 처방전 · 9,900원)는 B 선착순 특가(9,900원)와 가격이 겹쳐 숨김.
+         복구: 이 주석을 풀고 config.js products.A.hidden · preview/renewal.js SHOW_SINGLE · preview/saju_widget.js PLANS.single.hidden 를 되돌린다.
     <div class="compare-card reveal">
       <p class="compare-tag compare-tag--muted">고민 하나</p>
       <h3 data-bind="products.A.name">고민 1개 + 고전 원문 처방전</h3>
@@ -419,6 +421,7 @@
       <p class="compare-price"><span data-bind="products.A.price" data-format="price">9,900</span>원</p>
       <button type="button" class="btn btn-outline" data-select-product="A">이 상품 신청</button>
     </div>
+    -->
     <div class="compare-card compare-card-featured reveal">
       <p class="compare-tag">추천</p>
       <h3 data-bind="products.B.name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이</h3>
@@ -438,7 +441,7 @@
           <li>질문 Q2 전용 풀이</li>
         </ul>
       </div>
-      <p class="compare-price compare-price--sale"><s class="price-was">정가 24,900원</s><span class="price-now"><span data-bind="products.B.price" data-format="price">14,900</span>원</span><span class="sale-badge">연말 첫 주문 특가</span></p>
+      <p class="compare-price compare-price--sale"><s class="price-was">정가 24,900원</s><span class="price-now"><span data-bind="products.B.price" data-format="price">9,900</span>원</span><span class="sale-badge">선착순 10명 한정 특가</span></p>
       <button type="button" class="btn btn-primary" data-select-product="B">이 상품 신청</button>
     </div>
   </div>
@@ -485,6 +488,7 @@
             <em><s class="price-was">4,900</s> <span data-bind="products.C.price" data-format="price">2,900</span>원 · <span data-bind="products.C.pages">카드 1장</span> · <b class="sale-badge">연말 첫 주문 특가</b></em>
           </span>
         </label>
+        <!-- [특가 기간 숨김 · 2026-12-26] A(고민 처방전) 라디오 — 복구하려면 이 주석을 푼다.
         <label class="product-radio">
           <input type="radio" name="product" value="A" required>
           <span class="product-radio-card">
@@ -492,11 +496,12 @@
             <em><span data-bind="products.A.price" data-format="price">9,900</span>원 · <span data-bind="products.A.pages">8~10쪽</span></em>
           </span>
         </label>
+        -->
         <label class="product-radio">
           <input type="radio" name="product" value="B" required checked>
           <span class="product-radio-card">
             <strong data-bind="products.B.name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이</strong>
-            <em><s class="price-was">24,900</s> <span data-bind="products.B.price" data-format="price">14,900</span>원 · <span data-bind="products.B.pages">40쪽</span> · <b class="sale-badge">연말 첫 주문 특가</b></em>
+            <em><s class="price-was">24,900</s> <span data-bind="products.B.price" data-format="price">9,900</span>원 · <span data-bind="products.B.pages">40쪽</span> · <b class="sale-badge">선착순 10명 한정 특가</b></em>
           </span>
         </label>
       </div>

@@ -468,7 +468,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=11">
+<link rel="stylesheet" href="./renewal.css?v=12">
 </head>
 <body>
 <div class="jw-page">
@@ -550,21 +550,25 @@
     <button type="button" class="jw-sticky__btn" id="jw-sticky-btn">2,900원 보기</button>
   </div>
 
-  <div class="jw-ladder" aria-label="상품 3단 안내">
+  <!-- 상품 2단 (2026-12-26 선착순 10명 한정 특가): C 2,900원 + B 40쪽 종합 9,900원(정가 24,900원) -->
+  <div class="jw-ladder" aria-label="상품 2단 안내">
     <div class="jw-ladder__row">
       <span class="jw-ladder__step">STEP 1</span>
       <span class="jw-ladder__name">2027 타이밍 시그널 카드<em>치고 나갈 달 · 조심할 달 · 피할 행동 3줄 · 연말 첫 주문 특가</em></span>
       <span class="jw-ladder__price"><s class="jw-was">4,900원</s>2,900원</span>
     </div>
+    <!-- [특가 기간 숨김 · 2026-12-26] A(고민 1개 + 고전 원문 처방전 · 9,900원)는 B 특가와 가격이 겹쳐 2단으로 정리하며 숨김.
+         복구: 이 주석을 풀고 preview/renewal.js SHOW_SINGLE · preview/saju_widget.js PLANS.single.hidden · config.js products.A.hidden 을 되돌린다.
     <div class="jw-ladder__row">
       <span class="jw-ladder__step">STEP 2</span>
       <span class="jw-ladder__name">고민 1개 + 고전 원문 처방전<em>연애 · 재회 · 이직 · 금전 중 1개</em></span>
       <span class="jw-ladder__price">9,900원</span>
     </div>
+    -->
     <div class="jw-ladder__row">
-      <span class="jw-ladder__step">STEP 3</span>
-      <span class="jw-ladder__name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em>5대 고전 리포트 + 2027 월별 흐름 별첨 · 연말 첫 주문 특가</em></span>
-      <span class="jw-ladder__price"><s class="jw-was">24,900원</s>14,900원</span>
+      <span class="jw-ladder__step">STEP 2</span>
+      <span class="jw-ladder__name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em>5대 고전 리포트 + 2027 월별 흐름 별첨 · 선착순 10명 한정 특가</em></span>
+      <span class="jw-ladder__price"><s class="jw-was">24,900원</s>9,900원</span>
     </div>
   </div>
 
@@ -575,15 +579,16 @@
   </footer>
 </div>
 
-<script src="../config.js?v=20261224a"></script>
+<script src="../config.js?v=20261226a"></script>
 <script src="../tracking.js"></script>
-<script src="./saju_widget.js?v=9"></script>
+<script src="./saju_widget.js?v=10"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=11"></script>
+<script src="./renewal.js?v=12"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
- *  · 상품 3단: signal(2,900 · 정가 4,900) / single(9,900, 고민 1개) / full(14,900 · 정가 24,900, 질문 2개)
+ *  · 상품 2단(2026-12-26 선착순 10명 한정 특가): signal(2,900 · 정가 4,900) / full(9,900 · 정가 24,900, 질문 2개)
+ *    single(9,900, 고민 1개)은 가격이 겹쳐 숨김 — PLANS.single 그대로, 화면(PATH_CARDS)에서만 제외
  *  · 이미 입력한 생년월일·사주는 그대로 주문 payload로 넘긴다.
  *  · 주문은 메인 웹샵(app.js)과 같은 GAS 엔드포인트(config.js formEndpoint)로
  *    같은 필드 이름·같은 형식(JSON, text/plain)으로 보낸다.
@@ -803,7 +808,7 @@
     box.innerHTML = html;
     /* 누른 자리 바로 아래에 붙인다 (리뉴얼 v1.1.0 레이아웃) —
        · 1순위 2,900원 시그널 카드(#jw-cta-signal) → 카드 바로 밑
-       · '상황에 맞게 더 깊이 보는 3가지 길'(#jw-rn-more)의 2,900/9,900/14,900 버튼 → 3가지 길 섹션 바로 밑
+       · '상황에 맞게 더 깊이 보는 2가지 길'(#jw-rn-more)의 2,900/9,900 버튼 → 2가지 길 섹션 바로 밑
        · 하단 고정 CTA → 1순위 시그널 카드 밑 */
     var trigger = lastPlanTrigger;
     lastPlanTrigger = null;
@@ -1058,7 +1063,7 @@
     html += '</dl>';
     html += '<p class="jw-paid__note">입금자명이 신청한 성함과 다르면 <strong>아래 카카오톡 채널로</strong> 한 줄만 남겨 주세요.</p>';
     if (p.plan === 'signal' && PLANS.full && PLANS.full.regularPrice) {
-      html += '<p class="jw-paid__note">40쪽 종합이 필요하시면 <strong>PDF 업그레이드</strong> — 정가 <s>' + won(PLANS.full.regularPrice) + '</s> → ' + esc(PLANS.full.saleLabel || '연말 첫 주문 특가') + ' <strong>' + won(PLANS.full.price) + '</strong>. 아래 ‘상황에 맞게 더 깊이 보는 3가지 길’에서 40쪽 종합을 선택해 이어서 신청할 수 있어요.</p>';
+      html += '<p class="jw-paid__note">40쪽 종합이 필요하시면 <strong>PDF 업그레이드</strong> — 정가 <s>' + won(PLANS.full.regularPrice) + '</s> → ' + esc(PLANS.full.saleLabel || '연말 첫 주문 특가') + ' <strong>' + won(PLANS.full.price) + '</strong>. 아래 ‘상황에 맞게 더 깊이 보는 2가지 길’에서 40쪽 종합을 선택해 이어서 신청할 수 있어요.</p>';
     }
     if (kakao) {
       html += '<a class="jw-kakao" href="' + esc(kakao) + '" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>';

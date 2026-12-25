@@ -3,7 +3,7 @@
    ──────────────────────────────────────────────────────────────────────
    · 만세력 8글자 표(시·일·월·년) + 오행 밸런스 게이지 + 소름 3줄 급소 카드
      + 2027 가장 조심할 달(무료 공개) + 2027 핵심 달 블러 잠금 2카드
-     + 2,900원 시그널 카드 CTA + 상황에 맞게 더 깊이 보는 3가지 길(2,900·9,900·14,900)
+     + 2,900원 시그널 카드 CTA + 상황에 맞게 더 깊이 보는 2가지 길(2,900·9,900, 2026-12-26 선착순 10명 한정 특가 / A 숨김)
    · 카피 풀(0-janwol_preview_copy_pool.json)을 그대로 받아 일주/일간×신강약/십성 훅에 매핑
    · 의존성 없음(ES5). live 위젯(SAJU 위젯)의 profile 객체를 그대로 넘기면 됩니다.
    사용:
@@ -481,8 +481,19 @@
     return esc(v.year) + '년 <b>치고 나갈 달</b>은 ○월, 그 달에 무엇을 먼저 해야 하는지는…';
   }
 
+  /* 40쪽 종합(full) 현재 표시가 — PLANS.full 이 단일 출처(2026-12-26: 9,900원 · 선착순 10명 한정 특가). */
+  function fullPlanText() {
+    var p = (global.JanwolPreview && global.JanwolPreview.PLANS && global.JanwolPreview.PLANS.full) || {};
+    return {
+      price: p.priceText || '9,900원',
+      regular: p.regularPriceText || '24,900원',
+      label: p.saleLabel || '선착순 10명 한정 특가'
+    };
+  }
+
   function ctaHtml(v, opts) {
     var yr = v.year;
+    var fp = fullPlanText();
     var kakao = (opts && opts.kakaoUrl) || '';
     var ctaId = (opts && opts.ctaId) || 'jw-rn-cta'; /* live 스크립트의 #jw-cta-signal 추적·고정 CTA와 연결하려면 ctaId:'jw-cta-signal' */
     var cfgBank = (global.SAJU_CONFIG && global.SAJU_CONFIG.bank) || {};
@@ -511,7 +522,7 @@
         '</ul>' +
         '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">내 ' + esc(yr) + ' 타이밍 카드 열기 · 2,900원</button>' +
         '<p class="jw-rn-cta__helper">생년월일만으로 바로 확인 · 태어난 시간 몰라도 됩니다</p>' +
-        '<p class="jw-rn-cta__upsell">40쪽 종합 PDF가 필요하면 업그레이드 — 정가 <s>24,900원</s> <b>연말 첫 주문 특가 14,900원</b></p>' +
+        '<p class="jw-rn-cta__upsell">40쪽 종합 PDF가 필요하면 업그레이드 — 정가 <s>' + esc(fp.regular) + '</s> <b>' + esc(fp.label) + ' ' + esc(fp.price) + '</b></p>' +
         '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(' + esc(bankName) + (holder ? ' · 예금주 ' + esc(holder) : '') + ')가 바로</b> 뜹니다 · <b>입금 확인 후 평균 24시간</b> 내 이메일로 PDF 발송</p>' +
         '<p class="jw-rn-cta__note">이메일 한 칸이면 끝 · 카드 결제 없이 계좌이체로 접수' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
@@ -531,6 +542,7 @@
      같은 톤으로 맞춘 것. 샘플 45개 ′지금 해볼 것′ 원문 축약이 아니라 오행 기준 재구성임을 밝힌다.
      공개 샘플 예시 사주 기준이며 고객 이름·생년월일은 넣지 않는다. */
   function sampleHtml(v) {
+    var fp = fullPlanText();
     return '' +
       '<section class="jw-rn-sample" id="jw-rn-sample" aria-labelledby="jw-rn-sample-title">' +
         '<div class="jw-rn-sample__head">' +
@@ -555,7 +567,7 @@
         '</figure>' +
         '<a class="jw-rn-sample__link" href="../sample/janwol-sample-3p.pdf" target="_blank" rel="noopener" data-jw-sample="1">샘플 3쪽 PDF 직접 보기 →</a>' +
         '<div class="jw-rn-sample__toc jw-rn-sample__toc--locked" aria-label="40쪽 리포트 실제 목차 일부 — 잠긴 목차">' +
-          '<p class="jw-rn-sample__toc-head"><span class="jw-rn-sample__lock" aria-hidden="true">' + LOCK_SVG + '</span>40쪽 종합(정가 24,900원 → 연말 첫 주문 특가 14,900원) 실제 목차 중</p>' +
+          '<p class="jw-rn-sample__toc-head"><span class="jw-rn-sample__lock" aria-hidden="true">' + LOCK_SVG + '</span>40쪽 종합(정가 ' + esc(fp.regular) + ' → ' + esc(fp.label) + ' ' + esc(fp.price) + ') 실제 목차 중</p>' +
           '<ul>' +
             '<li><span class="jw-rn-sample__no">02</span><span class="jw-rn-sample__t">가장 고단한 시절</span><em>2쪽</em></li>' +
             '<li><span class="jw-rn-sample__no">06</span><span class="jw-rn-sample__t">평안한 시기와 그 사주적 이유</span><em>2쪽</em></li>' +
@@ -607,25 +619,30 @@
       '</section>';
   }
 
-  /* ── ⑥ 상황에 맞게 더 깊이 보는 3가지 길 (2,900 · 9,900 · 14,900) ──
+  /* ── ⑥ 상황에 맞게 더 깊이 보는 2가지 길 (2,900 · 9,900) ──
+     2026-12-26 선착순 10명 한정 특가: C(2,900) + B(40쪽 종합 9,900 · 정가 24,900) 2단.
+     A(single, 고민 처방전 9,900)는 B 특가와 가격이 겹쳐 숨김 — PATH_CARDS 의 single 항목은 그대로 두고
+     SHOW_SINGLE = true 로 바꾸면 그대로 복구된다.
      상품명·가격·구성은 live 위젯 PLANS(JanwolPreview.PLANS)에서 그대로 읽어
      상세페이지·주문 흐름과 어긋나지 않게 한다. 버튼은 [data-jw-plan] 이라
      위젯의 selectPlan → preview/index.html 의 인라인 접수 폼(고민/질문 포함)이 그대로 뜬다. */
+  var SHOW_SINGLE = false; /* 2026-12-26 특가 기간 A(고민 처방전) 숨김 — true 로 바꾸면 복구 */
   var PATH_CARDS = [
-    { id: 'signal', step: 'STEP 1 · 가볍게', meta: 'PDF 2쪽 · 카드 1쪽 + 근거·해법 1쪽', btn: '2,900원으로 신청하기', cls: 'jw-rn-path--signal' },
-    { id: 'single', step: 'STEP 2 · 고민 하나', meta: '8~10쪽 PDF · 연애·재회·이직·금전 중 1가지 고민', btn: '9,900원으로 신청하기', cls: 'jw-rn-path--single' },
-    { id: 'full', step: 'STEP 3 · 40쪽 전체 · 추천', meta: '40쪽 PDF · 정통 사주 풀 리포트 + 질문 Q1·Q2 전용 풀이', btn: '14,900원으로 신청하기', cls: 'jw-rn-path--full' }
+    { id: 'signal', stepTail: '가볍게', meta: 'PDF 2쪽 · 카드 1쪽 + 근거·해법 1쪽', cls: 'jw-rn-path--signal' },
+    { id: 'single', stepTail: '고민 하나', meta: '8~10쪽 PDF · 연애·재회·이직·금전 중 1가지 고민', cls: 'jw-rn-path--single' },
+    { id: 'full', stepTail: '40쪽 전체 · 추천', meta: '40쪽 PDF · 정통 사주 풀 리포트 + 질문 Q1·Q2 전용 풀이', cls: 'jw-rn-path--full' }
   ];
   var PATH_FALLBACK = {
     signal: { name: '2027 타이밍 시그널 카드', priceText: '2,900원', regularPriceText: '4,900원', saleLabel: '연말 첫 주문 특가', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄', '2쪽 근거·해법'] },
     single: { name: '고민 1개 + 고전 원문 처방전', priceText: '9,900원', contents: ['연애·재회·이직·금전 중 1개', '고전 원문 + 쉬운 풀이', '2027 월별 흐름'] },
-    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '14,900원', regularPriceText: '24,900원', saleLabel: '연말 첫 주문 특가', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
+    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '9,900원', regularPriceText: '24,900원', saleLabel: '선착순 10명 한정 특가', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
   };
 
   function pathsHtml(v, opts) {
     var live = (global.JanwolPreview && global.JanwolPreview.PLANS) || {};
     var detailHref = (opts && opts.detailHref) || '../#compareSec';
-    var cards = PATH_CARDS.map(function (pc) {
+    var visible = PATH_CARDS.filter(function (pc) { return SHOW_SINGLE || pc.id !== 'single'; });
+    var cards = visible.map(function (pc, idx) {
       var src = live[pc.id] || {};
       var fb = PATH_FALLBACK[pc.id];
       var name = src.name || fb.name;
@@ -637,7 +654,7 @@
       return '' +
         '<article class="jw-rn-path ' + pc.cls + '" data-path="' + esc(pc.id) + '">' +
           '<div class="jw-rn-path__top">' +
-            '<span class="jw-rn-path__tags"><span class="jw-rn-path__step">' + esc(pc.step) + '</span>' +
+            '<span class="jw-rn-path__tags"><span class="jw-rn-path__step">' + esc('STEP ' + (idx + 1) + ' · ' + pc.stepTail) + '</span>' +
               (saleLabel ? '<span class="jw-rn-path__sale">' + esc(saleLabel) + '</span>' : '') +
             '</span>' +
             '<span class="jw-rn-path__price">' + (regPrice ? '<s class="jw-rn-was">' + esc(regPrice) + '</s>' : '') + esc(price) + '</span>' +
@@ -646,17 +663,21 @@
           '<p class="jw-rn-path__meta">' + esc(pc.meta) + '</p>' +
           '<ul class="jw-rn-path__list">' + list + '</ul>' +
           '<div class="jw-rn-path__actions">' +
-            '<button type="button" class="jw-rn-path__btn" data-jw-plan="' + esc(pc.id) + '">' + esc(pc.btn) + '</button>' +
+            '<button type="button" class="jw-rn-path__btn" data-jw-plan="' + esc(pc.id) + '">' + esc(price + '으로 신청하기') + '</button>' +
             '<a class="jw-rn-path__link" href="' + esc(detailHref) + '">상세 비교 보기</a>' +
           '</div>' +
         '</article>';
     }).join('');
+    var n = visible.length;
+    var lead = (n === 2)
+      ? '가볍게 타이밍만 볼지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.'
+      : '가볍게 타이밍만 볼지, 고민 하나를 파고들지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.';
     return '' +
       '<section class="jw-rn-more" id="jw-rn-more" aria-labelledby="jw-rn-more-title">' +
         '<div class="jw-rn-more__head">' +
-          '<span class="jw-rn-eyebrow">더 깊이 · 상품 3가지 길</span>' +
-          '<h3 id="jw-rn-more-title">상황에 맞게 더 깊이 보는 3가지 길</h3>' +
-          '<p>가볍게 타이밍만 볼지, 고민 하나를 파고들지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.</p>' +
+          '<span class="jw-rn-eyebrow">더 깊이 · 상품 ' + n + '가지 길</span>' +
+          '<h3 id="jw-rn-more-title">상황에 맞게 더 깊이 보는 ' + n + '가지 길</h3>' +
+          '<p>' + lead + '</p>' +
         '</div>' +
         '<div class="jw-rn-paths">' + cards + '</div>' +
         '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>입금 계좌가 바로</b> · 평균 24시간 발송 · 제작 착수 전 100% 환불</p>' +
