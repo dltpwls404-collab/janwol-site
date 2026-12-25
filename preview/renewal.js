@@ -513,7 +513,7 @@
         '<p class="jw-rn-cta__helper">생년월일만으로 바로 확인 · 태어난 시간 몰라도 됩니다</p>' +
         '<p class="jw-rn-cta__upsell">40쪽 종합 PDF가 필요하면 업그레이드 — 정가 <s>24,900원</s> <b>연말 첫 주문 특가 14,900원</b></p>' +
         '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(' + esc(bankName) + (holder ? ' · 예금주 ' + esc(holder) : '') + ')가 바로</b> 뜹니다 · <b>입금 확인 후 평균 24시간</b> 내 이메일로 PDF 발송</p>' +
-        '<p class="jw-rn-cta__note">이름·이메일 두 칸이면 끝 · 카드 결제 없이 계좌이체로 접수' +
+        '<p class="jw-rn-cta__note">이메일 한 칸이면 끝 · 카드 결제 없이 계좌이체로 접수' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
       '</section>';
   }
@@ -656,7 +656,7 @@
         '<div class="jw-rn-more__head">' +
           '<span class="jw-rn-eyebrow">더 깊이 · 상품 3가지 길</span>' +
           '<h3 id="jw-rn-more-title">상황에 맞게 더 깊이 보는 3가지 길</h3>' +
-          '<p>가볍게 타이밍만 볼지, 고민 하나를 파고들지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이름·이메일 두 칸으로 바로 접수합니다.</p>' +
+          '<p>가볍게 타이밍만 볼지, 고민 하나를 파고들지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.</p>' +
         '</div>' +
         '<div class="jw-rn-paths">' + cards + '</div>' +
         '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>입금 계좌가 바로</b> · 평균 24시간 발송 · 제작 착수 전 100% 환불</p>' +
