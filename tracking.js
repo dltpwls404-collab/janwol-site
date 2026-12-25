@@ -17,11 +17,20 @@
  * ▸ UTM이 없는 방문은 document.referrer(도메인)와 인앱 브라우저 UA
  *   (Instagram·Threads·Daangn·Naver·KakaoTalk·TikTok 등)로 inferred_source를 채운다.
  * ▸ ?track_test=1 로 들어오면 그 세션의 모든 이벤트에 TEST 표시가 붙는다.
+ *
+ * ▸ Meta 픽셀(2026-12-26 안전 가드) — metaPixelEnabled === true 일 때만 동작한다(스위치).
+ *   · 허용 이벤트 3종: PageView(쿼리 뺀 origin+pathname) · PreviewComplete(파라미터 없음) ·
+ *     SelectProduct({ product_code: "C" | "B" }) 뿐. 다른 자사 이벤트는 Meta로 보내지 않는다.
+ *   · 생년월일·이름·이메일·입금자명·주문번호·전화번호·사주 결과·URL 쿼리는 전송하지 않는다.
+ *   · autoConfig=false(자동 버튼클릭·메타데이터 수집 OFF), 수동 고급 매칭 없음,
+ *     track_test=1/CFG.test 세션은 전송 제외, PageView 전에 주소창 쿼리를 지운다.
+ *   · KR 페이지(/, /preview/, /link/)에서만 로드한다 — EN 페이지는 "쿠키 미사용" 영문 고지라 제외.
  */
 window.JANWOL_TRACKING_CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbw0IvwYojQpt9iRUFph4ZLbKFQ7e76dPeSsnv9jpaZ2ds3VVcGo95bI1rqSJFINZY9lKA/exec",
   ga4: "",          // 예: "G-ABC1234567"
-  metaPixel: "",    // 예: "123456789012345"
+  metaPixel: "2442845869819744",    // janwol-media 데이터 세트 ID — 2442845869819744 (아래 플래그가 true일 때만 사용)
+  metaPixelEnabled: true,  // [고지·동의 스위치] 개인정보 처리방침 고지 반영(2026-12-26) + 세진 님 승인 완료
   debug: false,
   test: false
 };
@@ -41,6 +50,13 @@ window.JANWOL_TRACKING_CONFIG = {
   var CLICK_KEYS = ["gclid", "fbclid", "ref"];
   var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "referrer", "inferred_source"];
   var MAX_QUEUE = 20;
+
+  /* ---------- Meta 픽셀 안전 가드 ---------- */
+  var META_PIXEL_ID_RE = /^\d{15,16}$/;
+  var META_PRODUCT_CODES = { signal: "C", full: "B" };
+  var META_PIXEL_PAGES = { home: true, preview: true, link: true };   // KR 3개 페이지에서만 (EN 은 영문 "쿠키 미사용" 고지라 제외)
+  var metaSent = {};
+  var ORIG_SEARCH = location.search;   // 주소창 쿼리 제거 전 원래 값 — 자사 퍼널 로그 url 에만 쓴다
 
   /* ---------- 저장소 (막혀 있어도 조용히 넘어간다) ---------- */
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -301,8 +317,28 @@ window.JANWOL_TRACKING_CONFIG = {
     window.gtag("js", new Date());
     window.gtag("config", CFG.ga4, { send_page_view: false });
   }
+  function metaPixelActive() {
+    if (CFG.metaPixelEnabled !== true) return false;          // 기본 false — 고지·승인 전에는 절대 로드하지 않는다
+    if (!META_PIXEL_ID_RE.test(String(CFG.metaPixel || ""))) return false;
+    if (!META_PIXEL_PAGES[PAGE]) return false;                // EN 페이지 등은 제외 — KR 3개 페이지에서만
+    if (isTest()) return false;                               // track_test=1 · CFG.test 세션은 전송 제외
+    return true;
+  }
+  function metaProductCode(plan) {
+    var k = String(plan || "");
+    if (META_PRODUCT_CODES[k]) return META_PRODUCT_CODES[k];  // signal → C, full → B
+    if (k === "C" || k === "B") return k;                     // 메인 웹샵은 상품 코드를 직접 넘긴다
+    return "";                                                // single(A) · 알 수 없는 값은 전송하지 않는다
+  }
   function loadPixel() {
-    if (!CFG.metaPixel || window.fbq) return;
+    if (!metaPixelActive() || window.fbq) return;
+    // 픽셀은 지금 주소창(location)을 그대로 Meta로 보낸다 → 쿼리(?utm_…·fbclid 등)를 먼저 지운다.
+    // 유입 UTM은 앞서 janwolTrack("page_view") 의 attribution() 이 sessionStorage·localStorage 에 이미 저장했다.
+    try {
+      if (location.search) window.history.replaceState(null, "", location.origin + location.pathname + location.hash);
+    } catch (e) {
+      return;   // 주소창 정리를 못 하면 픽셀을 켜지 않는다(쿼리 유출 방지)
+    }
     (function (f, b, e, v) {
       var n = f.fbq = function () {
         n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
@@ -317,8 +353,10 @@ window.JANWOL_TRACKING_CONFIG = {
       t.src = v;
       b.head.appendChild(t);
     })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", CFG.metaPixel);
-    window.fbq("track", "PageView");
+    window.fbq.disablePushState = true;                       // replaceState·pushState 자동 PageView 금지
+    window.fbq("set", "autoConfig", false, CFG.metaPixel);    // 자동 버튼클릭·페이지 메타데이터 수집 OFF (init 전에)
+    window.fbq("init", CFG.metaPixel);                        // 고급 매칭 값(3번째 인자) 없음 — 수동 고급 매칭 OFF
+    window.fbq("track", "PageView");                          // 쿼리 없는 origin+pathname 기준 1회
   }
   function pixelEvent(p) {
     if (CFG.ga4 && window.gtag) {
@@ -332,14 +370,23 @@ window.JANWOL_TRACKING_CONFIG = {
         inferred_source: p.inferred_source
       });
     }
-    if (CFG.metaPixel && window.fbq) {
-      if (p.event === "page_view") return;   // init에서 PageView를 이미 보냄
-      if (p.event === "submit_order") {
-        window.fbq("track", "Lead", { value: p.value ? Number(p.value) : 0, currency: "KRW" });
-        return;
-      }
-      window.fbq("trackCustom", p.event, { product: p.product || "", value: p.value ? Number(p.value) : 0 });
+    /* Meta 픽셀 — 허용 이벤트 3종(PageView·PreviewComplete·SelectProduct) 외에는 아무것도 보내지 않는다 */
+    if (!metaPixelActive() || !window.fbq) return;
+    var ev = String(p.event || "");
+    if (ev === "page_view") return;                           // PageView 는 loadPixel() 에서 1회
+    if (ev === "preview_complete") {
+      if (metaSent.preview_complete) return;                  // 페이지당 1회
+      metaSent.preview_complete = true;
+      window.fbq("trackCustom", "PreviewComplete");           // 파라미터 없음
+      return;
     }
+    if (ev === "select_product") {
+      var code = metaProductCode(p.product);
+      if (!code || metaSent["select_product_" + code]) return;
+      metaSent["select_product_" + code] = true;
+      window.fbq("trackCustom", "SelectProduct", { product_code: code });   // 상품 코드 C/B 하나만
+    }
+    // 그 밖의 이벤트(preview_start·cta_view·scroll_50·submit_order·click_*·validation_error 등)는 Meta로 보내지 않는다.
   }
 
   /* ---------------------------------------------------------------
@@ -363,7 +410,7 @@ window.JANWOL_TRACKING_CONFIG = {
       session_id: sessionId(),
       visitor_id: visitorId(),
       ref_url: document.referrer || "",
-      url: location.origin + location.pathname + location.search,
+      url: location.origin + location.pathname + ORIG_SEARCH,
       screen: window.screen ? (window.screen.width + "x" + window.screen.height) : "",
       lang: document.documentElement.lang || navigator.language || "",
       test: isTest() ? "1" : "",
@@ -477,7 +524,6 @@ window.JANWOL_TRACKING_CONFIG = {
 
   function init() {
     loadGa4();
-    loadPixel();
     flushQueue();
     if (PAGE === "link") wireLink();
     if (PAGE === "preview") wirePreview();
@@ -486,7 +532,8 @@ window.JANWOL_TRACKING_CONFIG = {
       wireScroll50();
       wireCtaView(PAGE === "en_home" ? "#pricing" : ".locked");
     }
-    janwolTrack("page_view");
+    janwolTrack("page_view");   // ① 자사 로그 + 유입(UTM) 저장을 먼저 끝내고
+    loadPixel();                // ② 주소창 쿼리를 지운 뒤 Meta 픽셀을 로드한다(metaPixelEnabled === true 일 때만)
   }
 
   if (document.readyState === "loading") {
