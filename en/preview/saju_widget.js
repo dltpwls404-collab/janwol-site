@@ -398,7 +398,9 @@
   };
 
   // ---- Three paid tiers (prices and names match the Gumroad product) ----
-  var GUMROAD = 'https://janwol.gumroad.com/l/saju39';
+  var GUMROAD_STARTER = 'https://dltpwls5.gumroad.com/l/saju12?utm_source=janwol_site&utm_medium=preview';
+  var GUMROAD_FULL = 'https://dltpwls5.gumroad.com/l/saju40?utm_source=janwol_site&utm_medium=preview';
+  var GUMROAD_DEEP = 'https://dltpwls5.gumroad.com/l/saju40q?utm_source=janwol_site&utm_medium=preview';
   var PLANS = {
     starter: {
       id: 'starter',
@@ -410,7 +412,7 @@
       currency: 'USD',
       pages: '12 pages',
       contents: ['Four pillars, ten gods, hidden stems', 'Day Master portrait', 'Five Elements + 2027 forecast'],
-      url: GUMROAD + '?option=JQrl9WQrWuTCKr_7_tE-Wg%3D%3D&utm_source=janwol_site&utm_medium=preview',
+      url: GUMROAD_STARTER,
       cta: 'Start with the 12-page chart — $19'
     },
     full: {
@@ -423,7 +425,7 @@
       currency: 'USD',
       pages: '40 pages',
       contents: ['40 pages, fifteen chapters', 'Three 10-Year Luck Cycles, 2026–2030', '2027 with three dated windows'],
-      url: GUMROAD + '?option=0ETB3sePabpwN2klhePlkA%3D%3D&utm_source=janwol_site&utm_medium=preview',
+      url: GUMROAD_FULL,
       cta: 'Open the full reading — $29'
     },
     deep: {
@@ -436,7 +438,7 @@
       currency: 'USD',
       pages: '40 pages + 3–5',
       contents: ['Everything in the Full Reading', 'One question answered in writing', 'Delivered within 48 hours'],
-      url: GUMROAD + '?option=WHpSSOp-XrnSmxdjvqh5XA%3D%3D&utm_source=janwol_site&utm_medium=preview',
+      url: GUMROAD_DEEP,
       cta: 'Reading and my question — $49'
     }
   };
