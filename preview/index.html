@@ -972,7 +972,9 @@
       var data = null;
       try { data = JSON.parse(text); } catch (e) { data = null; }
       if (!data || data.ok !== true) {
-        throw new Error('server-' + ((data && data.error) ? String(data.error).slice(0, 80) : 'no-json'));
+        var err = new Error('server-' + ((data && data.error) ? String(data.error).slice(0, 80) : 'no-json'));
+        err.serverMessage = (data && data.message) ? String(data.message).slice(0, 200) : '';
+        throw err;
       }
       return data;
     });
@@ -984,6 +986,15 @@
     var errBox = document.getElementById('jw-order-error');
     if (!errBox) return;
     var reason = String((err && err.message) || '');
+    if (reason === 'server-flash_sold_out') {
+      errBox.innerHTML =
+        '<strong>선착순 10명 특가 마감</strong>' +
+        '<p>' + esc(err.serverMessage || '선착순 10명 9,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.') + '</p>' +
+        '<a class="jw-error__kakao" href="' + esc(KAKAO_OPENCHAT) + '" target="_blank" rel="noopener">정상가 재오픈·대기 문의</a>';
+      errBox.hidden = false;
+      try { errBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
+      return;
+    }
     var why;
     if (reason.indexOf('no-endpoint') === 0) {
       why = '지금은 온라인 접수 연결이 열려 있지 않습니다.';

@@ -994,6 +994,16 @@
     var box = document.getElementById("apply-result");
     if (!box) return;
     var reason = String((err && err.message) || "");
+    if (reason === "server-flash_sold_out") {
+      box.hidden = false;
+      box.classList.add("is-error");
+      box.innerHTML =
+        "<h3>선착순 10명 특가 마감</h3>" +
+        "<p>" + escapeHtml(err.serverMessage || "선착순 10명 9,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.") + "</p>" +
+        '<p style="margin-top:12px"><a class="btn btn-solid" href="https://open.kakao.com/o/p3gkbj1i" target="_blank" rel="noopener">정상가 재오픈·대기 문의</a></p>';
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      return;
+    }
     var why;
     if (reason.indexOf("timeout") === 0) {
       why = "접수 서버 응답이 25초 안에 오지 않았습니다.";
@@ -1050,7 +1060,9 @@
       var data = null;
       try { data = JSON.parse(text); } catch (e) { data = null; }
       if (!data || data.ok !== true) {
-        throw new Error("server-" + ((data && data.error) ? String(data.error).slice(0, 80) : "no-json"));
+        var err = new Error("server-" + ((data && data.error) ? String(data.error).slice(0, 80) : "no-json"));
+        err.serverMessage = (data && data.message) ? String(data.message).slice(0, 200) : "";
+        throw err;
       }
       return data;
     });
