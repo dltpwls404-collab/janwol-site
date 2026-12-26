@@ -147,7 +147,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  function won(n) { return String(Math.round(Number(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
   function showErr(msg) { err.textContent = msg; err.classList.add('show'); }
   function track(name, params) { if (typeof window.janwolTrack === 'function') { try { window.janwolTrack(name, params); } catch (e) {} } }
 
