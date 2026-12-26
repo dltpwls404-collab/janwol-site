@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>잔월 | 차액 7,000원으로 40쪽 종합 열기</title>
+<!--
+  잔월 차액 7,000원 업셀 안내 페이지 (2026-12-26, GAS v7 라이브)
+  · 2,900원 시그널 카드(C) 구매자 전용 — 원주문 접수번호 + 같은 이메일일 때만 접수(GAS v7 서버 검증).
+  · 문구 출처: work/janwol_growth_token_plan_1226/upsell_ipchun_copy_1226.json UPSELL-PAGE (ogilvy_lint 100 PASS · ad_policy_check 0건)
+  · 결제·계좌 안내는 GAS 접수(ok:true) 뒤 결제 단계에서만 보여 준다(랜딩에 계좌·입금 문구 금지).
+  · 사이트맵·내부 링크에는 걸지 않는다(noindex). 진입: /preview/ 결제 완료 화면의 업그레이드 링크, 또는 이메일의 /upgrade/?order=주문번호.
+-->
+<style>
+  :root{
+    --ink:#161616; --muted:#6b6b6b; --line:#e5e2db; --bg:#faf8f4; --card:#fff;
+    --accent:#7a2e2e; --accent-ink:#fff; --gold:#b08d57;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px; margin:0 auto; padding:28px 18px 56px}
+  .eyebrow{font-size:12px; letter-spacing:.14em; color:var(--accent); font-weight:700; margin:0 0 8px}
+  h1{font-size:27px; line-height:1.32; margin:0 0 10px; letter-spacing:-.01em}
+  .hook{font-size:16.5px; font-weight:600; color:#333; margin:0 0 18px}
+  .body{font-size:15.5px; color:#333; margin:0 0 20px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 16px}
+  .price-row{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px}
+  .price-now{font-size:30px; font-weight:800; color:var(--accent)}
+  .price-was{font-size:14px; color:var(--muted); text-decoration:line-through}
+  .sale{font-size:12.5px; font-weight:700; background:#f6e9e9; color:var(--accent); border-radius:999px; padding:3px 9px}
+  .minus{font-size:13.5px; color:var(--muted); margin:2px 0 0}
+  ul.contents{margin:8px 0 0; padding:0; list-style:none}
+  ul.contents li{position:relative; padding-left:20px; margin:6px 0; font-size:14.5px; color:#333}
+  ul.contents li:before{content:"✓"; position:absolute; left:0; top:0; color:var(--gold); font-weight:800}
+  label{display:block; font-size:13.5px; font-weight:700; margin:12px 0 5px}
+  label em{font-weight:500; color:var(--muted); font-style:normal; font-size:12px}
+  input,textarea{width:100%; font:inherit; font-size:15px; padding:11px 12px; border:1px solid #cfcbc2; border-radius:10px; background:#fff; color:var(--ink)}
+  input:focus,textarea:focus{outline:2px solid #d8b98a; outline-offset:1px; border-color:var(--gold)}
+  textarea{min-height:64px; resize:vertical}
+  .cta{display:block; width:100%; margin-top:18px; padding:15px 16px; font:inherit; font-size:16.5px; font-weight:800; color:var(--accent-ink); background:var(--accent); border:0; border-radius:12px; cursor:pointer}
+  .cta[disabled]{opacity:.55; cursor:not-allowed}
+  .note{font-size:12.5px; color:var(--muted); margin:10px 0 0}
+  .err{display:none; margin-top:12px; padding:11px 12px; border-radius:10px; background:#fbeaea; color:#8a1f1f; font-size:14px; font-weight:600}
+  .err.show{display:block}
+  .ok{display:none; margin-top:14px; padding:14px; border-radius:12px; background:#eef5ee; color:#1f4d2b; font-size:14.5px}
+  .ok.show{display:block}
+  .tiny{font-size:12px; color:var(--muted); margin-top:14px}
+  a{color:var(--accent)}
+  /* 접수 성공 뒤 결제 단계 */
+  .paid{display:none}
+  .paid.show{display:block}
+  .paid__eyebrow{font-size:12px; letter-spacing:.12em; color:var(--accent); font-weight:700}
+  .paid h3{font-size:19px; line-height:1.4; margin:6px 0 12px}
+  .paid__note{font-size:13.5px; color:#444; margin:8px 0}
+  .paid__amount{display:flex; align-items:baseline; justify-content:space-between; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0 6px; background:#fffdf9}
+  .paid__amount span{font-size:13.5px; color:var(--muted)}
+  .paid__amount strong{font-size:26px; font-weight:800; color:var(--accent)}
+  .paid__row{display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin:8px 0; background:#fff}
+  .paid__row span{display:block; font-size:12px; color:var(--muted)}
+  .paid__row b{font-size:17px; letter-spacing:.01em; word-break:break-all}
+  .paid__row--acct b{font-size:20px}
+  .jw-copy{flex:none; font:inherit; font-size:13px; font-weight:700; color:var(--accent); background:#fff; border:1px solid var(--accent); border-radius:9px; padding:8px 11px; cursor:pointer}
+  .jw-copy.done{color:#1f4d2b; border-color:#1f4d2b}
+  .paid ol{margin:10px 0 0; padding-left:20px; font-size:14px; color:#333}
+  .paid ol li{margin:5px 0}
+  .paid dl{margin:14px 0 0; padding:12px 14px; border-radius:12px; background:#faf8f4; font-size:13.5px}
+  .paid dl div{display:flex; gap:10px; margin:4px 0}
+  .paid dt{flex:none; width:76px; color:var(--muted)}
+  .paid dd{margin:0; word-break:break-word}
+  .jw-kakao{display:block; text-align:center; margin-top:14px; padding:12px; border-radius:11px; background:#fee500; color:#3c1e1e; font-weight:800; text-decoration:none}
+  .paid__copyfail{font-size:12px; color:var(--muted); margin:4px 0 0}
+  .center{text-align:center}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">잔월 · 2,900원 시그널 카드 구매자 전용</p>
+    <h1>차액 7,000원으로 40쪽 종합 열기</h1>
+    <p class="hook">2쪽에서 멈추셨나요? 차액 7,000원이면 40쪽 종합으로 이어집니다</p>
+    <p class="body">시그널 카드(2쪽)에서 2027년 흐름을 보셨다면, 40쪽 종합에는 2027년 12개월 흐름·일·돈·관계·질문 Q1·Q2 전용 풀이까지 들어 있습니다. 이미 결제하신 2,900원을 빼고 차액 7,000원만 내시면 지금 바로 40쪽 PDF로 전환됩니다. 1/5까지·선착순 9자리 (30~50대 직장인 구매자 대상).</p>
+
+    <section class="card" aria-label="40쪽 종합 구성">
+      <div class="price-row">
+        <span class="price-now">차액 7,000원</span>
+        <span class="price-was">정가 24,900원</span>
+        <span class="sale">선착순 9자리 · 1/5까지</span>
+      </div>
+      <p class="minus">이미 결제하신 2,900원을 뺀 금액입니다 (2,900 + 7,000 = 9,900원).</p>
+      <ul class="contents">
+        <li>2027년 12개월 흐름</li>
+        <li>일·돈·관계 상세 풀이</li>
+        <li>질문 Q1·Q2 전용 풀이</li>
+        <li>5대 고전 40쪽 리포트 + 월별 흐름 별첨</li>
+      </ul>
+    </section>
+
+    <section class="card" id="up-form" aria-label="업그레이드 신청">
+      <label for="up-order">기존 주문번호 <em>필수 · 시그널 카드 접수번호</em></label>
+      <input id="up-order" type="text" autocomplete="off" maxlength="60" placeholder="예: 20261226-0408-홍길동">
+
+      <label for="up-email">결제하실 때 쓴 이메일 <em>필수 · 원주문 이메일과 같아야 합니다</em></label>
+      <input id="up-email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="example@email.com">
+
+      <label for="up-name">입금자명 <em>선택 · 비우면 원주문 이름</em></label>
+      <input id="up-name" type="text" autocomplete="name" maxlength="40" placeholder="">
+
+      <label for="up-q1">질문 1 <em>선택 · 있으면 40쪽에 전용 풀이로 반영</em></label>
+      <textarea id="up-q1" maxlength="400" placeholder="예: 1월 부서이동 후 승진운"></textarea>
+
+      <label for="up-q2">질문 2 <em>선택</em></label>
+      <textarea id="up-q2" maxlength="400" placeholder="예: 직장생활에서의 운"></textarea>
+
+      <div class="err" id="up-err" role="alert"></div>
+      <button type="button" class="cta" id="up-submit">차액 7,000원으로 40쪽 종합 보기</button>
+      <p class="note">누르면 <a href="/privacy/" target="_blank" rel="noopener">개인정보 수집·이용</a>과 <a href="../#apply" target="_blank" rel="noopener">환불 안내</a>에 동의한 것으로 봅니다.</p>
+      <p class="tiny">결제는 접수 확인 뒤 입금 안내(계좌) 화면에서 진행됩니다.</p>
+    </section>
+
+    <section class="card paid" id="up-paid" aria-live="polite"></section>
+  </main>
+
+<script src="../config.js"></script>
+<script src="../tracking.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* ── 라이브 스위치 ──────────────────────────────────────────────
+     발송 엔드포인트는 config.js 의 formEndpoint(GAS v7)를 그대로 쓴다. */
+  var UPSELL_LIVE = true;
+  var CFG = window.SAJU_CONFIG || {};
+  var ENDPOINT = CFG.formEndpoint || '';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var err = $('up-err'), btn = $('up-submit'), formBox = $('up-form'), paidBox = $('up-paid');
+
+  /* 링크에 ?order=... 가 있으면 주문번호만 미리 채운다(이메일은 URL로 받지 않는다). */
+  try {
+    var q = new URLSearchParams(location.search);
+    var ord = q.get('order');
+    if (ord) $('up-order').value = ord;
+  } catch (e) { /* 무시 */ }
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  function showErr(msg) { err.textContent = msg; err.classList.add('show'); }
+  function track(name, params) { if (typeof window.janwolTrack === 'function') { try { window.janwolTrack(name, params); } catch (e) {} } }
+
+  function copyText(text, button) {
+    function done() {
+      var old = button.textContent;
+      button.textContent = '복사됨';
+      button.classList.add('done');
+      setTimeout(function () { button.textContent = old; button.classList.remove('done'); }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, button, done); });
+    } else {
+      fallback(text, button, done);
+    }
+  }
+  function fallback(text, button, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) { done(); } else { button.textContent = '길게 눌러 복사'; }
+    } catch (e) { button.textContent = '길게 눌러 복사'; }
+  }
+
+  /* 서버가 ok:true 로 확인해 준 뒤에만 부른다 — 계좌 안내는 이 단계에서만 보여 준다. */
+  function renderPaid(body, data) {
+    var bank = CFG.bank || {};
+    var amount = (data && data.amount) ? Number(data.amount) : 7000;
+    var orderId = (data && data.order_id) ? String(data.order_id) : '';
+    var isDup = !!(data && data.duplicate);
+    var kakao = (CFG.contact && CFG.contact.kakaoUrl) || '';
+    var payer = (body.depositor || '').trim() || '원주문 접수 시 이름';
+    var h = '';
+    h += '<div class="paid__eyebrow">접수 완료 · 입금 안내</div>';
+    h += '<h3>입금해 주시면 24시간 안에 이메일로 40쪽 종합 PDF를 보내드립니다</h3>';
+    if (isDup) h += '<p class="paid__note">이미 접수된 신청입니다. 아래 주문번호로 그대로 진행하시면 됩니다.</p>';
+    h += '<div class="paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
+    h += '<p class="paid__note">이미 결제하신 2,900원을 뺀 차액입니다 (2,900 + 7,000 = 9,900원).</p>';
+    if (orderId) {
+      h += '<div class="paid__row"><div><span>주문번호</span><b>' + esc(orderId) + '</b></div>' +
+        '<button type="button" class="jw-copy" id="up-copy-order">주문번호 복사</button></div>';
+    }
+    h += '<div class="paid__row paid__row--acct"><div><span>' + esc(bank.bankName || '신한은행') + ' · 예금주 ' + esc(bank.accountHolder || '이세진') + '</span>' +
+      '<b>' + esc(bank.accountNumber || '') + '</b></div>' +
+      '<button type="button" class="jw-copy" id="up-copy-account">계좌번호 복사</button></div>' +
+      '<p class="paid__copyfail">복사가 안 되면 계좌번호를 길게 눌러 그대로 선택할 수 있어요.</p>';
+    h += '<ol>' +
+      '<li><b>계좌번호 복사</b> 버튼을 눌러 토스·은행 앱에 붙여넣고 <b>' + won(amount) + '</b>을 보냅니다.</li>' +
+      '<li>입금자명은 <b>' + esc(payer) + '</b> — 문의하실 때는 위 <b>주문번호</b>를 알려 주세요.</li>' +
+      '<li>입금이 확인되면 <b>' + esc(body.email) + '</b>로 <b>평균 24시간 내 40쪽 종합 PDF</b>를 보내드립니다(질문 Q1·Q2 전용 풀이 포함).</li>' +
+      '</ol>';
+    h += '<dl>' +
+      '<div><dt>상품</dt><dd>차액 업그레이드(2,900→40쪽 종합)</dd></div>' +
+      '<div><dt>원주문</dt><dd>' + esc(body.upgrade_of) + '</dd></div>' +
+      (body.question1 ? '<div><dt>질문 1</dt><dd>' + esc(body.question1) + '</dd></div>' : '') +
+      (body.question2 ? '<div><dt>질문 2</dt><dd>' + esc(body.question2) + '</dd></div>' : '') +
+      '<div><dt>입금자명</dt><dd>' + esc(payer) + '</dd></div>' +
+      '<div><dt>받을 이메일</dt><dd>' + esc(body.email) + '</dd></div>' +
+      '</dl>';
+    h += '<p class="paid__note">입금자명이 다르면 아래 카카오톡 채널로 한 줄만 남겨 주세요.</p>';
+    if (kakao) h += '<a class="jw-kakao" href="' + esc(kakao) + '" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>';
+    paidBox.innerHTML = h;
+    paidBox.classList.add('show');
+    formBox.style.display = 'none';
+
+    var co = $('up-copy-order');
+    if (co && orderId) co.addEventListener('click', function () { copyText(orderId, co); track('copy_order_id', { product: 'U', value: amount }); });
+    var ca = $('up-copy-account');
+    if (ca) ca.addEventListener('click', function () { copyText(bank.accountNumber || '', ca); track('copy_account', { product: 'U', value: amount }); });
+    track('inline_pay_view', { product: 'U', value: amount });
+    try { paidBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  var inFlight = false;
+  btn.addEventListener('click', function () {
+    if (inFlight) return;
+    var order = ($('up-order').value || '').trim();
+    var email = ($('up-email').value || '').trim();
+    if (!order) { showErr('기존 주문번호를 입력해 주세요.'); track('upsell_validation_error', { product: 'U', value: 7000 }); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showErr('결제하실 때 쓴 이메일을 정확히 입력해 주세요.'); track('upsell_validation_error', { product: 'U', value: 7000 }); return; }
+    err.classList.remove('show');
+
+    if (!UPSELL_LIVE || !ENDPOINT) {
+      showErr('지금은 접수할 수 없습니다. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+
+    var body = {
+      product: 'U',
+      upgrade_of: order,
+      email: email,
+      name: ($('up-name').value || '').trim() || email.split('@')[0],
+      depositor: ($('up-name').value || '').trim(),
+      question1: ($('up-q1').value || '').trim(),
+      question2: ($('up-q2').value || '').trim(),
+      hp: '' /* 허니팟 */
+    };
+    track('upsell_submit_click', { product: 'U', value: 7000 });
+    inFlight = true;
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = '접수 중…';
+    fetch(ENDPOINT, {
+      method: 'POST', mode: 'cors', cache: 'no-store', credentials: 'omit', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body)
+    }).then(function (res) { if (!res.ok) throw new Error('http-' + res.status); return res.text(); })
+      .then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+        inFlight = false; btn.disabled = false; btn.textContent = original;
+        if (!data || data.ok !== true) {
+          var code = (data && data.error) ? String(data.error) : '';
+          var msg = (data && data.message) ? String(data.message) : '';
+          if (code === 'upgrade_not_eligible') msg = msg || '2,900원 시그널 카드 구매자만 차액 7,000원 업그레이드를 신청할 수 있습니다.';
+          if (code === 'flash_sold_out') msg = msg || '선착순 10명 9,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.';
+          showErr(msg || '접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+          track('upsell_submit_fail', { product: 'U', value: 7000, extra: code });
+          return;
+        }
+        track('upsell_submit_ok', { product: 'U', value: (data && data.amount) ? Number(data.amount) : 7000 });
+        renderPaid(body, data);
+      })
+      .catch(function (e) {
+        inFlight = false; btn.disabled = false; btn.textContent = original;
+        showErr('접수하지 못했습니다. 잠시 후 다시 시도해 주세요. (' + ((e && e.message) || 'network') + ')');
+      });
+  });
+})();
+</script>
+</body>
+</html>

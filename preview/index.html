@@ -1074,8 +1074,8 @@
     html += '<div><dt>받을 이메일</dt><dd>' + esc(body.email) + '</dd></div>';
     html += '</dl>';
     html += '<p class="jw-paid__note">입금자명이 신청한 성함과 다르면 <strong>아래 카카오톡 채널로</strong> 한 줄만 남겨 주세요.</p>';
-    if (p.plan === 'signal' && PLANS.full && PLANS.full.regularPrice) {
-      html += '<p class="jw-paid__note">40쪽 종합이 필요하시면 <strong>PDF 업그레이드</strong> — 정가 <s>' + won(PLANS.full.regularPrice) + '</s> → ' + esc(PLANS.full.saleLabel || '연말 첫 주문 특가') + ' <strong>' + won(PLANS.full.price) + '</strong>. 아래 ‘상황에 맞게 더 깊이 보는 2가지 길’에서 40쪽 종합을 선택해 이어서 신청할 수 있어요.</p>';
+    if (p.plan === 'signal' && orderId) {
+      html += '<p class="jw-paid__note"><strong>40쪽 종합으로 이어 보기</strong> — 이미 결제하신 2,900원을 빼고 <strong>차액 7,000원</strong>만 내면 40쪽 종합으로 전환됩니다. <a href="' + esc('/upgrade/?order=' + encodeURIComponent(orderId)) + '">차액 7,000원으로 40쪽 종합 보기</a></p>';
     }
     if (kakao) {
       html += '<a class="jw-kakao" href="' + esc(kakao) + '" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>';
