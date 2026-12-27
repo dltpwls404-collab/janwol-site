@@ -1,0 +1,35 @@
+# 잔월 (JANWOL) — janwol.pages.dev
+
+> 잔월은 5대 고전 명리(자평진전·적천수·궁통보감·삼명통회·연해자평)를 근거로 2027 정미년(丁未) 사주 리포트를 만드는 한국어 사주 서비스입니다. 생년월일만 넣으면 사주 8글자와 2027년 가장 조심할 달을 무료로 확인할 수 있고, 40쪽 정통사주 리포트는 유료로 발송합니다. 이 사이트의 글은 오락·참고 목적의 명리 해석이며 의료·투자·법률 판단을 대신하지 않습니다.
+
+## 핵심 페이지
+
+- [잔월 홈](https://janwol.pages.dev/): 2027 신년운세 · 40쪽 정통사주 리포트 소개와 신청
+- [무료 8글자 맛보기](https://janwol.pages.dev/preview/): 생년월일만 넣으면 사주 8글자와 2027 정미년 가장 조심할 달을 브라우저에서 바로 계산 (무료, 회원가입 없음)
+- [2027 정미년 10천간 일간별 신년운세](https://janwol.pages.dev/guide/): 열 가지 일간(갑목~계수)별 2027년 흐름 가이드 허브
+- [English — Korean Saju 2027 Timing Calendar](https://janwol.pages.dev/en/): English 40-page report
+- [English free chart](https://janwol.pages.dev/en/preview/): Free 2027 timing chart
+- [개인정보 처리방침](https://janwol.pages.dev/privacy/)
+
+## 2027 정미년(丁未) 일간별 가이드
+
+- [갑목(甲木) 일간](https://janwol.pages.dev/guide/gap/): 천간 丁 = 상관, 지지 未 = 정재 — 상관생재, 묘(墓)
+- [을목(乙木) 일간](https://janwol.pages.dev/guide/eul/): 천간 丁 = 식신, 지지 未 = 편재 — 식신생재, 양(養)
+- [병화(丙火) 일간](https://janwol.pages.dev/guide/byeong/): 천간 丁 = 겁재, 지지 未 = 상관 — 쇠(衰)
+- [정화(丁火) 일간](https://janwol.pages.dev/guide/jeong/): 천간 丁 = 비견, 지지 未 = 식신 — 관대(冠帶)
+- [무토(戊土) 일간](https://janwol.pages.dev/guide/mu/): 천간 丁 = 정인, 지지 未 = 겁재 — 쇠(衰)
+- [기토(己土) 일간](https://janwol.pages.dev/guide/gi/): 천간 丁 = 편인, 지지 未 = 비견 — 관대(冠帶)
+- [경금(庚金) 일간](https://janwol.pages.dev/guide/gyeong/): 천간 丁 = 정관, 지지 未 = 정인 — 관인상생
+- [신금(辛金) 일간](https://janwol.pages.dev/guide/sin/): 천간 丁 = 편관, 지지 未 = 편인 — 살인상생
+- [임수(壬水) 일간](https://janwol.pages.dev/guide/im/): 천간 丁 = 정재, 지지 未 = 정관 — 재관상생, 丁壬合
+- [계수(癸水) 일간](https://janwol.pages.dev/guide/gye/): 천간 丁 = 편재, 지지 未 = 편관 — 재생살, 묘(墓)
+
+## 계산 기준
+
+- 2027년은 정미년(丁未年)이며 사주에서는 입춘(2027-02-04)부터 정미년으로 봅니다.
+- 절기월은 24절기(한국천문연구원 절기 시각 기준)로 나누며, 월건은 오호둔(丁壬之年 壬寅頭)에 따라 寅月 壬寅부터 丑月 癸丑까지 이어집니다.
+- 연도 경계는 입춘, 일 경계(자시)는 23:00 기준이며 태어난 시간을 모르면 시주를 제외한 세 기둥으로 계산합니다.
+
+## 사이트맵
+
+- https://janwol.pages.dev/sitemap.xml
