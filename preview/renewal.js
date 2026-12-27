@@ -173,6 +173,90 @@
     return { total: total, pct: out };
   }
 
+  /* ── 오행 성향 유형 (2026-12-28) ────────────────────────────────────
+     실제 calcSaju 분포(일간 오행 + 그 기운의 비중 · 가장 센/비어 있는 오행)에서
+     결정론적으로 뽑는 1줄 성향 유형. 고정 예시값·랜덤 없음.
+       · strong = 일간 오행이 45% 이상(과다) / soft = 일간 오행이 자기 글자 1개뿐(옅음) / base = 그 외
+       · 뉘앙스 1개 = 비어 있는 오행(0개) 우선, 없으면 가장 센 오행, 고루 퍼지면 균형 문구 */
+  var OHANG_TYPE = {
+    '목': {
+      strong: '뜻을 세우면 밀고 나가는 목(木) 설계자형',
+      base: '조용히 판을 읽는 목(木) 설계자형',
+      soft: '바람 따라 유연하게 크는 목(木) 설계자형'
+    },
+    '화': {
+      strong: '결단 빠르고 실행 강한 화(火) 추진형',
+      base: '분위기를 밝히는 화(火) 추진형',
+      soft: '은은하게 오래 타는 화(火) 추진형'
+    },
+    '토': {
+      strong: '현실 감각·축적 강한 토(土) 기반형',
+      base: '중간을 잡아 주는 토(土) 기반형',
+      soft: '발 딛을 곳을 찾는 토(土) 기반형'
+    },
+    '금': {
+      strong: '기준 명확하고 직선적인 금(金) 결단형',
+      base: '정리와 마무리가 깔끔한 금(金) 결단형',
+      soft: '부드럽게 다듬는 금(金) 결단형'
+    },
+    '수': {
+      strong: '흐름을 유연하게 타는 수(水) 전략가형',
+      base: '깊이 읽고 조용히 움직이는 수(水) 전략가형',
+      soft: '샘처럼 맑게 스며드는 수(水) 전략가형'
+    }
+  };
+
+  function ohangType(v) {
+    var c = (v && v.counts) || {};
+    var stem = (v && v.ilju && v.ilju.stem) || '';
+    var dmEl = (v && v.ilju && v.ilju.stemElement) || STEM_EL[STEMS_KO.indexOf(stem)] || '';
+    if (!OHANG_TYPE[dmEl]) return null;
+    var total = 0;
+    ELEMENTS.forEach(function (el) { total += Number(c[el]) || 0; });
+    if (!total) return null;
+    var pp = pctParts(c).pct;
+    var dmCount = Number(c[dmEl]) || 0;
+    var dmPct = pp[dmEl] || 0;
+    var variant = 'base';
+    if (dmPct >= 45) variant = 'strong';
+    else if (dmCount <= 1) variant = 'soft';
+    var max = 0, min = 99;
+    ELEMENTS.forEach(function (el) {
+      var n = Number(c[el]) || 0;
+      if (n > max) max = n;
+      if (n < min) min = n;
+    });
+    var top = ELEMENTS.filter(function (el) { return (Number(c[el]) || 0) === max; });
+    var zeros = ELEMENTS.filter(function (el) { return (Number(c[el]) || 0) === 0; });
+    var nuance;
+    if (zeros.length) {
+      nuance = zeros.map(function (el) { return el + '(' + EL_HANJA[el] + ')'; }).join('·') + ' 기운이 비어 있어요';
+    } else if (max === min) {
+      nuance = '다섯 기운이 고루 퍼져 있어요';
+    } else {
+      nuance = top.map(function (el) { return el + '(' + EL_HANJA[el] + ')'; }).join('·') + ' 기운이 ' + max + '개로 가장 세요';
+    }
+    return {
+      element: dmEl,
+      hanja: EL_HANJA[dmEl] || '',
+      variant: variant,
+      key: dmEl + '_' + variant,
+      title: OHANG_TYPE[dmEl][variant],
+      nuance: nuance
+    };
+  }
+
+  function ohangHtml(v) {
+    var ot = ohangType(v);
+    if (!ot) return '';
+    return '' +
+      '<section class="jw-rn-ohang" id="jw-rn-ohang" data-ohang="' + esc(ot.element) + '" data-ohang-variant="' + esc(ot.variant) + '" aria-label="오행 성향 유형">' +
+        '<span class="jw-rn-ohang__label">오행 성향 유형</span>' +
+        '<strong class="jw-rn-ohang__type">' + esc(ot.title) + '</strong>' +
+        '<span class="jw-rn-ohang__note">' + esc(ot.nuance) + '</span>' +
+      '</section>';
+  }
+
   /* ── ① 8글자 만세력 표 ───────────────────────────────────────── */
   function charHtml(hanja, ko, el) {
     return '' +
@@ -865,6 +949,7 @@
   function shareCardData(profile) {
     var v = view(profile);
     var lk = lookup(profile);
+    var ot = ohangType(v);
     var stem = (v.ilju && v.ilju.stem) || '';
     var el = (v.ilju && v.ilju.stemElement) || '';
     var alias = DAYMASTER_ALIAS[stem] || '내 사주 그대로의 결';
@@ -881,6 +966,10 @@
       eyebrow: v.year + ' ' + gl + '년 · 내 사주 요약',
       alias: alias,
       aliasSub: aliasSub.join(' · '),
+      ohangLabel: '나의 오행 성향',
+      ohangType: ot ? ot.title : '',
+      ohangNote: ot ? ot.nuance : '',
+      ohangKey: ot ? ot.key : '',
       keywordLabel: '올해의 한 줄',
       keyword: cardKeyword(v, lk),
       goLabel: '힘을 쓸 달', goMonth: go.big, goSub: go.sub,
@@ -991,84 +1080,108 @@
 
     /* 상단 — 브랜드 · 제목 */
     ctx.textBaseline = 'alphabetic';
-    ctx.font = '400 26px ' + CARD_FONT_BODY;
+    ctx.font = '400 24px ' + CARD_FONT_BODY;
     ctx.fillStyle = '#C8B77C';
-    drawSpaced(ctx, 'JANWOL', 110, 138, 8, 'left');
-    ctx.font = '400 42px ' + CARD_FONT_DISPLAY;
+    drawSpaced(ctx, 'JANWOL', 110, 122, 8, 'left');
+    ctx.font = '400 40px ' + CARD_FONT_DISPLAY;
     ctx.fillStyle = '#F7F3E8';
     ctx.textAlign = 'left';
-    ctx.fillText(d.eyebrow, 110, 206);
+    ctx.fillText(d.eyebrow, 110, 186);
 
     ctx.strokeStyle = 'rgba(212, 175, 55, 0.32)';
     ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(110, 262); ctx.lineTo(W - 110, 262); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(110, 228); ctx.lineTo(W - 110, 228); ctx.stroke();
 
     /* 일간·오행 별칭 */
     ctx.textAlign = 'center';
-    ctx.font = '400 28px ' + CARD_FONT_BODY;
+    ctx.font = '400 26px ' + CARD_FONT_BODY;
     ctx.fillStyle = '#C8B77C';
-    drawSpaced(ctx, '일간 · 오행 별칭', cx, 344, 5, 'center');
-    var aliasSize = 86;
+    drawSpaced(ctx, '일간 · 오행 별칭', cx, 282, 5, 'center');
+    var aliasSize = 80;
     ctx.font = '400 ' + aliasSize + 'px ' + CARD_FONT_DISPLAY;
     while (aliasSize > 48 && ctx.measureText(d.alias).width > 840) {
       aliasSize -= 4;
       ctx.font = '400 ' + aliasSize + 'px ' + CARD_FONT_DISPLAY;
     }
     ctx.fillStyle = '#F7F3E8';
-    ctx.fillText(d.alias, cx, 452);
-    ctx.font = '400 32px ' + CARD_FONT_BODY;
+    ctx.fillText(d.alias, cx, 368);
+    ctx.font = '400 29px ' + CARD_FONT_BODY;
     ctx.fillStyle = '#9AA1AC';
-    ctx.fillText(d.aliasSub, cx, 518);
+    ctx.fillText(d.aliasSub, cx, 418);
 
-    ctx.beginPath(); ctx.moveTo(110, 590); ctx.lineTo(W - 110, 590); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(110, 458); ctx.lineTo(W - 110, 458); ctx.stroke();
+
+    /* 나의 오행 성향 — 일간 오행 + 분포에서 뽑은 1줄 (2026-12-28) */
+    ctx.font = '400 26px ' + CARD_FONT_BODY;
+    ctx.fillStyle = '#C8B77C';
+    drawSpaced(ctx, d.ohangLabel || '나의 오행 성향', cx, 512, 5, 'center');
+    if (d.ohangType) {
+      var otSize = 50;
+      ctx.font = '400 ' + otSize + 'px ' + CARD_FONT_DISPLAY;
+      while (otSize > 34 && ctx.measureText(d.ohangType).width > 860) {
+        otSize -= 2;
+        ctx.font = '400 ' + otSize + 'px ' + CARD_FONT_DISPLAY;
+      }
+      ctx.fillStyle = '#F7F3E8';
+      ctx.fillText(d.ohangType, cx, 576);
+    }
+    if (d.ohangNote) {
+      ctx.font = '400 25px ' + CARD_FONT_BODY;
+      ctx.fillStyle = '#9AA1AC';
+      ctx.fillText(d.ohangNote, cx, 618);
+    }
+
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.32)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(110, 658); ctx.lineTo(W - 110, 658); ctx.stroke();
 
     /* 올해의 한 줄 */
-    ctx.font = '400 28px ' + CARD_FONT_BODY;
+    ctx.font = '400 26px ' + CARD_FONT_BODY;
     ctx.fillStyle = '#C8B77C';
-    drawSpaced(ctx, d.keywordLabel, cx, 664, 5, 'center');
-    var kwSize = 58, kwLines = [], kwAttempt;
+    drawSpaced(ctx, d.keywordLabel, cx, 708, 5, 'center');
+    var kwSize = 50, kwLines = [], kwAttempt;
     for (kwAttempt = 0; kwAttempt < 6; kwAttempt++) {
       ctx.font = '400 ' + kwSize + 'px ' + CARD_FONT_DISPLAY;
       kwLines = wrapCardText(ctx, '“' + d.keyword + '”', 860);
       if (kwLines.length <= 2) break;
-      kwSize -= 5;
+      kwSize -= 4;
     }
     ctx.fillStyle = '#F7F3E8';
-    var lineH = Math.round(kwSize * 1.38);
-    var baseY = 750;
+    var lineH = Math.round(kwSize * 1.36);
+    var baseY = 772;
     for (var li = 0; li < kwLines.length; li++) ctx.fillText(kwLines[li], cx, baseY + li * lineH);
-    var div3 = baseY + (kwLines.length - 1) * lineH + 84;
+    var div3 = baseY + (kwLines.length - 1) * lineH + 62;
 
     ctx.beginPath(); ctx.moveTo(110, div3); ctx.lineTo(W - 110, div3); ctx.stroke();
 
     /* 힘을 쓸 달 · 조심할 달 */
     var colL = 305, colR = 775;
-    ctx.font = '400 30px ' + CARD_FONT_BODY;
+    ctx.font = '400 28px ' + CARD_FONT_BODY;
     ctx.fillStyle = '#C8B77C';
-    drawSpaced(ctx, d.goLabel, colL, div3 + 54, 4, 'center');
+    drawSpaced(ctx, d.goLabel, colL, div3 + 44, 4, 'center');
     ctx.fillStyle = '#E0A28C';
-    drawSpaced(ctx, d.cautionLabel, colR, div3 + 54, 4, 'center');
-    ctx.font = '400 96px ' + CARD_FONT_DISPLAY;
+    drawSpaced(ctx, d.cautionLabel, colR, div3 + 44, 4, 'center');
+    ctx.font = '400 88px ' + CARD_FONT_DISPLAY;
     ctx.fillStyle = '#F7F3E8';
-    ctx.fillText(d.goMonth, colL, div3 + 160);
+    ctx.fillText(d.goMonth, colL, div3 + 132);
     ctx.fillStyle = '#F0C3AC';
-    ctx.fillText(d.cautionMonth, colR, div3 + 160);
-    ctx.font = '400 25px ' + CARD_FONT_BODY;
+    ctx.fillText(d.cautionMonth, colR, div3 + 132);
+    ctx.font = '400 24px ' + CARD_FONT_BODY;
     ctx.fillStyle = '#9AA1AC';
-    if (d.goSub) ctx.fillText(d.goSub, colL, div3 + 208);
-    if (d.cautionSub) ctx.fillText(d.cautionSub, colR, div3 + 208);
+    if (d.goSub) ctx.fillText(d.goSub, colL, div3 + 176);
+    if (d.cautionSub) ctx.fillText(d.cautionSub, colR, div3 + 176);
     ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
-    ctx.beginPath(); ctx.moveTo(cx, div3 + 26); ctx.lineTo(cx, div3 + 216); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, div3 + 22); ctx.lineTo(cx, div3 + 182); ctx.stroke();
 
     /* 하단 문구 */
     ctx.strokeStyle = 'rgba(212, 175, 55, 0.2)';
-    ctx.beginPath(); ctx.moveTo(110, 1188); ctx.lineTo(W - 110, 1188); ctx.stroke();
-    ctx.font = '400 30px ' + CARD_FONT_BODY;
+    ctx.beginPath(); ctx.moveTo(110, 1172); ctx.lineTo(W - 110, 1172); ctx.stroke();
+    ctx.font = '400 29px ' + CARD_FONT_BODY;
     ctx.fillStyle = '#9AA1AC';
-    ctx.fillText(d.foot1, cx, 1234);
+    ctx.fillText(d.foot1, cx, 1220);
     ctx.fillStyle = '#D8C88E';
-    ctx.font = '400 31px ' + CARD_FONT_BODY;
-    ctx.fillText(d.foot2, cx, 1282);
+    ctx.font = '400 30px ' + CARD_FONT_BODY;
+    ctx.fillText(d.foot2, cx, 1268);
     return d;
   }
 
@@ -1169,6 +1282,7 @@
     var lk = lookup(profile, opts);
     var order = (opts.order && opts.order.length === 4) ? opts.order : DEFAULT_ORDER;
     return '<div class="jw-rn" data-jw-renewal>' +
+      ohangHtml(v) +
       pillarsHtml(v, order) +
       balanceHtml(v) +
       gistHtml(v, lk) +
@@ -1187,6 +1301,8 @@
     el.innerHTML = render(profile, opts);
     wireConcern(el);
     wireShareCard(el, profile);
+    var ot = ohangType(view(profile));
+    if (ot) track('saju_type_view', { extra: 'element=' + ot.element + ' variant=' + ot.variant });
     return el;
   }
 
@@ -1205,6 +1321,8 @@
     shareCardHtml: shareCardHtml,
     shareCardData: shareCardData,
     drawShareCard: drawShareCard,
+    ohangType: ohangType,
+    ohangHtml: ohangHtml,
     CARD_SIZE: { width: CARD_W, height: CARD_H, file: CARD_FILE }
   };
 })(typeof window !== 'undefined' ? window : this);

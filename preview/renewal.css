@@ -1010,3 +1010,39 @@ body{
   .jw-rn-concern__tab{font-size:11px; padding:10px 3px}
   .jw-rn-concern__main{font-size:14px}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑩ 2026-12-28: 오행 성향 유형 — 무료 결과 최상단 1줄 에디토리얼 칩
+   · 실제 일간 오행 + 과다/부족 분포에서 결정론적으로 뽑은 1줄 (#jw-rn-ohang)
+   · 공유 카드(1080×1350)에는 '나의 오행 성향' 구분선 블록으로 함께 들어감
+   ══════════════════════════════════════════════════════════════════════════ */
+.jw-rn-ohang{
+  position:relative; margin:0 0 14px; padding:14px 16px 14px;
+  border-radius:var(--jw-rn-card-radius);
+  border:1px solid rgba(212, 175, 55, 0.42);
+  background:
+    radial-gradient(130% 130% at 50% 0%, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0) 62%),
+    var(--jw-rn-card-bg);
+  box-shadow:var(--jw-rn-card-shadow);
+  text-align:center;
+}
+.jw-rn-ohang__label{
+  display:inline-block; margin:0; padding:2px 9px; border-radius:999px;
+  background:var(--jw-rn-gold-tint); color:var(--jw-rn-accent);
+  font-family:var(--jw-rn-font-body); font-size:11.5px; font-weight:700;
+  letter-spacing:.1em; line-height:1.6;
+}
+.jw-rn-ohang__type{
+  display:block; margin:6px 0 0;
+  font-family:var(--jw-rn-font-display); font-weight:400;
+  font-size:clamp(17px,4.6vw,21px); line-height:1.36; letter-spacing:-.01em;
+  color:var(--jw-rn-text); word-break:keep-all;
+}
+.jw-rn-ohang__note{
+  display:block; margin:4px 0 0; font-size:11.5px; line-height:1.55;
+  color:var(--jw-rn-text-dim); word-break:keep-all;
+}
+@media (max-width:360px){
+  .jw-rn-ohang{padding:13px 12px}
+  .jw-rn-ohang__type{font-size:17px}
+}
