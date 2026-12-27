@@ -1445,16 +1445,33 @@
         gender: selectedGender()
       };
     }
+    /* 오류가 난 칸으로 자동 스크롤·포커스 (2026-12-27) — 오류 상자만 띄우면 위쪽 빈 칸을 못 보고 다시 누르게 된다 */
+    var ERROR_FIELD_IDS = { name: 'jw-name', solarDate: 'jw-solar-date', lunarDate: 'jw-lunar-year', time: 'jw-time' };
     function showErrors(errors) {
       if (!errorBox) return;
       errorBox.innerHTML = '<strong>입력을 확인해 주세요.</strong><ul>' +
         errors.map(function (item) { return '<li>' + escapeHtml(item.message) + '</li>'; }).join('') + '</ul>';
       errorBox.hidden = false;
+      var first = errors && errors[0];
+      var target = first && ERROR_FIELD_IDS[first.field] ? $(ERROR_FIELD_IDS[first.field]) : null;
+      if (target && !target.disabled) {
+        try { target.setAttribute('aria-invalid', 'true'); } catch (e) { /* 무시 */ }
+        try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) { /* 무시 */ } }
+        var bring = function () { try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ } };
+        bring();
+        setTimeout(bring, 320);
+      } else {
+        try { errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
+      }
     }
     function clearErrors() {
       if (!errorBox) return;
       errorBox.hidden = true;
       errorBox.textContent = '';
+      Object.keys(ERROR_FIELD_IDS).forEach(function (k) {
+        var el = $(ERROR_FIELD_IDS[k]);
+        if (el) { try { el.removeAttribute('aria-invalid'); } catch (e) { /* 무시 */ } }
+      });
     }
     function render() {
       var result = computeProfile(readInput());

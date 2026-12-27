@@ -352,7 +352,7 @@
   .jw-order h3{margin:2px 0 8px;font-size:16.5px}
   .jw-order__lead{margin:0 0 14px;font-size:12.8px;color:var(--jw-muted);line-height:1.62}
   .jw-order__fields{display:grid;gap:10px;margin-bottom:12px}
-  .jw-order__f{display:grid;gap:6px;font-size:12.5px;color:var(--jw-gold-soft)}
+  .jw-order__f{display:grid;gap:6px;font-size:12.5px;color:var(--jw-gold-soft);scroll-margin-top:18px}
   .jw-order input[type="text"],.jw-order input[type="email"],.jw-order select,.jw-order textarea{
     width:100%;appearance:none;background:var(--jw-card);color:var(--jw-ink);
     border:1px solid rgba(242,233,220,.14);border-radius:10px;padding:11px 12px;
@@ -381,6 +381,10 @@
   }
   .jw-order__flabel{font-size:12.5px;color:var(--jw-gold-soft)}
   .jw-order__flabel em{font-style:normal;font-size:11px;color:var(--jw-muted);margin-left:2px}
+  .jw-order__hint{margin:0;font-size:11.5px;color:var(--jw-muted);line-height:1.5}
+  /* 검증 오류가 난 칸 — 빨간 테두리로 어느 칸을 고쳐야 하는지 표시 (2026-12-27) */
+  .jw-order input[aria-invalid="true"],.jw-order select[aria-invalid="true"]{border-color:rgba(217,140,106,.9);box-shadow:0 0 0 2px rgba(217,140,106,.22)}
+  .jw-order__f.is-invalid .jw-order__flabel,.jw-order__f.is-invalid .jw-order__hint{color:#F6D2BF}
   .jw-order__hp{position:absolute!important;left:-9999px!important;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
   .jw-order__consent{margin:9px 0 0;font-size:11.5px;color:var(--jw-muted);line-height:1.55;text-align:center}
   .jw-order__consent a{color:var(--jw-gold-soft);text-decoration:underline;text-underline-offset:2px}
@@ -582,7 +586,7 @@
 
 <script src="../config.js?v=20261226a"></script>
 <script src="../tracking.js"></script>
-<script src="./saju_widget.js?v=10"></script>
+<script src="./saju_widget.js?v=11"></script>
 <script src="./copy_pool.js?v=1"></script>
 <script src="./renewal.js?v=12"></script>
 <script>
@@ -683,6 +687,32 @@
     location.href = '../#apply';
   }
 
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* 검증 오류 표시 — 해당 칸에 aria-invalid + 빨간 테두리 (2026-12-27) */
+  function setFieldInvalid(el, on) {
+    if (!el) return;
+    try {
+      if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    } catch (e) { /* 무시 */ }
+    var wrap = el.closest ? el.closest('.jw-order__f') : null;
+    if (wrap && wrap.classList) {
+      if (on) wrap.classList.add('is-invalid'); else wrap.classList.remove('is-invalid');
+    }
+  }
+  function clearOrderInvalid() {
+    var invs = document.querySelectorAll('#jw-order [aria-invalid="true"]');
+    for (var i = 0; i < invs.length; i++) setFieldInvalid(invs[i], false);
+  }
+  /* 막힌 칸으로 자동 스크롤 + 포커스. 모바일 키보드가 올라와 화면 높이가 바뀐 뒤 한 번 더 가운데로. */
+  function focusField(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { /* 무시 */ } }
+    var bring = function () { try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ } };
+    bring();
+    setTimeout(bring, 320);
+  }
+
   /* 이메일 앞자리를 입금자명·주문 이름의 기본값으로 — 필수 칸을 이메일 하나로 줄인다. */
   function defaultNameFromEmail(email) {
     var local = String(email || '').split('@')[0] || '';
@@ -777,19 +807,30 @@
     var kakaoUrl = (cfg.contact && cfg.contact.kakaoUrl) || '';
     var cta = '동의하고 ' + won(payload.price) + ' 주문 접수';
     var old = resultBox.querySelector('#jw-order');
+    /* 같은 상품 폼이 이미 열려 있으면 지우고 다시 그리지 않는다 — 다시 누를 때 입력해 둔 이메일·이름이 날아가던 문제(2026-12-27) */
+    if (old && old.parentNode && old.getAttribute('data-plan') === payload.plan && !old.classList.contains('jw-paid') && old.querySelector('#jw-order-email') && document.body.contains(old)) {
+      lastPlanTrigger = null;
+      try { old.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* 무시 */ }
+      var openEmail = old.querySelector('#jw-order-email');
+      if (openEmail && !String(openEmail.value || '').trim()) {
+        try { openEmail.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
+      }
+      return;
+    }
     if (old && old.parentNode) old.parentNode.removeChild(old);
 
     var html = '' +
       '<div class="jw-eyebrow">신청 · 이메일 한 칸이면 끝</div>' +
       '<h3>' + esc(plan.name || payload.productName || '') + ' · ' + won(payload.price) + ' ' + (plan.regularPrice ? '<s class="jw-was">' + won(plan.regularPrice) + '</s>' : '') + '</h3>' +
       '<p class="jw-order__assure">제작 착수 전 전액 환불 · 입금 확인 후 24시간 내 PDF 발송</p>' +
-      '<p class="jw-order__lead">방금 확인한 사주는 그대로 접수됩니다. 받을 이메일만 넣고 누르면 바로 입금 계좌를 보여드려요.</p>' +
+      '<p class="jw-order__lead">방금 확인한 사주는 그대로 접수됩니다. 아래 <b>받을 이메일</b> 한 칸만 넣고 누르면 입금 계좌가 바로 나와요. 비워 두면 접수되지 않습니다.</p>' +
       '<div class="jw-order__fields">' +
-        '<label class="jw-order__f"><span class="jw-order__flabel">받을 이메일 <em>필수</em></span>' +
-          '<input type="email" id="jw-order-email" autocomplete="email" inputmode="email" placeholder="example@email.com">' +
+        '<label class="jw-order__f" id="jw-order-email-wrap"><span class="jw-order__flabel">받을 이메일 <em>필수 · PDF 받을 주소</em></span>' +
+          '<input type="email" id="jw-order-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-required="true" aria-describedby="jw-order-email-hint" placeholder="example@email.com">' +
+          '<span class="jw-order__hint" id="jw-order-email-hint">여기에 적은 주소로 24시간 안에 PDF를 보내드려요.</span>' +
         '</label>' +
         '<label class="jw-order__f"><span class="jw-order__flabel">입금자명 <em>(선택 · 비우면 이메일 앞자리)</em></span>' +
-          '<input type="text" id="jw-order-name" maxlength="40" autocomplete="name" value="' + esc(payload.customer.name) + '" placeholder="비우면 이메일 앞자리로 자동 입력">' +
+          '<input type="text" id="jw-order-name" maxlength="40" autocomplete="name" enterkeyhint="done" value="' + esc(payload.customer.name) + '" placeholder="비우면 이메일 앞자리로 자동 입력">' +
         '</label>' +
         worryFieldHtml(payload.plan, payload) +
         questionFieldsHtml(payload.plan) +
@@ -804,6 +845,7 @@
     var box = document.createElement('div');
     box.className = 'jw-order';
     box.id = 'jw-order';
+    box.setAttribute('data-plan', payload.plan);
     box.setAttribute('role', 'region');
     box.setAttribute('aria-live', 'polite');
     box.innerHTML = html;
@@ -828,6 +870,25 @@
       });
     }
     document.getElementById('jw-order-submit').addEventListener('click', function () { submitOrder(); });
+    /* 모바일 키보드의 완료(Enter) 키로도 접수 — form 태그가 아니어도 Enter가 먹히게 */
+    box.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      var t = e.target;
+      if (!t || t.tagName !== 'INPUT' || t.type === 'checkbox' || t.id === 'jw-order-hp') return;
+      e.preventDefault();
+      submitOrder();
+    });
+    /* 이메일을 고쳐 넣기 시작하면 빨간 테두리·이전 오류 안내를 지운다 */
+    var emailField = document.getElementById('jw-order-email');
+    if (emailField) {
+      emailField.addEventListener('input', function () {
+        if (EMAIL_RE.test((emailField.value || '').trim())) {
+          setFieldInvalid(emailField, false);
+          var eb = document.getElementById('jw-order-error');
+          if (eb) eb.hidden = true;
+        }
+      });
+    }
     document.getElementById('jw-order-alt').addEventListener('click', function () {
       var emailVal = (document.getElementById('jw-order-email').value || '').trim();
       var nm = (document.getElementById('jw-order-name').value || '').trim() || defaultNameFromEmail(emailVal);
@@ -882,20 +943,32 @@
 
     var problems = [];
     var reasons = [];
+    var firstInvalid = null;
+    var invalidEls = [];
     if (!email) {
       reasons.push('empty_email');
-      problems.push('리포트를 받을 이메일을 정확히 입력해 주세요.');
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      problems.push('받을 이메일이 비어 있어요. 위 "받을 이메일" 칸에 PDF를 받을 주소를 적어 주세요.');
+      firstInvalid = emailEl; invalidEls.push(emailEl);
+    } else if (!EMAIL_RE.test(email)) {
       reasons.push('invalid_email');
-      problems.push('리포트를 받을 이메일을 정확히 입력해 주세요.');
+      problems.push('이메일 주소 형식이 맞지 않아요. 예: name@example.com');
+      firstInvalid = emailEl; invalidEls.push(emailEl);
     }
     if (current.payload) {
       var bd = String((current.payload.customer && current.payload.customer.birthSolar) || '');
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(bd)) { reasons.push('missing_birth'); problems.push('생년월일이 비어 있습니다. 맨 위 무료 맛보기에서 생년월일을 다시 넣어 주세요.'); }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(bd)) {
+        reasons.push('missing_birth');
+        problems.push('생년월일이 비어 있습니다. 맨 위 무료 맛보기에서 생년월일을 다시 넣어 주세요.');
+        if (!firstInvalid) firstInvalid = document.getElementById('jw-solar-date');
+      }
     }
     if (current.payload && current.payload.plan === 'single') {
       current.payload.worry = readWorry();
-      if (!current.payload.worry) { reasons.push('missing_worry'); problems.push('풀어 드릴 고민을 골라 주세요.'); }
+      if (!current.payload.worry) {
+        reasons.push('missing_worry'); problems.push('풀어 드릴 고민을 골라 주세요.');
+        var worryEl = document.getElementById('jw-order-worry');
+        firstInvalid = firstInvalid || worryEl; invalidEls.push(worryEl);
+      }
     }
     if (current.payload && current.payload.plan === 'full') {
       current.payload.question1 = readField('jw-order-q1');
@@ -907,11 +980,20 @@
         product: productCode, value: price,
         extra: orderEventExtra(!!email, !!nameInput, reasons.join(','))
       });
+      clearOrderInvalid();
+      invalidEls.forEach(function (el) { setFieldInvalid(el, true); });
       errBox.innerHTML = '<strong>확인해 주세요.</strong><ul>' +
         problems.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
       errBox.hidden = false;
+      /* 막힌 칸으로 자동 스크롤 + 포커스 — 2026-12-26 04:06 빈 이메일로 3번 막힌 흐름 대응 (2026-12-27) */
+      if (firstInvalid && firstInvalid.offsetParent !== null) {
+        focusField(firstInvalid);
+      } else {
+        try { errBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
+      }
       return;
     }
+    clearOrderInvalid();
     errBox.hidden = true;
 
     var body = gasPayload(nameInput, email);
