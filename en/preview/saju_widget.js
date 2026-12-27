@@ -411,7 +411,7 @@
       priceText: '$19',
       currency: 'USD',
       pages: '12 pages',
-      contents: ['Four pillars, ten gods, hidden stems', 'Day Master portrait', 'Five Elements + 2027 forecast'],
+      contents: ['Four pillars, ten gods, hidden stems', 'Day Master portrait', 'Five Elements + the 2027 timing map'],
       url: GUMROAD_STARTER,
       cta: 'Start with the 12-page chart — $19'
     },
@@ -424,7 +424,7 @@
       priceText: '$29',
       currency: 'USD',
       pages: '40 pages',
-      contents: ['40 pages, fifteen chapters', 'Three 10-Year Luck Cycles, 2026–2030', '2027 with three dated windows'],
+      contents: ['40 pages, fifteen chapters', 'Three 10-Year Luck Cycles, 2026–2030', '2027 month by month, three dates highlighted'],
       url: GUMROAD_FULL,
       cta: 'Open the full reading — $29'
     },
@@ -1228,7 +1228,7 @@
 
     var lockList = [
       ['The month-by-month flow', '████ ███ ████'],
-      ['The months to push in', '████ · ████'],
+      ['Months to push · to hold', '████ · ████'],
       ['Three moves to avoid', '██████ ████'],
       ['Your own question, answered', 'money · love · work · family']
     ].map(function (row) {
@@ -1239,7 +1239,7 @@
 
     return '' +
       '<div class="jw-free">' +
-        '<p class="jw-eyebrow">Free chart · ' + profile.targetYear + ' ' + ganjiPin(profile.targetGanji) + ' · Fire Goat</p>' +
+        '<p class="jw-eyebrow">Free timing chart · ' + profile.targetYear + ' ' + ganjiPin(profile.targetGanji) + ' · Fire Goat</p>' +
         '<div class="jw-free__head">' +
           '<h2 class="jw-free__title">' + (profile.hasName ? escapeHtml(profile.name) + ' — your eight characters' : 'Your eight characters') + '</h2>' +
           '<button type="button" class="jw-again" data-jw-reset>Start over</button>' +
@@ -1277,7 +1277,7 @@
             '<span class="jw-lock__icon" aria-hidden="true">🔒</span>' +
             '<div>' +
               '<h3>' + (profile.hasName ? escapeHtml(profile.name) + '’s ' : 'Your ') + profile.targetYear + ', month by month</h3>' +
-              '<p>Which months to push, which to hold, and what each one is pressing on. Unlocked in the paid reading.</p>' +
+              '<p>A timing calendar for the whole year: the months to push, the months to hold, and what each one meets in your chart. Unlocked in the paid reading.</p>' +
             '</div>' +
           '</div>' +
           '<ul class="jw-lock__list jw-lock__list--redact" aria-hidden="true">' + lockList + '</ul>' +
