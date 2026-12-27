@@ -491,6 +491,20 @@
     };
   }
 
+  function track(name, params) {
+    if (typeof global.janwolTrack !== 'function') return;
+    try { global.janwolTrack(name, params); } catch (e) { /* 무시 */ }
+  }
+
+  /* 특가 남은 자리 — config.js flashSale.remaining 단일 출처(2026-12-27 기준 9자리). 특가가 꺼지면 표시하지 않는다. */
+  function flashSeatsText() {
+    var fs = global.SAJU_CONFIG && global.SAJU_CONFIG.flashSale;
+    if (fs && fs.enabled === false) return '';
+    var remaining = (fs && typeof fs.remaining === 'number') ? fs.remaining : 9;
+    if (remaining <= 0) return '';
+    return ' (선착순 ' + remaining + '자리)';
+  }
+
   function ctaHtml(v, opts) {
     var yr = v.year;
     var fp = fullPlanText();
@@ -684,6 +698,470 @@
       '</section>';
   }
 
+  /* ── ⑤-c 무료 결과 하단 '내 고민 선택' 3종 목차 미리보기 (2026-12-27) ──────────
+     김하늘 님(@kimhaneul84) 비서 초안 — 무료 결과를 본 뒤 '상품 선택'으로 넘어가는 병목
+     (12-26 실측 완료 28 → 선택 5, 17.9%)을 뚫기 위한 고민별 40쪽 목차 미리보기.
+     고민 버튼은 [data-jw-concern], 열린 패널의 상품 버튼은 기존 [data-jw-plan] 그대로라
+     인라인 주문 폼·select_product 추적과 자동으로 연결된다. */
+  var CONCERNS = [
+    {
+      id: 'career', tab: '직장·부서이동·이직', mainLabel: '직장·이직 흐름 40쪽 전체 보기',
+      hook: [
+        '지금 자리에서 버텨야 할지, 옮겨야 할지 고민되시죠?',
+        '같은 시기라도 사람마다 힘이 실리는 달과 쉬어야 할 달은 다릅니다.',
+        '내 8글자 기준으로 2027년 움직임의 결을 먼저 정리해 보세요.'
+      ],
+      toc: [
+        '2027년 커리어 흐름: 상반기·하반기 변화와 선택 구간',
+        '직장 운용 전략: 부서이동·이직·승진 시 유리한 태도와 준비 포인트',
+        '월별 타이밍 달력: 속도를 낼 달과 무리하지 않을 달 정리'
+      ]
+    },
+    {
+      id: 'money', tab: '재물·돈 흐름', mainLabel: '재물·돈 흐름 40쪽 전체 보기',
+      hook: [
+        '열심히 모으는데 왜 자꾸 예상치 못한 지출이 생길까요?',
+        '2027년에는 돈을 불리는 시기와 새는 구멍을 막아야 할 시기를 나눠 봐야 합니다.',
+        '어려운 한자 없이 내 돈의 흐름만 쉽게 풀어 드려요.'
+      ],
+      toc: [
+        '내 재물 성향: 돈이 들어오고 머무는 방식 분석',
+        '2027년 수입·지출 포인트: 큰 계약·투자·지출 전 체크할 흐름',
+        '월별 재물 달력: 아껴야 할 달과 집중할 달 한눈에 정리'
+      ]
+    },
+    {
+      id: 'love', tab: '관계·연애', mainLabel: '관계·연애 흐름 40쪽 전체 보기',
+      hook: [
+        '가까운 사람과 자꾸 타이밍이 어긋나거나, 새 인연이 궁금하신가요?',
+        '2027년 관계의 온도는 내가 먼저 에너지를 쓰는 방식에 따라 달라집니다.',
+        '내 8글자가 편안하게 맞는 관계의 방향을 정리해 보세요.'
+      ],
+      toc: [
+        '내 관계 성향: 마음이 편해지는 소통 방식과 반복되는 패턴',
+        '2027년 인연·관계 흐름: 새 인연, 유지할 관계, 거리 둘 관계 정리',
+        '월별 관계 달력: 대화가 잘 풀리는 달과 말조심할 달 체크'
+      ]
+    }
+  ];
+
+  function concernHtml(v, opts) {
+    var fp = fullPlanText();
+    var sp = (global.JanwolPreview && global.JanwolPreview.PLANS && global.JanwolPreview.PLANS.signal) || {};
+    var sigPrice = sp.priceText || '2,900원';
+    var seats = flashSeatsText();
+    var tabs = CONCERNS.map(function (c) {
+      return '<button type="button" class="jw-rn-concern__tab" data-jw-concern="' + esc(c.id) + '" aria-expanded="false" aria-controls="jw-concern-panel-' + esc(c.id) + '">' + esc(c.tab) + '</button>';
+    }).join('');
+    var panels = CONCERNS.map(function (c) {
+      return '<div class="jw-rn-concern__panel" id="jw-concern-panel-' + esc(c.id) + '" data-concern-panel="' + esc(c.id) + '" role="region" aria-label="' + esc(c.tab) + ' 40쪽 목차 미리보기" hidden>' +
+        '<p class="jw-rn-concern__hook">' + c.hook.map(function (line) { return '<span>' + esc(line) + '</span>'; }).join('') + '</p>' +
+        '<div class="jw-rn-concern__toc">' +
+          '<p class="jw-rn-concern__toclabel">40쪽 목차 요약</p>' +
+          '<ol>' + c.toc.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+        '</div>' +
+        '<button type="button" class="jw-rn-concern__main" data-jw-plan="full" data-concern-main="' + esc(c.id) + '">' + esc(c.mainLabel + ' · ' + fp.price + seats) + '</button>' +
+        '<button type="button" class="jw-rn-concern__sub" data-jw-plan="signal" data-concern-sub="' + esc(c.id) + '">먼저 핵심 2쪽 요약만 보기 · ' + esc(sigPrice) + '</button>' +
+      '</div>';
+    }).join('');
+    return '' +
+      '<section class="jw-rn-concern" id="jw-rn-concern" aria-labelledby="jw-rn-concern-title">' +
+        '<div class="jw-rn-concern__head">' +
+          '<span class="jw-rn-eyebrow">40쪽 리포트 · 내 고민별 목차</span>' +
+          '<h3 id="jw-rn-concern-title">내 고민 선택</h3>' +
+          '<p class="jw-rn-concern__lead">내 고민을 누르면 40쪽 리포트에서 어떤 내용이 담기는지 바로 미리 볼 수 있어요.</p>' +
+        '</div>' +
+        '<div class="jw-rn-concern__tabs" role="group" aria-label="내 고민 선택">' + tabs + '</div>' +
+        '<div class="jw-rn-concern__panels">' + panels + '</div>' +
+      '</section>';
+  }
+
+  function wireConcern(el) {
+    var tabs = el.querySelectorAll('[data-jw-concern]');
+    var panels = el.querySelectorAll('[data-concern-panel]');
+    function closeAll() {
+      var i;
+      for (i = 0; i < tabs.length; i++) { tabs[i].setAttribute('aria-expanded', 'false'); tabs[i].classList.remove('is-active'); }
+      for (i = 0; i < panels.length; i++) panels[i].hidden = true;
+    }
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () {
+        var id = this.getAttribute('data-jw-concern');
+        var wasOpen = this.getAttribute('aria-expanded') === 'true';
+        closeAll();
+        if (wasOpen) return; /* 같은 고민을 다시 누르면 접는다 */
+        this.setAttribute('aria-expanded', 'true');
+        this.classList.add('is-active');
+        for (var k = 0; k < panels.length; k++) {
+          if (panels[k].getAttribute('data-concern-panel') === id) panels[k].hidden = false;
+        }
+        track('select_concern', { extra: 'concern=' + id });
+      });
+    }
+  }
+
+  /* ── ⑤-d 공유용 '한 장 결과 카드' 1080×1350 (2026-12-27) ────────────────
+     무료 맛보기 완료 화면에서 실제 계산값(일간·오행 별칭 · 올해의 한 줄 키워드 ·
+     힘을 쓸 달 · 조심할 달)만으로 4:5 카드 PNG를 만든다. 고정 예시값·생년월일·이름 없음. */
+  var CARD_W = 1080, CARD_H = 1350, CARD_FILE = 'janwol-2027-card.png';
+  var CARD_FONT_DISPLAY = '"Song Myung","Gowun Batang","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Batang,"바탕",serif';
+  var CARD_FONT_BODY = '"Gowun Batang","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Batang,"바탕",serif';
+  var DAYMASTER_ALIAS = {
+    '갑': '뿌리 깊은 큰 나무형', '을': '유연한 넝쿨·화초형',
+    '병': '환하게 트인 태양형', '정': '고요히 빛나는 달빛형',
+    '무': '묵묵한 큰 산형', '기': '너그러운 밭흙형',
+    '경': '잘 벼린 쇠·칼형', '신': '정갈한 보석형',
+    '임': '깊은 바다·강형', '계': '고요한 이슬·시냇물형'
+  };
+  /* 2027 정미년 — 일지와 未의 관계(카피 풀 year_2027_relation.branch_relation_code)별 한 줄 키워드 */
+  var REL_KEYWORD = {
+    chung: '서두르기보다 판을 정리할 때 힘이 붙는 해',
+    hyung: '미뤄 둔 매듭을 정리할 때 길이 열리는 해',
+    pa: '약속과 조건을 글로 남길 때 지켜지는 해',
+    hae: '가까운 사이일수록 거리 조절이 힘이 되는 해',
+    liuhe: '사람과 인연을 통해 문이 열리는 해',
+    banhe: '혼자보다 함께할 때 힘이 붙는 해',
+    fanghe: '같은 결의 사람과 속도를 맞추면 편한 해',
+    same: '같은 자리에서 한 번 더 다지는 해'
+  };
+  /* 일지와 부딪힘·합이 없을 때 — 정미(丁) 천간 십성 묶음별 키워드 */
+  var SIPSIN_KEYWORD = {
+    '비겁': '내 힘으로 밀고 나가되 과열을 피할 때 빛나는 해',
+    '식상': '재주와 표현이 밝게 드러나는 해',
+    '재성': '들어오는 돈을 잘 지켜야 남는 해',
+    '관성': '자리와 이름이 갖춰지는 만큼 책임이 커지는 해',
+    '인성': '기댈 곳이 생기고 배움과 준비가 힘이 되는 해'
+  };
+
+  function cardKeyword(v, lk) {
+    var pool = getPool(null);
+    var rel = (lk && lk.iljuKey && pool && pool.ilju && pool.ilju[lk.iljuKey]) ? pool.ilju[lk.iljuKey].year_2027_relation : null;
+    if (rel) {
+      var codes = String(rel.branch_relation_code || '').split('+');
+      var order = ['chung', 'hyung', 'pa', 'hae', 'liuhe', 'banhe', 'fanghe', 'same'];
+      for (var i = 0; i < order.length; i++) {
+        if (codes.indexOf(order[i]) >= 0 && REL_KEYWORD[order[i]]) return REL_KEYWORD[order[i]];
+      }
+      if (rel.stem_sipsin_group && SIPSIN_KEYWORD[rel.stem_sipsin_group]) return SIPSIN_KEYWORD[rel.stem_sipsin_group];
+    }
+    /* 카피 풀이가 없으면 정미년 천간 丁(index 3)을 일간 기준 십성으로 직접 계산 */
+    var stem = (v.ilju && v.ilju.stem) || '';
+    var idx = STEMS_KO.indexOf(stem);
+    if (idx >= 0 && global.JanwolPreview && typeof global.JanwolPreview.sipsinOf === 'function') {
+      var grp = SIPSIN_CAT[global.JanwolPreview.sipsinOf(idx, 3)];
+      if (grp && SIPSIN_KEYWORD[grp]) return SIPSIN_KEYWORD[grp];
+    }
+    return '한 해의 흐름을 차분히 정리할 때 힘이 붙는 해';
+  }
+
+  function monthCardText(mo) {
+    if (!mo) return { big: '—', sub: '' };
+    var big = mo.startMonth ? (mo.startMonth + '월') : (mo.labelText || '—');
+    var range = monthRangeText(mo);
+    var ganji = mo.label ? mo.label + '월' : '';
+    return { big: big, sub: [range, ganji].filter(Boolean).join(' · ') };
+  }
+
+  function shareCardData(profile) {
+    var v = view(profile);
+    var lk = lookup(profile);
+    var stem = (v.ilju && v.ilju.stem) || '';
+    var el = (v.ilju && v.ilju.stemElement) || '';
+    var alias = DAYMASTER_ALIAS[stem] || '내 사주 그대로의 결';
+    var aliasSub = [];
+    if (stem) aliasSub.push('일간 ' + stem + (el ? ' ' + (EL_HANJA[el] || el) : ''));
+    if (v.strength) aliasSub.push(v.strength);
+    var t = v.target || {};
+    var go = monthCardText(t.go);
+    var ca = monthCardText(t.caution);
+    var gl = (v.targetGanji && v.targetGanji.label) || '정미';
+    return {
+      year: v.year,
+      ganji: gl,
+      eyebrow: v.year + ' ' + gl + '년 · 내 사주 요약',
+      alias: alias,
+      aliasSub: aliasSub.join(' · '),
+      keywordLabel: '올해의 한 줄',
+      keyword: cardKeyword(v, lk),
+      goLabel: '힘을 쓸 달', goMonth: go.big, goSub: go.sub,
+      cautionLabel: '조심할 달', cautionMonth: ca.big, cautionSub: ca.sub,
+      foot1: '같은 띠라도 8글자에 따라 계절은 달라요.',
+      foot2: '무료 8글자 확인 · janwol.pages.dev'
+    };
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawSpaced(ctx, text, x, y, spacing, align) {
+    var chars = String(text == null ? '' : text).split('');
+    var total = 0, i;
+    for (i = 0; i < chars.length; i++) total += ctx.measureText(chars[i]).width + spacing;
+    total -= spacing;
+    var cx = align === 'center' ? x - total / 2 : (align === 'right' ? x - total : x);
+    var prevAlign = ctx.textAlign;
+    ctx.textAlign = 'left';
+    for (i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], cx, y);
+      cx += ctx.measureText(chars[i]).width + spacing;
+    }
+    ctx.textAlign = prevAlign;
+    return total;
+  }
+
+  function wrapCardText(ctx, text, maxWidth) {
+    var lines = [], cur = '';
+    var chars = String(text || '').split('');
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (cur && ctx.measureText(cur + ch).width > maxWidth) {
+        var sp = cur.lastIndexOf(' ');
+        if (sp > 0 && cur.length - sp <= 6) {
+          lines.push(cur.slice(0, sp));
+          cur = cur.slice(sp + 1) + ch;
+        } else {
+          lines.push(cur);
+          cur = ch === ' ' ? '' : ch;
+        }
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawShareCard(canvas, profile) {
+    if (!canvas || !canvas.getContext) return null;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width || CARD_W, H = canvas.height || CARD_H;
+    var d = shareCardData(profile || {});
+    var cx = W / 2;
+
+    /* 배경 — 잔월 밤하늘 톤 */
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#121726');
+    bg.addColorStop(0.55, '#0d1120');
+    bg.addColorStop(1, '#080a10');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 보름달 글로우 + 달 */
+    var glow = ctx.createRadialGradient(900, 170, 0, 900, 170, 420);
+    glow.addColorStop(0, 'rgba(232, 214, 160, 0.30)');
+    glow.addColorStop(0.45, 'rgba(232, 214, 160, 0.08)');
+    glow.addColorStop(1, 'rgba(232, 214, 160, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    ctx.beginPath();
+    ctx.arc(900, 168, 58, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(244, 233, 200, 0.95)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(900, 168, 78, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(244, 233, 200, 0.22)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    /* 작은 별 — 고정 좌표 */
+    var stars = [[150, 330], [250, 118], [420, 92], [610, 138], [700, 88], [960, 330], [110, 520], [985, 520], [180, 880], [930, 930], [130, 1080], [960, 1120]];
+    ctx.fillStyle = 'rgba(232, 222, 190, 0.35)';
+    for (var si = 0; si < stars.length; si++) {
+      ctx.beginPath();
+      ctx.arc(stars[si][0], stars[si][1], si % 3 === 0 ? 2.4 : 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* 테두리 */
+    roundRectPath(ctx, 46, 46, W - 92, H - 92, 30);
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.42)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    /* 상단 — 브랜드 · 제목 */
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = '400 26px ' + CARD_FONT_BODY;
+    ctx.fillStyle = '#C8B77C';
+    drawSpaced(ctx, 'JANWOL', 110, 138, 8, 'left');
+    ctx.font = '400 42px ' + CARD_FONT_DISPLAY;
+    ctx.fillStyle = '#F7F3E8';
+    ctx.textAlign = 'left';
+    ctx.fillText(d.eyebrow, 110, 206);
+
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.32)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(110, 262); ctx.lineTo(W - 110, 262); ctx.stroke();
+
+    /* 일간·오행 별칭 */
+    ctx.textAlign = 'center';
+    ctx.font = '400 28px ' + CARD_FONT_BODY;
+    ctx.fillStyle = '#C8B77C';
+    drawSpaced(ctx, '일간 · 오행 별칭', cx, 344, 5, 'center');
+    var aliasSize = 86;
+    ctx.font = '400 ' + aliasSize + 'px ' + CARD_FONT_DISPLAY;
+    while (aliasSize > 48 && ctx.measureText(d.alias).width > 840) {
+      aliasSize -= 4;
+      ctx.font = '400 ' + aliasSize + 'px ' + CARD_FONT_DISPLAY;
+    }
+    ctx.fillStyle = '#F7F3E8';
+    ctx.fillText(d.alias, cx, 452);
+    ctx.font = '400 32px ' + CARD_FONT_BODY;
+    ctx.fillStyle = '#9AA1AC';
+    ctx.fillText(d.aliasSub, cx, 518);
+
+    ctx.beginPath(); ctx.moveTo(110, 590); ctx.lineTo(W - 110, 590); ctx.stroke();
+
+    /* 올해의 한 줄 */
+    ctx.font = '400 28px ' + CARD_FONT_BODY;
+    ctx.fillStyle = '#C8B77C';
+    drawSpaced(ctx, d.keywordLabel, cx, 664, 5, 'center');
+    var kwSize = 58, kwLines = [], kwAttempt;
+    for (kwAttempt = 0; kwAttempt < 6; kwAttempt++) {
+      ctx.font = '400 ' + kwSize + 'px ' + CARD_FONT_DISPLAY;
+      kwLines = wrapCardText(ctx, '“' + d.keyword + '”', 860);
+      if (kwLines.length <= 2) break;
+      kwSize -= 5;
+    }
+    ctx.fillStyle = '#F7F3E8';
+    var lineH = Math.round(kwSize * 1.38);
+    var baseY = 750;
+    for (var li = 0; li < kwLines.length; li++) ctx.fillText(kwLines[li], cx, baseY + li * lineH);
+    var div3 = baseY + (kwLines.length - 1) * lineH + 84;
+
+    ctx.beginPath(); ctx.moveTo(110, div3); ctx.lineTo(W - 110, div3); ctx.stroke();
+
+    /* 힘을 쓸 달 · 조심할 달 */
+    var colL = 305, colR = 775;
+    ctx.font = '400 30px ' + CARD_FONT_BODY;
+    ctx.fillStyle = '#C8B77C';
+    drawSpaced(ctx, d.goLabel, colL, div3 + 54, 4, 'center');
+    ctx.fillStyle = '#E0A28C';
+    drawSpaced(ctx, d.cautionLabel, colR, div3 + 54, 4, 'center');
+    ctx.font = '400 96px ' + CARD_FONT_DISPLAY;
+    ctx.fillStyle = '#F7F3E8';
+    ctx.fillText(d.goMonth, colL, div3 + 160);
+    ctx.fillStyle = '#F0C3AC';
+    ctx.fillText(d.cautionMonth, colR, div3 + 160);
+    ctx.font = '400 25px ' + CARD_FONT_BODY;
+    ctx.fillStyle = '#9AA1AC';
+    if (d.goSub) ctx.fillText(d.goSub, colL, div3 + 208);
+    if (d.cautionSub) ctx.fillText(d.cautionSub, colR, div3 + 208);
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
+    ctx.beginPath(); ctx.moveTo(cx, div3 + 26); ctx.lineTo(cx, div3 + 216); ctx.stroke();
+
+    /* 하단 문구 */
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.2)';
+    ctx.beginPath(); ctx.moveTo(110, 1188); ctx.lineTo(W - 110, 1188); ctx.stroke();
+    ctx.font = '400 30px ' + CARD_FONT_BODY;
+    ctx.fillStyle = '#9AA1AC';
+    ctx.fillText(d.foot1, cx, 1234);
+    ctx.fillStyle = '#D8C88E';
+    ctx.font = '400 31px ' + CARD_FONT_BODY;
+    ctx.fillText(d.foot2, cx, 1282);
+    return d;
+  }
+
+  function shareCardHtml(v) {
+    return '' +
+      '<section class="jw-rn-sharecard" id="jw-rn-sharecard" aria-labelledby="jw-rn-sharecard-title">' +
+        '<div class="jw-rn-sharecard__head">' +
+          '<span class="jw-rn-eyebrow">공유용 · 한 장 결과 카드</span>' +
+          '<h3 id="jw-rn-sharecard-title">내 2027 카드 한 장으로 저장·공유</h3>' +
+          '<p>지금 계산한 내 일간·올해의 한 줄·힘을 쓸 달·조심할 달이 그대로 담긴 4:5 카드예요. 생년월일과 이름은 들어가지 않습니다.</p>' +
+        '</div>' +
+        '<figure class="jw-rn-sharecard__preview">' +
+          '<canvas id="jw-share-card-canvas" width="' + CARD_W + '" height="' + CARD_H + '" role="img" aria-label="2027 정미년 내 사주 요약 카드 미리보기"></canvas>' +
+        '</figure>' +
+        '<div class="jw-rn-sharecard__actions">' +
+          '<button type="button" class="jw-rn-sharecard__btn jw-rn-sharecard__btn--save" id="jw-card-save" data-jw-card="save">내 2027 카드 이미지 저장</button>' +
+          '<button type="button" class="jw-rn-sharecard__btn jw-rn-sharecard__btn--share" id="jw-card-share" data-jw-card="share" hidden>내 2027 카드 공유하기</button>' +
+        '</div>' +
+        '<p class="jw-rn-sharecard__note">같은 띠라도 8글자에 따라 계절은 달라요. · 무료 8글자 확인 janwol.pages.dev</p>' +
+      '</section>';
+  }
+
+  function canWebShareFiles() {
+    try {
+      if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') return false;
+      if (typeof navigator.canShare !== 'function') return true;
+      var f = new File(['x'], CARD_FILE, { type: 'image/png' });
+      return !!navigator.canShare({ files: [f] });
+    } catch (e) { return false; }
+  }
+
+  function shareCardBlob(cv) {
+    return new Promise(function (resolve) {
+      if (!cv) { resolve(null); return; }
+      try {
+        if (cv.toBlob) cv.toBlob(function (b) { resolve(b || null); }, 'image/png');
+        else resolve(null);
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function saveShareCard(profile) {
+    track('share_card_click', { extra: 'mode=save' });
+    var cv = (typeof document !== 'undefined') ? document.getElementById('jw-share-card-canvas') : null;
+    if (!cv) return;
+    drawShareCard(cv, profile);
+    shareCardBlob(cv).then(function (blob) {
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = CARD_FILE;
+      a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) { /* 무시 */ } }, 4000);
+    });
+  }
+
+  function shareShareCard(profile) {
+    track('share_card_click', { extra: 'mode=share' });
+    var cv = (typeof document !== 'undefined') ? document.getElementById('jw-share-card-canvas') : null;
+    if (!cv) return;
+    drawShareCard(cv, profile);
+    shareCardBlob(cv).then(function (blob) {
+      if (!blob || typeof navigator === 'undefined' || typeof navigator.share !== 'function') return;
+      var payload = {
+        title: '2027 정미년 · 내 사주 요약',
+        text: '같은 띠라도 8글자에 따라 계절은 달라요. 무료 8글자 확인 → https://janwol.pages.dev/preview/'
+      };
+      try { payload.files = [new File([blob], CARD_FILE, { type: 'image/png' })]; } catch (e) { /* files 미지원 브라우저 */ }
+      try {
+        var p = navigator.share(payload);
+        if (p && p.catch) p.catch(function () { /* 사용자가 공유 취소 */ });
+      } catch (e) { /* 무시 */ }
+    });
+  }
+
+  function wireShareCard(el, profile) {
+    var cv = el.querySelector('#jw-share-card-canvas');
+    if (!cv) return;
+    drawShareCard(cv, profile);
+    try {
+      if (typeof document !== 'undefined' && document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () { if (document.body && document.body.contains(cv)) drawShareCard(cv, profile); });
+      }
+    } catch (e) { /* 무시 */ }
+    var shareBtn = el.querySelector('[data-jw-card="share"]');
+    if (shareBtn) shareBtn.hidden = !canWebShareFiles();
+    var saveBtn = el.querySelector('[data-jw-card="save"]');
+    if (saveBtn) saveBtn.addEventListener('click', function () { saveShareCard(profile); });
+    if (shareBtn) shareBtn.addEventListener('click', function () { shareShareCard(profile); });
+  }
+
   /* ── 조립 ─────────────────────────────────────────────────────── */
   function render(profile, opts) {
     opts = opts || {};
@@ -695,16 +1173,20 @@
       balanceHtml(v) +
       gistHtml(v, lk) +
       cautionHtml(v) +
+      shareCardHtml(v) +
       vaultHtml(v, opts) +
       sampleHtml(v) +
       ctaHtml(v, opts) +
       pathsHtml(v, opts) +
+      concernHtml(v, opts) +
       '</div>';
   }
 
   function mount(el, profile, opts) {
     if (!el) return null;
     el.innerHTML = render(profile, opts);
+    wireConcern(el);
+    wireShareCard(el, profile);
     return el;
   }
 
@@ -718,7 +1200,12 @@
     render: render,
     mount: mount,
     cautionHtml: cautionHtml,
-    pathsHtml: pathsHtml
+    pathsHtml: pathsHtml,
+    concernHtml: concernHtml,
+    shareCardHtml: shareCardHtml,
+    shareCardData: shareCardData,
+    drawShareCard: drawShareCard,
+    CARD_SIZE: { width: CARD_W, height: CARD_H, file: CARD_FILE }
   };
 })(typeof window !== 'undefined' ? window : this);
 

@@ -472,7 +472,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=12">
+<link rel="stylesheet" href="./renewal.css?v=13">
 </head>
 <body>
 <div class="jw-page">
@@ -584,11 +584,11 @@
   </footer>
 </div>
 
-<script src="../config.js?v=20261226a"></script>
+<script src="../config.js?v=20261227a"></script>
 <script src="../tracking.js"></script>
 <script src="./saju_widget.js?v=11"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=12"></script>
+<script src="./renewal.js?v=13"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -852,13 +852,15 @@
     /* 누른 자리 바로 아래에 붙인다 (리뉴얼 v1.1.0 레이아웃) —
        · 1순위 2,900원 시그널 카드(#jw-cta-signal) → 카드 바로 밑
        · '상황에 맞게 더 깊이 보는 2가지 길'(#jw-rn-more)의 2,900/9,900 버튼 → 2가지 길 섹션 바로 밑
+       · '내 고민 선택' 3종 목차 미리보기(#jw-rn-concern)의 버튼 → 목차 섹션 바로 밑 (2026-12-27)
        · 하단 고정 CTA → 1순위 시그널 카드 밑 */
     var trigger = lastPlanTrigger;
     lastPlanTrigger = null;
+    var concernSec = trigger && trigger.closest ? trigger.closest('#jw-rn-concern') : null;
     var fromMore = trigger && trigger.closest && trigger.closest('#jw-rn-more');
     var ctaCard = resultBox.querySelector('#jw-cta-signal');
     var moreSec = resultBox.querySelector('#jw-rn-more');
-    var anchor = (fromMore && moreSec) ? moreSec : (ctaCard || moreSec || resultBox.lastElementChild);
+    var anchor = (concernSec && resultBox.contains(concernSec)) ? concernSec : ((fromMore && moreSec) ? moreSec : (ctaCard || moreSec || resultBox.lastElementChild));
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
     var worrySel = document.getElementById('jw-order-worry');

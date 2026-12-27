@@ -14,7 +14,8 @@ window.SAJU_CONFIG = {
   flashSale: {
     enabled: true,
     label: "선착순 10명 한정 특가",
-    limit: 10
+    limit: 10,
+    remaining: 9 // 2026-12-27 기준 B(40쪽 9,900) 1건 판매 → 9자리 남음 — /preview/ 고민별 목차 버튼 문구에 사용, 판매 시 갱신
   },
   products: {
     C: {
