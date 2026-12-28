@@ -6,6 +6,7 @@
 
 - [잔월 홈](https://janwol.pages.dev/): 2027 신년운세 · 40쪽 정통사주 리포트 소개와 신청
 - [무료 8글자 맛보기](https://janwol.pages.dev/preview/): 생년월일만 넣으면 사주 8글자와 2027 정미년 가장 조심할 달을 브라우저에서 바로 계산 (무료, 회원가입 없음)
+- [2027 궁합 · 커플 타이밍 리포트](https://janwol.pages.dev/couple/): 두 사람의 생년월일로 오행 보완·대화 포인트와 2027 정미년 12개 절기월 커플 타이밍 캘린더 — 무료 일간 궁합 맛보기 + A4 15쪽 PDF (오픈 선착순 10쌍 14,900원, 정가 19,900원)
 - [2027 정미년 10천간 일간별 신년운세](https://janwol.pages.dev/guide/): 열 가지 일간(갑목~계수)별 2027년 흐름 가이드 허브
 - [English — Korean Saju 2027 Timing Calendar](https://janwol.pages.dev/en/): English 40-page report
 - [English free chart](https://janwol.pages.dev/en/preview/): Free 2027 timing chart
