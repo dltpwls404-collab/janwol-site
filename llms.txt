@@ -10,6 +10,8 @@
 - [2027 정미년 10천간 일간별 신년운세](https://janwol.pages.dev/guide/): 열 가지 일간(갑목~계수)별 2027년 흐름 가이드 허브
 - [English — Korean Saju 2027 Timing Calendar](https://janwol.pages.dev/en/): English 40-page report
 - [English free chart](https://janwol.pages.dev/en/preview/): Free 2027 timing chart
+- [日本語版 — 残月 JANWOL /ja/](https://janwol.pages.dev/ja/): 2027年 丁未年 韓国式四柱推命タイミングカレンダー（日本語）— 無料おみくじ・40ページPDF
+- [日本語 無料四柱推命おみくじ](https://janwol.pages.dev/ja/preview/): 生年月日から日干・五行・2027年の12節気月を無料計算（登録不要）
 - [개인정보 처리방침](https://janwol.pages.dev/privacy/)
 
 ## 2027 정미년(丁未) 일간별 가이드
