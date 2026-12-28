@@ -1229,15 +1229,27 @@
     });
     widget.addEventListener('janwol:preview', function () {
       var cta = document.getElementById('jw-cta-signal');
+      var ctaBtn = document.getElementById('jw-cta-signal-btn');
       if (!cta || !('IntersectionObserver' in window)) return;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          track('cta_view', { product: 'signal', value: 2900 });
+          track('cta_view', { product: 'signal', value: 2900 }); /* 섹션 상단 노출 (기존과 동일 정의 유지) */
           io.unobserve(en.target);
         });
       }, { threshold: 0.45 });
       io.observe(cta);
+      /* 2026-12-28 CRO: 섹션 노출(cta_view)과 버튼 도달(cta_button_view)을 분리 계측 — 버튼까지 실제로 스크롤됐는지 */
+      if (ctaBtn) {
+        var ioBtn = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            track('cta_button_view', { product: 'signal', value: 2900 });
+            ioBtn.unobserve(en.target);
+          });
+        }, { threshold: 0.45 });
+        ioBtn.observe(ctaBtn);
+      }
     });
   })();
 

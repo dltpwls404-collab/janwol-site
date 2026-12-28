@@ -620,7 +620,7 @@
         '</ul>' +
         '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">내 ' + esc(yr) + ' 타이밍 카드 열기 · 2,900원</button>' +
         '<p class="jw-rn-cta__helper">생년월일만으로 바로 확인 · 태어난 시간 몰라도 됩니다</p>' +
-        '<p class="jw-rn-cta__upsell">40쪽 종합 PDF가 필요하면 업그레이드 — 정가 <s>' + esc(fp.regular) + '</s> <b>' + esc(fp.label) + ' ' + esc(fp.price) + '</b></p>' +
+        '<p class="jw-rn-cta__upsell">40쪽 종합 PDF가 필요하면 업그레이드 — 정가 <s>' + esc(fp.regular) + '</s> <b>' + esc(fp.label) + ' ' + esc(fp.price) + '</b>' + esc(flashSeatsText()) + ' · 1/5까지</p>' +
         '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(' + esc(bankName) + (holder ? ' · 예금주 ' + esc(holder) : '') + ')가 바로</b> 뜹니다 · <b>입금 확인 후 평균 24시간</b> 내 이메일로 PDF 발송</p>' +
         '<p class="jw-rn-cta__note">이메일 한 칸이면 끝 · 카드 결제 없이 계좌이체로 접수' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
@@ -629,7 +629,7 @@
 
   /* ── ⑤-b 실제 리포트 미리보기 — 2026-12-24 추가 / 같은 날 예시문·오행 비방 3개 보강 ───
      2026-12-25: 렌더 순서를 vault → sample → cta(2,900원) → paths 로 옮겼다(오행 비방 3선·잠긴 목차 대비를
-     결제 버튼 바로 위로). sample 안부 순서는 예시문 → 한눈에 보기 발췌 → 샘플 PDF 링크 → 잠긴 목차(흐림 대비)
+     결제 버튼 바로 위로). 2026-12-28 CRO: cta(2,900원)를 caution 바로 뒤(vault·sample 앞)로 이동 — 무료 공개 직후 1차 CTA 우선. sample 안부 순서는 예시문 → 한눈에 보기 발췌 → 샘플 PDF 링크 → 잠긴 목차(흐림 대비)
      → 오행 비방 3선(45개 중 3개만 미리 공개) 이고, 마지막 블록 바로 아래에 CTA 가 이어지게 끝낸다.
      상세페이지(/)의 실제 발췌 컷(zoom-summary.jpg)과 샘플 3쪽 PDF, 그리고 40쪽 목차 실측값만 사용.
      예시 풀이 문장 1덩어리 = 잔월 40쪽 실제 산출 샘플(work/saju-pdf/samples/saju-sample-v2/report.pdf
@@ -664,6 +664,7 @@
           '<figcaption>실제 40쪽 리포트 ′한눈에 보기′ 발췌 · 예시 사주입니다</figcaption>' +
         '</figure>' +
         '<a class="jw-rn-sample__link" href="../sample/janwol-sample-3p.pdf" target="_blank" rel="noopener" data-jw-sample="1">샘플 3쪽 PDF 직접 보기 →</a>' +
+        '<p class="jw-rn-sample__back">샘플을 다 보셨다면 — <b>2,900원 시그널 카드</b>엔 내 사주로 계산한 버전이 들어있어요.</p>' +
         '<div class="jw-rn-sample__toc jw-rn-sample__toc--locked" aria-label="40쪽 리포트 실제 목차 일부 — 잠긴 목차">' +
           '<p class="jw-rn-sample__toc-head"><span class="jw-rn-sample__lock" aria-hidden="true">' + LOCK_SVG + '</span>40쪽 종합(정가 ' + esc(fp.regular) + ' → ' + esc(fp.label) + ' ' + esc(fp.price) + ') 실제 목차 중</p>' +
           '<ul>' +
@@ -761,7 +762,9 @@
           '<p class="jw-rn-path__meta">' + esc(pc.meta) + '</p>' +
           '<ul class="jw-rn-path__list">' + list + '</ul>' +
           '<div class="jw-rn-path__actions">' +
-            '<button type="button" class="jw-rn-path__btn" data-jw-plan="' + esc(pc.id) + '">' + esc(price + '으로 신청하기') + '</button>' +
+            '<button type="button" class="jw-rn-path__btn" data-jw-plan="' + esc(pc.id) + '">' +
+              (pc.id === 'signal' ? '내 2027 타이밍 카드 열기 · ' + esc(price) : esc(price) + '으로 40쪽 종합 신청하기') +
+            '</button>' +
             '<a class="jw-rn-path__link" href="' + esc(detailHref) + '">상세 비교 보기</a>' +
           '</div>' +
         '</article>';
@@ -1287,10 +1290,10 @@
       balanceHtml(v) +
       gistHtml(v, lk) +
       cautionHtml(v) +
+      ctaHtml(v, opts) + /* 2026-12-28 CRO: 1차 CTA를 vault·sample보다 앞으로 — 무료 공개 직후 결정한 사람이 바로 누르게 */
       shareCardHtml(v) +
       vaultHtml(v, opts) +
       sampleHtml(v) +
-      ctaHtml(v, opts) +
       pathsHtml(v, opts) +
       concernHtml(v, opts) +
       '</div>';
