@@ -729,7 +729,7 @@ main > section + section { border-top: 1px solid rgba(230, 225, 216, 0.06); }
 .jw-plan {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 12px 14px; border-radius: 11px; background: var(--panel-solid); border: 1px solid var(--line);
-  color: var(--ink); width: 100%; text-align: left; font-family: inherit; font-size: 13px; cursor: default;
+  color: var(--ink); width: 100%; text-align: left; font-family: inherit; font-size: 13px; cursor: pointer; text-decoration: none;
 }
 .jw-plan--full { background: linear-gradient(180deg, rgba(200, 164, 92, 0.16), rgba(200, 164, 92, 0.06)); border-color: var(--line-strong); }
 .jw-plan__name { line-height: 1.5; font-weight: 600; }

@@ -618,11 +618,11 @@
           '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
           '<li><b>절입 시각(KASI) 기준 만세력</b> · 합·충·형 점수 근거 2쪽</li>' +
         '</ul>' +
-        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">내 ' + esc(yr) + ' 타이밍 카드 열기 · 2,900원</button>' +
+        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">치고 나갈 달·피할 행동 3줄, 2,900원으로 보기</button>' +
         '<p class="jw-rn-cta__helper">생년월일만으로 바로 확인 · 태어난 시간 몰라도 됩니다</p>' +
         '<p class="jw-rn-cta__upsell">40쪽 종합 PDF가 필요하면 업그레이드 — 정가 <s>' + esc(fp.regular) + '</s> <b>' + esc(fp.label) + ' ' + esc(fp.price) + '</b>' + esc(flashSeatsText()) + ' · 1/5까지</p>' +
         '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(' + esc(bankName) + (holder ? ' · 예금주 ' + esc(holder) : '') + ')가 바로</b> 뜹니다 · <b>입금 확인 후 평균 24시간</b> 내 이메일로 PDF 발송</p>' +
-        '<p class="jw-rn-cta__note">이메일 한 칸이면 끝 · 카드 결제 없이 계좌이체로 접수' +
+        '<p class="jw-rn-cta__note">입금 계좌 바로 보여드려요 · 착수 전 100% 환불' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
       '</section>';
   }

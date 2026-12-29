@@ -598,7 +598,7 @@
 <script src="../tracking.js"></script>
 <script src="./saju_widget.js?v=12"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=15"></script>
+<script src="./renewal.js?v=16"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -815,7 +815,7 @@
     if (!resultBox) return;
     var plan = PLANS[payload.plan] || {};
     var kakaoUrl = (cfg.contact && cfg.contact.kakaoUrl) || '';
-    var cta = '동의하고 ' + won(payload.price) + ' 주문 접수';
+    var cta = '동의하고 ' + won(payload.price) + ' 신청 — 입금 계좌 바로 보여드려요';
     var old = resultBox.querySelector('#jw-order');
     /* 같은 상품 폼이 이미 열려 있으면 지우고 다시 그리지 않는다 — 다시 누를 때 입력해 둔 이메일·이름이 날아가던 문제(2026-12-27) */
     if (old && old.parentNode && old.getAttribute('data-plan') === payload.plan && !old.classList.contains('jw-paid') && old.querySelector('#jw-order-email') && document.body.contains(old)) {
