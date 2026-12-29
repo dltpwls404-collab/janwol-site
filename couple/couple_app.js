@@ -98,31 +98,36 @@
     return s ? s : fallback;
   }
 
+  /* 관계 한 줄 — 라벨(nA·nB)만 바꿔 끼우면 그대로 재사용한다(공유카드 비식별 라벨용). */
+  function relationLine(nA, nB, a, b, rel) {
+    var A = nA + '(' + a.stem + a.elHanja + ')';
+    var B = nB + '(' + b.stem + b.elHanja + ')';
+    if (rel.kind === 'same') {
+      return '두 일간이 같은 ' + EL_KO[a.el] + '(' + EL_HANJA[a.el] + ') — 닮은 결이라 통하는 게 많고, 고집도 같이 커지기 쉬운 비화 관계입니다.';
+    } else if (rel.kind === 'a_generates_b') {
+      return A + '가 ' + B + '를 낳는 상생 — ' + nA + '가 먼저 건네고 ' + nB + '가 받아 키우는 결입니다.';
+    } else if (rel.kind === 'b_generates_a') {
+      return B + '가 ' + A + '를 낳는 상생 — ' + nB + '가 먼저 건네고 ' + nA + '가 받아 키우는 결입니다.';
+    } else if (rel.kind === 'a_controls_b') {
+      return A + '가 ' + B + '를 누르는 상극 — ' + nA + '는 속도를, ' + nB + '는 자기 페이스를 지키면 편해집니다.';
+    }
+    return B + '가 ' + A + '를 누르는 상극 — ' + nB + '는 속도를, ' + nA + '는 자기 페이스를 지키면 편해집니다.';
+  }
+
   function buildFreeSummary(a, b, rawA, rawB) {
     var nA = shortLabel(rawA, 'A');
     var nB = shortLabel(rawB, 'B');
     var rel = relationOf(a.el, b.el);
     var tgA = tenGod(a.stemIdx, b.stemIdx); // A가 본 B
     var tgB = tenGod(b.stemIdx, a.stemIdx); // B가 본 A
-    var A = nA + '(' + a.stem + a.elHanja + ')';
-    var B = nB + '(' + b.stem + b.elHanja + ')';
-    var line;
-    if (rel.kind === 'same') {
-      line = '두 일간이 같은 ' + EL_KO[a.el] + '(' + EL_HANJA[a.el] + ') — 닮은 결이라 통하는 게 많고, 고집도 같이 커지기 쉬운 비화 관계입니다.';
-    } else if (rel.kind === 'a_generates_b') {
-      line = A + '가 ' + B + '를 낳는 상생 — ' + nA + '가 먼저 건네고 ' + nB + '가 받아 키우는 결입니다.';
-    } else if (rel.kind === 'b_generates_a') {
-      line = B + '가 ' + A + '를 낳는 상생 — ' + nB + '가 먼저 건네고 ' + nA + '가 받아 키우는 결입니다.';
-    } else if (rel.kind === 'a_controls_b') {
-      line = A + '가 ' + B + '를 누르는 상극 — ' + nA + '는 속도를, ' + nB + '는 자기 페이스를 지키면 편해집니다.';
-    } else {
-      line = B + '가 ' + A + '를 누르는 상극 — ' + nB + '는 속도를, ' + nA + '는 자기 페이스를 지키면 편해집니다.';
-    }
+    var line = relationLine(nA, nB, a, b, rel);
     return {
       a: a, b: b, rel: rel, tgA: tgA, tgB: tgB,
       nameA: nA, nameB: nB,
       badge: rel.label, relHanja: rel.hanja, mark: rel.mark,
       line: line,
+      /* 2026-12-30: 공유카드 PNG(공개 저장·재공유)에는 두 표시 이름을 박지 않는다 — A·B 라벨 전용 문장. */
+      lineAB: relationLine('A', 'B', a, b, rel),
       detail: 'A가 본 B: ' + tgA.hanja + '(' + tgA.ko + ') · B가 본 A: ' + tgB.hanja + '(' + tgB.ko + ') · 일주 ' + a.label + ' ↔ ' + b.label,
       detailShort: 'A가 본 B ' + tgA.hanja + ' · B가 본 A ' + tgB.hanja
     };
@@ -314,8 +319,8 @@
     ctx.font = '900 44px ' + SERIF;
     ctx.fillText('2027 정미년 · 우리 둘의 일간', 540, 246);
 
-    // 두 사람 이름
-    var nameText = info.nameA + ' · ' + info.nameB;
+    // 두 사람 라벨 — 2026-12-30: 공유카드 PNG는 저장·재공유되는 이미지라 실명을 박지 않고 A · B 비식별 라벨만 쓴다(결과 화면은 표시 이름 유지).
+    var nameText = 'A 님 · B 님';
     fitFont(ctx, nameText, '700', 60, 34, SERIF, 760);
     ctx.fillStyle = '#fbf8f1';
     ctx.fillText(nameText, 540, 344);
@@ -323,10 +328,10 @@
     // A / B 일간
     var colL = 306, colR = 774, stemY = 566;
     ctx.font = '500 28px ' + SANS; ctx.fillStyle = '#a9a091';
-    fitFont(ctx, info.nameA, '500', 28, 18, SANS, 300);
-    ctx.fillText(info.nameA, colL, 424);
+    fitFont(ctx, 'A 님', '500', 28, 18, SANS, 300);
+    ctx.fillText('A 님', colL, 424);
     ctx.font = '500 28px ' + SANS;
-    ctx.fillText(info.nameB, colR, 424);
+    ctx.fillText('B 님', colR, 424);
 
     ctx.font = '900 164px ' + SERIF;
     ctx.fillStyle = '#e6c169';
@@ -362,14 +367,15 @@
     ctx.fillStyle = '#f0d183';
     ctx.fillText(badgeText, 540, 787);
 
-    // 한 줄 요약 (최대 3줄)
+    // 한 줄 요약 (최대 3줄) — 공유카드는 A·B 라벨 문장(lineAB)만 쓴다
+    var summaryLine = info.lineAB || info.line;
     var fontPx = 38, lh = 56, lines;
     ctx.font = '600 ' + fontPx + 'px ' + SERIF;
-    lines = wrapChars(ctx, info.line, 840);
+    lines = wrapChars(ctx, summaryLine, 840);
     if (lines.length > 3) {
       fontPx = 33; lh = 49;
       ctx.font = '600 ' + fontPx + 'px ' + SERIF;
-      lines = wrapChars(ctx, info.line, 860);
+      lines = wrapChars(ctx, summaryLine, 860);
     }
     var lineY = 886;
     ctx.fillStyle = '#f4efe4';
@@ -403,15 +409,11 @@
       : '전통 명리 참고 자료 · 두 사람의 선택을 대신하지 않습니다', 540, 1270);
   }
 
-  function sanitizeFile(s) {
-    return String(s || 'card').replace(/[^\w가-힣\-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'card';
-  }
-
   function downloadShareCard() {
     var cv = document.getElementById('share-canvas');
     if (!cv) return;
-    var info = state.lastInfo;
-    var fname = 'janwol_couple_' + sanitizeFile(info ? (info.nameA + '_' + info.nameB) : 'card') + '.png';
+    /* 2026-12-30: 파일명에 두 사람 표시 이름을 넣지 않는다 — 고정 파일명. */
+    var fname = 'janwol_couple_2027.png';
     function clickData(url) {
       var a = document.createElement('a');
       a.href = url; a.download = fname; a.rel = 'noopener';

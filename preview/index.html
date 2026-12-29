@@ -1246,7 +1246,8 @@
       if (ctaBtn) {
         var ioBtn = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
-            if (!en.isIntersecting) return;
+            /* 2026-12-30: threshold 0.45 — 교차비가 45% 미만인 경계 접촉(첫 관측 부분 노출)은 발화하지 않는다. */
+            if (!en.isIntersecting || en.intersectionRatio < 0.45) return;
             track('cta_button_view', { product: 'signal', value: 2900 });
             ioBtn.unobserve(en.target);
           });
