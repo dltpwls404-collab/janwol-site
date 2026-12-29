@@ -10,6 +10,13 @@
 (function () {
   'use strict';
 
+  /* 2026-12-30 CRO 감사: /couple/ 는 tracking.js 의 page_view 1건만 남았다(tracking.js 의 wirePreview 는 PAGE==='preview' 전용).
+     무료 궁합 → 신청 섹션 → 접수까지 어디서 멈추는지 funnel_events 에 남기도록 /preview/ 와 같은 이름으로 직접 호출한다. */
+  function jwTrack(ev, params) {
+    try { if (typeof window.janwolTrack === 'function') window.janwolTrack(ev, params); } catch (e) { /* 무시 */ }
+  }
+  var JW_VALUE = 14900;
+
   var CFG = window.COUPLE_CONFIG = {
     endpoint: 'https://script.google.com/macros/s/AKfycbyMPO2xngpmCvzGWOB_8JFs_B7k_7j-0Fbrg5oD1i1QVRxI4JqdDKJgkRq4qB5MSXp8yQ/exec',
     endpointType: 'gas',
@@ -440,6 +447,7 @@
 
   function handleFreeSubmit(e) {
     if (e) e.preventDefault();
+    jwTrack('preview_start', { extra: 'couple_free' });
     var aDateEl = document.getElementById('free-a-date');
     var bDateEl = document.getElementById('free-b-date');
     var aNameEl = document.getElementById('free-a-name');
@@ -458,6 +466,7 @@
         sum.hidden = false;
       }
       focusEl(errA ? aDateEl : bDateEl);
+      jwTrack('validation_error', { extra: 'couple_free' });
       return;
     }
     if (sum) { sum.hidden = true; sum.textContent = ''; }
@@ -489,6 +498,7 @@
     if (ensureFonts && ensureFonts().then) ensureFonts().then(draw, draw); else draw();
 
     scrollToEl(result, 'start');
+    jwTrack('preview_complete', { extra: 'couple_free' });
   }
 
   /* ------------------------------------------------------------------ *
@@ -601,10 +611,12 @@
     var box = document.getElementById('order-result');
     if (!box) return;
     var amount = typeof res.amount === 'number' ? res.amount : CFG.price;
+    /* 2026-12-30: 입금 안내 금액이 "14900원"(콤마 없음)으로 찍혔다 — 다른 금액 표기(toLocaleString)와 맞춘다 */
+    var amountText = Number(amount).toLocaleString('ko-KR');
     box.innerHTML =
       '<p class="or-flag" style="background:rgba(226,188,96,.12);border-color:rgba(226,188,96,.5);color:#f0d183">접수 완료 · 입금 대기</p>' +
       '<h3>신청이 접수되었습니다</h3>' +
-      '<p>아래 계좌로 <b>' + escapeHtml(String(amount)) + '원</b>을 입금해 주세요. 입금자명은 신청서의 입금자명(' + escapeHtml(o.depositor) + ')과 같게 해 주세요.</p>' +
+      '<p>아래 계좌로 <b>' + escapeHtml(amountText) + '원</b>을 입금해 주세요. 입금자명은 신청서의 입금자명(' + escapeHtml(o.depositor) + ')과 같게 해 주세요.</p>' +
       '<div class="or-bank"><b>' + escapeHtml(CFG.bank.bankName) + ' ' + escapeHtml(CFG.bank.accountNumber) + '</b><br>예금주 ' + escapeHtml(CFG.bank.accountHolder) +
       '<br>접수번호 <b>' + escapeHtml(res.order_id || '') + '</b></div>' +
       '<p class="mini-note">입금이 확인되면 24시간 이내에 ' + escapeHtml(o.email) + '로 15쪽 PDF를 보내드립니다.</p>';
@@ -643,6 +655,7 @@
       var first = document.getElementById(errs[0].name) || document.querySelector('[data-error-for="' + errs[0].name + '"]');
       var firstInput = document.getElementById(errs[0].name);
       if (firstInput) focusEl(firstInput); else if (first) scrollToEl(first, 'center');
+      jwTrack('validation_error', { extra: 'couple_order' });
       return;
     }
 
@@ -663,6 +676,7 @@
     var btn = document.getElementById('order-submit');
     var oldText = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
+    jwTrack('submit_order', { product: 'couple', value: JW_VALUE });
     function finish() {
       clearTimeout(timer);
       state.submitting = false;
@@ -685,6 +699,8 @@
       var d = null;
       try { d = JSON.parse(text); } catch (err) { d = null; }
       if (d && d.ok) {
+        jwTrack('submit_order_ok', { product: 'couple', value: JW_VALUE });
+        jwTrack('inline_pay_view', { product: 'couple', value: JW_VALUE });
         renderPaidResult(d, o);
       } else {
         var e = d || {};
@@ -692,10 +708,12 @@
           couple_sold_out: '선착순 10쌍 14,900원 오픈 특가가 마감되었습니다. 곧 정가 19,900원으로 다시 열립니다.',
           flash_sold_out: '선착순 특가가 마감되었습니다.'
         }[e.error] || e.error || '접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        jwTrack('submit_order_failed', { product: 'couple', extra: String(e.error || msg).slice(0, 60) });
         renderOrderFailure(msg);
       }
     }).catch(function () {
       finish();
+      jwTrack('submit_order_failed', { product: 'couple', extra: 'network' });
       renderOrderFailure('전송에 실패했습니다. 네트워크 상태를 확인해 주세요.');
     });
   }
@@ -745,6 +763,13 @@
     ['free-a-date', 'free-b-date'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('change', function () { setFreeError(id === 'free-a-date' ? 'a_date' : 'b_date', ''); });
+    });
+
+    // 2026-12-30: 신청 섹션(#order)으로 가는 링크 클릭 = 상품 선택(select_product) 이벤트
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="#order"]'), function (a) {
+      a.addEventListener('click', function () {
+        jwTrack('select_product', { product: 'couple', value: JW_VALUE, extra: (a.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60) });
+      });
     });
   }
 

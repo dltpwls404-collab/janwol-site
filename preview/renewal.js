@@ -399,7 +399,7 @@
       '<article class="jw-rn-card jw-rn-gist" id="jw-rn-gist" aria-labelledby="jw-rn-gist-title">' +
         '<div class="jw-rn-gist__body">' +
         '<span class="jw-rn-eyebrow">소름 3줄 · 성격·돈 급소</span>' +
-        '<h3 class="jw-rn-title" id="jw-rn-gist-title">' + esc(v.name) + ' 님의 급소 3줄</h3>' +
+        '<h3 class="jw-rn-title" id="jw-rn-gist-title">' + (v.name === '당신' ? '당신' : esc(v.name) + ' 님') + '의 급소 3줄</h3>' +
         '<p class="jw-rn-sub">' + subBits.join(' · ') + '</p>' +
         '<ol class="jw-rn-gist__list">' +
           '<li class="jw-rn-gist__item">' +
@@ -781,7 +781,7 @@
           '<p>' + lead + '</p>' +
         '</div>' +
         '<div class="jw-rn-paths">' + cards + '</div>' +
-        '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>입금 계좌가 바로</b> · 평균 24시간 발송 · 제작 착수 전 100% 환불</p>' +
+        '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>입금 계좌가 바로 뜹니다</b> · 평균 24시간 발송 · 제작 착수 전 100% 환불</p>' +
       '</section>';
   }
 

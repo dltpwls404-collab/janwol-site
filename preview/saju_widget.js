@@ -1253,7 +1253,7 @@
       '<div class="jw-free">' +
         '<p class="jw-eyebrow">무료 맛보기 · ' + profile.targetYear + ' ' + escapeHtml(profile.targetGanji.label) + '년</p>' +
         '<div class="jw-free__head">' +
-          '<h2 class="jw-free__title">' + escapeHtml(profile.name) + ' 님의 사주 여덟 글자</h2>' +
+          '<h2 class="jw-free__title">' + (profile.name === '당신' ? '당신' : escapeHtml(profile.name) + ' 님') + '의 사주 여덟 글자</h2>' +
           '<button type="button" class="jw-again" data-jw-reset>다시 입력</button>' +
         '</div>' +
         '<p class="jw-free__meta" id="jw-solar-note">' +
