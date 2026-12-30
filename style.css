@@ -829,7 +829,44 @@ main h2 { font-size: 23px; margin: 0 0 12px; text-align: center; }
   color: var(--text-faint);
 }
 
+/* =========================================================
+   실제 동의 후기 카드 (#reviews)
+   ========================================================= */
+.review-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 26px 0 0;
+}
+.review-card {
+  margin: 0;
+  padding: 20px 18px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(24, 27, 33, 0.86) 0%, rgba(14, 16, 20, 0.86) 100%);
+  backdrop-filter: blur(3px);
+}
+.review-card .review-label {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+}
+.review-card .review-label span { letter-spacing: 0; color: var(--accent); margin-left: 6px; }
+.review-card .review-quote {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--text);
+  word-break: keep-all;
+}
+.review-card figcaption { font-size: 12.5px; line-height: 1.65; color: var(--text-dim); }
+.review-card figcaption strong { color: var(--text); font-weight: 700; }
+.review-card .review-source { margin: 4px 0 0; font-size: 11px; line-height: 1.7; color: var(--text-faint); }
+
 @media (min-width: 720px) {
+  .review-list { grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .proof-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
 }
 
