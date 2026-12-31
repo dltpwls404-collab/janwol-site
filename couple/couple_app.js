@@ -23,7 +23,7 @@
     price: 14900,
     regularPrice: 19900,
     limit: 10,
-    bank: { bankName: '신한은행', accountNumber: '110-654-274368', accountHolder: '이세진' },
+    bank: { bankName: '신한은행', accountNumber: '110-654-274368', accountHolder: '이@진' },
     formPath: '/couple/'
   };
 
