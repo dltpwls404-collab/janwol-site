@@ -902,18 +902,25 @@
      계산된 조심할 달에서 멈추고 주사 인장이 '쿵' 찍힌다. 기본(CSS만·reduced-motion)은
      가로 스크롤 달력 + 인장이 이미 찍힌 최종 상태로 보인다. scroll.js가 .is-live를 붙이면
      sticky pin 스크롤 모드로 바뀐다. */
-  function calHtml(v) {
+  function calSorted(v) {
     var t = v.target || {};
     var c = t.caution;
     var months = (t.months || []).slice();
-    if (!c || !months.length) return '';
+    if (!c || !months.length) return null;
     months.sort(function (a, b) { return (Number(a.startMonth) || 0) - (Number(b.startMonth) || 0); });
     var ci = -1;
     for (var i = 0; i < months.length; i++) {
       var m = months[i];
       if ((c.label && m.label === c.label && m.startMonth === c.startMonth) || (c.no && m.no === c.no)) { ci = i; break; }
     }
-    if (ci < 0) return '';
+    if (ci < 0) return null;
+    return { months: months, ci: ci, caution: c };
+  }
+
+  function calHtml(v) {
+    var s = calSorted(v);
+    if (!s) return '';
+    var c = s.caution, months = s.months, ci = s.ci;
     var items = months.map(function (m, idx) {
       var isC = idx === ci;
       var ym = String(m.labelText || '').match(/^(\d{4})년/);
@@ -924,6 +931,10 @@
         '<span class="jw-cal__ganji">' + esc(m.label) + '</span>' +
         (isC ? '<span class="jw-cal__tag">조심</span>' : '') +
       '</li>';
+    }).join('');
+    /* 전체 흐름 바 — 열두 달이 다 계산돼 있음을 보여 준다(조심할 달 칸만 주사색) */
+    var flow = months.map(function (m, idx) {
+      return '<i' + (idx === ci ? ' class="is-caution"' : '') + '></i>';
     }).join('');
     return '' +
       '<div class="jw-cal" id="jw-cal" data-caution-index="' + ci + '" data-caution-month="' + esc(c.startMonth) + '" style="--ci:' + ci + '">' +
@@ -936,8 +947,97 @@
               '<span class="jw-cal__stamp" aria-hidden="true">' + sealSvg('조심') + '</span>' +
             '</div>' +
           '</div>' +
+          '<div class="jw-cal__flowrow" aria-hidden="true">' +
+            '<span class="jw-cal__flowlab">' + esc(v.year) + ' 전체 흐름</span>' +
+            '<span class="jw-cal__flow">' + flow + '</span>' +
+            '<span class="jw-cal__flowend">조심 ' + esc(c.startMonth) + '월</span>' +
+          '</div>' +
           '<p class="jw-cal__hint" aria-hidden="true">스크롤하면 달력이 흐르고, 멈추는 달에 도장이 찍힙니다</p>' +
         '</div>' +
+      '</div>';
+  }
+
+  /* ── 12개월 상세 (2026-12-31) — 조심할 달 1개만 선명하게 공개, 나머지 11개월은
+     상세 설명·행동 팁을 블러 + '봉인 · PDF에서 전체 공개' 오버레이로 잠근다.
+     12달 이름·간지·기간은 그대로 보이고, 잠긴 달(또는 2,900원 잠금 해제 버튼)을 누르면
+     [data-jw-plan] → 위젯 selectPlan → 인라인 주문 폼(C) / 종합(B)으로 바로 연결된다. */
+  var CAL_TIP = {
+    good: '미뤄 둔 시작·연락은 이 달에 꺼내기.',
+    caution: '큰 결정·큰 지출은 이 달 뒤로 미루기.',
+    neutral: '평소 속도를 지키고 지출을 한 번 점검.'
+  };
+  function calMonthDetail(mo) {
+    var why = '';
+    if (mo.tone === 'good' && mo.goWhy && mo.goWhy.length) why = mo.goWhy[0].text;
+    else if (mo.careWhy && mo.careWhy.length) why = mo.careWhy[0].text;
+    else if (mo.goWhy && mo.goWhy.length) why = mo.goWhy[0].text;
+    if (!why) why = '겹치는 충·형 없이 흐름이 무난한 달';
+    return { why: why, tip: CAL_TIP[mo.tone] || CAL_TIP.neutral };
+  }
+  function calDetailHtml(v) {
+    var s = calSorted(v);
+    if (!s) return '';
+    var c = s.caution, months = s.months, ci = s.ci;
+    var lockedRows = '';
+    months.forEach(function (m, idx) {
+      if (idx === ci) return;
+      var range = ((m.startText || '') + '–' + (m.endText || '')).replace(/\d{2}년\s*/g, '');
+      var d = calMonthDetail(m);
+      lockedRows += '<li class="jw-caldet__item">' +
+        '<button type="button" class="jw-caldet__row jw-caldet__row--locked" data-jw-plan="signal" data-cal-month="' + esc(m.startMonth) + '" aria-label="' + esc(m.startMonth) + '월 상세 — 봉인됨 · 2,900원 잠금 해제">' +
+          '<span class="jw-caldet__head">' +
+            '<span class="jw-caldet__no">' + esc(m.startMonth) + '월</span>' +
+            '<span class="jw-caldet__ganji">' + esc(m.label) + ' · ' + esc(m.name) + '</span>' +
+            '<span class="jw-caldet__range">' + esc(range) + '</span>' +
+            '<span class="jw-caldet__lock" aria-hidden="true">' + LOCK_SVG + '</span>' +
+          '</span>' +
+          '<span class="jw-caldet__stage" aria-hidden="true">' +
+            '<span class="jw-caldet__blur">' +
+              '<span class="jw-caldet__desc">' + esc(d.why) + '</span>' +
+              '<span class="jw-caldet__tip"><b>행동 팁</b> ' + esc(d.tip) + '</span>' +
+            '</span>' +
+            '<span class="jw-caldet__seal">봉인 · PDF에서 전체 공개</span>' +
+          '</span>' +
+        '</button>' +
+      '</li>';
+    });
+    /* 공개 카드 — 조심 도장이 찍힌 가장 조심할 달 1개 (맨 위에 선명하게) */
+    var openRange = ((c.startText || '') + '–' + (c.endText || '')).replace(/\d{2}년\s*/g, '');
+    var whys = (c.careWhy || []).map(function (w) { return w && w.text; }).filter(Boolean).slice(0, 3);
+    var note = c.note ? String(c.note) : '';
+    var noteHtml = '';
+    if (note) {
+      var nm = note.match(/^(.*?)( — .*)$/);
+      noteHtml = '<span class="jw-caldet__note">' + (nm
+        ? '<strong class="jw-hl jw-hl--warn">' + esc(nm[1]) + '</strong>' + esc(nm[2])
+        : hlCautionInline(note)) + '</span>';
+    }
+    var tip = '큰 계약·이사·보증은 ' + (c.endText ? esc(c.endText) + ' 뒤로, ' : '이 달 뒤로, ') + '급한 연락·감정적인 말은 하루 뒤로.';
+    var openRow = '<li class="jw-caldet__item jw-caldet__item--open">' +
+      '<div class="jw-caldet__row jw-caldet__row--open" data-cal-open="1">' +
+        '<span class="jw-caldet__head">' +
+          '<span class="jw-caldet__no">' + esc(c.startMonth) + '월</span>' +
+          '<span class="jw-caldet__ganji">' + esc(c.label) + ' · ' + esc(c.name) + '</span>' +
+          '<span class="jw-caldet__range">' + esc(openRange) + '</span>' +
+          '<span class="jw-caldet__badge">공개</span>' +
+        '</span>' +
+        '<span class="jw-caldet__body">' +
+          '<span class="jw-caldet__desc">' + whys.map(esc).join(' · ') + '</span>' +
+          noteHtml +
+          '<span class="jw-caldet__tip"><b>행동 팁</b> ' + tip + '</span>' +
+        '</span>' +
+      '</div>' +
+    '</li>';
+    return '' +
+      '<div class="jw-caldet" id="jw-caldet" data-caution-month="' + esc(c.startMonth) + '">' +
+        '<p class="jw-caldet__kicker">열두 달 상세 <span>1달 공개 · 11달 봉인</span></p>' +
+        '<ul class="jw-caldet__list" aria-label="' + esc(v.year) + '년 열두 달 상세 — 조심할 달 1개 공개, 나머지 11개월 봉인">' +
+          openRow +
+          '<li class="jw-caldet__grouplabel" aria-hidden="true">나머지 11개월 — 봉인</li>' +
+          lockedRows +
+        '</ul>' +
+        '<button type="button" class="jw-caldet__unlock" id="jw-cal-unlock" data-jw-plan="signal" data-cal-unlock="btn">2,900원 잠금 해제<span>나머지 11개월 상세 · 피할 행동 3줄 · 2쪽 근거</span></button>' +
+        '<button type="button" class="jw-caldet__more" data-jw-plan="full" data-cal-unlock="full">40쪽 종합에서 12개월 월별 흐름 전체 보기 →</button>' +
       '</div>';
   }
 
@@ -959,13 +1059,6 @@
     var span = (c.startText && c.endText) ? (c.startText + ' ~ ' + c.endText) : '';
     /* 안내 문장 속 경고 어구(충·해·파·형 등)와 앞머리 — 다크 배경 소프트 코랄 */
     var whyHtml = hlCautionInline(why);
-    var noteHtml = '';
-    if (c.note) {
-      var nm = String(c.note).match(/^(.*?)( — .*)$/);
-      noteHtml = '<p class="jw-rn-caution__note">' + (nm
-        ? '<strong class="jw-hl jw-hl--warn">' + esc(nm[1]) + '</strong>' + esc(nm[2])
-        : hlCautionInline(c.note)) + '</p>';
-    }
     return '' +
       '<section class="jw-rn-card jw-rn-caution jw-sec" id="jw-rn-caution" data-chapter="2" aria-labelledby="jw-rn-caution-title">' +
         chHead(2) +
@@ -973,7 +1066,7 @@
         '<p class="jw-rn-caution__month">' + monthHtml + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</p>' +
         '<p class="jw-rn-caution__sub">' + (span ? esc(span) + ' · ' : '') + whyHtml + '</p>' +
         calHtml(v) +
-        noteHtml +
+        calDetailHtml(v) +
       '</section>';
   }
 

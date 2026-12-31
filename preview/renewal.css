@@ -1919,3 +1919,121 @@ body.jw-sheet-open{overflow:hidden}
 .jw-refbox__btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
 .jw-rn-sharecard__invite{margin-top:16px}
 .jw-rn-sharecard__invite .jw-refbox{margin-top:0}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑯ 2026-12-31 (3) — 12개월 상세: 조심할 달 1개 공개 · 나머지 11개월 봉인(블러)
+   ──────────────────────────────────────────────────────────────────────────
+   · 달력 아래에 12달 상세 목록 — 조심할 달 1개만 선명하게 공개(근거·의미·행동 팁)
+   · 나머지 11개월은 설명·행동 팁을 블러 처리 + '봉인 · PDF에서 전체 공개' 오버레이
+   · 12달 이름·간지·기간과 '전체 흐름' 바는 그대로 보인다(내 1년이 다 계산됨)
+   · 잠긴 달 / 2,900원 잠금 해제 버튼 = [data-jw-plan] → 주문 폼 C / 종합 B
+   · 패키지 B 문법 유지: 납작한 색면 + 1px 괘선 · 라운드 0 · 그림자 0 · 그래디언트 0
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 달력 아래 전체 흐름 바 (12칸 — 조심할 달만 주사색) */
+.jw-cal__flowrow{display:flex; align-items:center; gap:8px; margin:4px 0 0; padding:0 2px}
+.jw-cal__flowlab{flex:none; font-family:var(--jw-font-display); font-size:10.5px; letter-spacing:.1em; color:var(--text-faint); line-height:1.4}
+.jw-cal__flow{flex:1 1 auto; display:flex; gap:3px; height:4px; min-width:40px}
+.jw-cal__flow i{flex:1 1 0; height:100%; background:rgba(242,236,223,.16)}
+.jw-cal__flow i.is-caution{background:var(--cinnabar)}
+.jw-cal__flowend{flex:none; font-family:var(--jw-font-display); font-size:10.5px; letter-spacing:.06em; color:#e0694f; line-height:1.4}
+
+/* 12달 상세 목록 */
+.jw-caldet{margin:24px 0 0}
+.jw-caldet__kicker{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 2px; padding:0 0 9px; border-bottom:1px solid var(--rule-2); font-family:var(--jw-font-display); font-weight:400; font-size:13px; letter-spacing:.1em; color:var(--gold); line-height:1.5}
+.jw-caldet__kicker span{font-family:var(--jw-font-body); font-size:11px; letter-spacing:.02em; color:var(--text-faint); white-space:nowrap}
+.jw-caldet__list{list-style:none; margin:0; padding:0; display:grid; gap:0}
+.jw-caldet__item{border-bottom:1px solid var(--rule)}
+.jw-caldet__item--open{border-bottom:0}
+.jw-caldet__grouplabel{list-style:none; padding:12px 0 6px; border-bottom:1px solid var(--rule); font-family:var(--jw-font-display); font-weight:400; font-size:11px; letter-spacing:.12em; color:var(--text-faint); line-height:1.5}
+.jw-caldet__row{display:block; width:100%; margin:0; padding:9px 0; border:0; border-radius:0; background:transparent; color:inherit; font-family:inherit; text-align:left}
+button.jw-caldet__row{cursor:pointer}
+button.jw-caldet__row:hover .jw-caldet__seal{color:var(--gold-2)}
+button.jw-caldet__row:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.jw-caldet__head{display:flex; align-items:baseline; gap:7px; width:100%; min-width:0}
+.jw-caldet__no{flex:none; min-width:30px; font-family:var(--jw-font-display); font-weight:400; font-size:18px; line-height:1.2; color:var(--text); letter-spacing:0; font-variant-numeric:tabular-nums}
+.jw-caldet__ganji{flex:none; font-family:var(--jw-font-body); font-size:11.5px; line-height:1.4; color:var(--text-dim); white-space:nowrap}
+.jw-caldet__range{flex:1 1 auto; min-width:0; font-size:10.5px; line-height:1.4; color:var(--text-faint); letter-spacing:.02em; white-space:nowrap; font-variant-numeric:tabular-nums}
+.jw-caldet__badge{flex:none; padding:1px 6px 2px; background:var(--cinnabar); color:#f7e9e2; font-family:var(--jw-font-display); font-size:10px; letter-spacing:.12em; line-height:1.4}
+.jw-caldet__lock{flex:none; display:inline-grid; place-items:center; color:var(--text-faint); line-height:0}
+.jw-caldet__lock svg{width:11px; height:11px; display:block}
+.jw-caldet__item--open .jw-caldet__no{color:#f3b29e}
+.jw-caldet__item--open .jw-caldet__range{color:#e9c4b6}
+.jw-caldet__body{display:block; margin:8px 0 0; padding:9px 10px 10px; border-left:2px solid var(--cinnabar); background:rgba(178,67,47,.09)}
+.jw-caldet__desc{display:block; font-size:12px; line-height:1.55; color:var(--text-dim)}
+.jw-caldet__note{display:block; margin:5px 0 0; font-size:13.5px; line-height:1.6; color:var(--text)}
+.jw-caldet__note .jw-hl--warn{color:#f0a48c}
+.jw-caldet__tip{display:block; margin:6px 0 0; font-size:12px; line-height:1.55; color:var(--text-dim)}
+.jw-caldet__tip b{color:var(--gold-2); font-weight:700; margin-right:3px}
+.jw-caldet__stage{position:relative; display:block; margin:6px 0 0; padding:7px 9px; background:var(--ink); overflow:hidden}
+.jw-caldet__stage .jw-caldet__desc{font-size:11px; line-height:1.45}
+.jw-caldet__stage .jw-caldet__tip{font-size:11px; line-height:1.45; margin-top:2px}
+.jw-caldet__blur{display:block; filter:blur(5px); opacity:.82; user-select:none; -webkit-user-select:none}
+.jw-caldet__blur .jw-caldet__tip{margin-top:2px; color:var(--text-faint)}
+.jw-caldet__seal{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); max-width:100%; padding:1px 7px; white-space:nowrap; background:rgba(11,12,15,.72); font-family:var(--jw-font-display); font-size:11px; letter-spacing:.08em; line-height:1.5; color:var(--gold); text-align:center}
+.jw-caldet__unlock{display:block; width:100%; margin:14px 0 0; padding:14px 12px; border:0; border-radius:2px; cursor:pointer; background:var(--gold); color:#161208; font-family:var(--jw-font-display); font-weight:400; font-size:16px; line-height:1.35; letter-spacing:.02em; text-align:center}
+.jw-caldet__unlock span{display:block; margin-top:2px; font-family:var(--jw-font-body); font-size:11.5px; letter-spacing:0; line-height:1.4; color:#3a2f14}
+.jw-caldet__unlock:hover{background:var(--gold-2)}
+.jw-caldet__unlock:focus-visible, .jw-caldet__more:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
+.jw-caldet__more{display:block; width:100%; margin:8px 0 0; padding:11px 10px; border:1px solid var(--rule-2); border-radius:2px; cursor:pointer; background:transparent; color:var(--text-dim); font-family:var(--jw-font-body); font-size:12.5px; line-height:1.4}
+.jw-caldet__more:hover{color:var(--text); border-color:var(--gold)}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑰ 2026-12-31 (3) — 유튜브 링크 전용 최상단 퀵 바 (utm_source=youtube | yt)
+   ──────────────────────────────────────────────────────────────────────────
+   · 예시 쇼케이스와 겹치지 않게 body padding-top 을 띠 높이만큼 밀고,
+     챕터 헤더(.jw-chrome)도 띠 아래로 내려 겹침 0
+   · 문구 그대로: "방금 본 내 띠·조심할 달, 생년월일 1칸으로 10초 확인" + [내 사주 바로 보기]
+   ══════════════════════════════════════════════════════════════════════════ */
+.jw-ytbar{position:fixed; left:0; right:0; top:0; z-index:60; display:flex; align-items:center; gap:8px; padding:calc(7px + env(safe-area-inset-top)) 12px 7px; background:var(--ink-2); border-bottom:1px solid var(--gold); box-sizing:border-box}
+.jw-ytbar[hidden]{display:none !important}
+.jw-ytbar__txt{flex:1 1 auto; min-width:0; margin:0; font-family:var(--jw-font-body); font-size:12px; line-height:1.4; color:var(--text); word-break:keep-all; text-wrap:pretty}
+.jw-ytbar__txt b{color:var(--gold-2); font-weight:700}
+.jw-ytbar__btn{flex:none; cursor:pointer; border:0; border-radius:2px; background:var(--gold); color:#161208; font-family:var(--jw-font-display); font-weight:400; font-size:12.5px; line-height:1.3; letter-spacing:.02em; padding:9px 11px; white-space:nowrap}
+.jw-ytbar__btn:hover{background:var(--gold-2)}
+.jw-ytbar__btn:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
+body.jw-ytbar-on{padding-top:calc(clamp(14px,4vw,40px) + var(--ytbar-h, 50px))}
+body.jw-ytbar-on .jw-chrome{top:var(--ytbar-h, 50px)}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑱ 2026-12-31 (3) — 무통장 결제 마찰 제거: 원탭 복사 3종 · 복사됨 토스트 · 1줄 스텝
+   ──────────────────────────────────────────────────────────────────────────
+   · 주문 완료(입금 안내) + 주문 폼의 계좌 안내 영역 공용 (.jw-bank)
+   · ① 금액 확인 → ② 복사 → ③ 이체 → 입금 확인 후 PDF 발송
+   · 토스/카카오페이 송금 링크는 config 에 실제 값이 있을 때만 나타난다(가짜 버튼 0)
+   ══════════════════════════════════════════════════════════════════════════ */
+.jw-bank{margin:0 0 12px}
+.jw-bank--form{margin:12px 0 0; padding:12px 0 0; border-top:1px solid var(--rule)}
+.jw-bank__acct{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 8px; padding:9px 10px; border:1px solid var(--rule-2); background:rgba(242,236,223,.03)}
+.jw-bank__acct span{font-size:11.5px; line-height:1.4; color:var(--text-faint); letter-spacing:.04em}
+.jw-bank__acct b{font-family:var(--jw-font-display); font-weight:400; font-size:15px; line-height:1.3; color:var(--gold-2); letter-spacing:.02em; font-variant-numeric:tabular-nums; white-space:nowrap}
+.jw-bank__amtline{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 8px; font-size:12px; line-height:1.4; color:var(--text-dim)}
+.jw-bank__amtline b{font-family:var(--jw-font-display); font-weight:400; font-size:16px; color:var(--gold); font-variant-numeric:tabular-nums}
+.jw-bank__hintline{margin:0 0 8px; font-size:11.5px; line-height:1.55; color:var(--text-faint)}
+.jw-bank__steps{display:flex; flex-wrap:wrap; align-items:center; gap:3px 5px; margin:0 0 8px; font-size:11.5px; line-height:1.5; color:var(--text-dim); letter-spacing:.01em}
+.jw-bank__steps span{white-space:nowrap}
+.jw-bank__steps span:last-child{color:var(--gold-2)}
+.jw-bank__steps i{font-style:normal; color:var(--text-faint)}
+.jw-bank__btns{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+.jw-bank__copy{display:block; width:100%; cursor:pointer; padding:10px 4px; border:1px solid var(--rule-2); border-radius:2px; background:transparent; color:var(--text); font-family:var(--jw-font-body); font-size:11.5px; line-height:1.35; text-align:center; word-break:keep-all}
+.jw-bank__copy:active{background:rgba(242,236,223,.06)}
+.jw-bank__copy:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.jw-bank__copy:first-child{border-color:var(--gold); background:var(--gold); color:#161208; font-family:var(--jw-font-display)}
+.jw-bank__copy:first-child:active{background:var(--gold-2)}
+.jw-bank__toastline{min-height:17px; margin:4px 0 0; text-align:center; font-size:11.5px; line-height:1.45; color:var(--gold-2)}
+.jw-bank__toast{opacity:0; transition:opacity .15s ease}
+.jw-bank__toast.is-on{opacity:1}
+.jw-bank__sends{display:flex; gap:6px; margin:6px 0 0}
+.jw-bank__send{flex:1 1 0; display:block; padding:10px 8px; border:1px solid var(--gold); border-radius:2px; text-align:center; text-decoration:none; font-family:var(--jw-font-display); font-size:12.5px; line-height:1.35; color:var(--gold-2); background:transparent}
+.jw-bank__send:hover{background:rgba(217,181,110,.1)}
+@media (max-width:360px){
+  .jw-caldet__no{min-width:27px; font-size:17px}
+  .jw-caldet__ganji{font-size:11px}
+  .jw-ytbar__txt{font-size:11.5px}
+  .jw-ytbar__btn{font-size:12px; padding:8px 9px}
+  .jw-bank__copy{font-size:11px; padding:9px 3px}
+  .jw-bank__acct b{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .jw-bank__toast{transition:none !important}
+}

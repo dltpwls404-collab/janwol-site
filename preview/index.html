@@ -488,10 +488,15 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=19">
+<link rel="stylesheet" href="./renewal.css?v=20">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
+<!-- 2026-12-31 (3) — 유튜브 링크(?utm_source=youtube | yt) 전용 최상단 얇은 고정 띠 -->
+<div class="jw-ytbar" id="jw-ytbar" hidden>
+  <p class="jw-ytbar__txt">방금 본 내 띠·조심할 달, <b>생년월일 1칸으로 10초 확인</b></p>
+  <button type="button" class="jw-ytbar__btn" id="jw-ytbar-btn">내 사주 바로 보기</button>
+</div>
 <!-- 패키지 B: 고정 배경 온도 레이어(먹 → 한지 → 쪽빛) + 한지 미세 그레인(전부 CSS·인라인 SVG, 외부 이미지 0) -->
 <div class="jw-bg" aria-hidden="true">
   <div class="jw-bg__layer jw-bg__layer--hanji"></div>
@@ -644,7 +649,7 @@
 <script src="../tracking.js"></script>
 <script src="./saju_widget.js?v=14"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=21"></script>
+<script src="./renewal.js?v=22"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -734,6 +739,82 @@
       document.body.appendChild(ta); ta.select();
       document.execCommand('copy'); document.body.removeChild(ta);
     } catch (e) { /* 무시 */ }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     2026-12-31 (3) — 무통장 결제 마찰 제거: 원탭 복사 3종 · 복사됨 토스트 · 1줄 스텝
+     · 계좌번호 / 입금 금액(초대 할인 적용 실제 금액) / 예금주 포함 한 줄
+     · 토스·카카오페이 송금 링크는 config 에 실제 URL 이 있을 때만 버튼을 노출한다(가짜 금지)
+     ══════════════════════════════════════════════════════════════════════ */
+  function bankName() { return bank.bankName || '신한은행'; }
+  function bankAccountNo() { return bank.accountNumber || ''; }
+  function bankAccountHolder() { return bank.accountHolder || '이세진'; }
+  function bankOneLine() { return bankName() + ' ' + bankAccountNo() + ' 예금주 ' + bankAccountHolder(); }
+  function bankStepsHtml() {
+    return '<p class="jw-bank__steps">' +
+      '<span>① 금액 확인</span><i aria-hidden="true">→</i>' +
+      '<span>② 복사</span><i aria-hidden="true">→</i>' +
+      '<span>③ 이체</span><i aria-hidden="true">→</i>' +
+      '<span>입금 확인 후 PDF 발송</span></p>';
+  }
+  function bankCopyButtonsHtml(where) {
+    return '<div class="jw-bank__btns" role="group" aria-label="입금 정보 원탭 복사">' +
+        '<button type="button" class="jw-bank__copy" id="jw-copy-account" data-bank-copy="account" data-bank-where="' + where + '">계좌번호 복사</button>' +
+        '<button type="button" class="jw-bank__copy" id="jw-copy-amount" data-bank-copy="amount" data-bank-where="' + where + '">입금 금액 복사</button>' +
+        '<button type="button" class="jw-bank__copy" id="jw-copy-line" data-bank-copy="line" data-bank-where="' + where + '">예금주 포함 한 줄 복사</button>' +
+      '</div>' +
+      '<p class="jw-bank__toastline" aria-live="polite"><span class="jw-bank__toast" role="status"></span></p>';
+  }
+  function bankSendLinksHtml() {
+    var toss = bank.tossLink || bank.toss_link || cfg.toss_link || '';
+    var kakao = bank.kakaoPayLink || bank.kakaopay_link || cfg.kakaopay_link || '';
+    if (!toss && !kakao) return '';
+    var out = '';
+    if (toss) out += '<a class="jw-bank__send" href="' + esc(toss) + '" target="_blank" rel="noopener">토스로 송금하기</a>';
+    if (kakao) out += '<a class="jw-bank__send" href="' + esc(kakao) + '" target="_blank" rel="noopener">카카오페이로 송금하기</a>';
+    return '<div class="jw-bank__sends">' + out + '</div>';
+  }
+  function copyBank(text, onDone) {
+    if (!text) return;
+    function done() { if (onDone) onDone(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(text); done(); });
+    } else { legacyCopy(text); done(); }
+  }
+  function wireBankCopy(root, amountFn, ctx) {
+    if (!root) return;
+    var toast = root.querySelector('.jw-bank__toast');
+    var timer = null;
+    function showToast() {
+      if (!toast) return;
+      toast.textContent = '복사됨';
+      toast.classList.add('is-on');
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('is-on'); }, 1800);
+    }
+    var btns = root.querySelectorAll('[data-bank-copy]');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          var kind = b.getAttribute('data-bank-copy');
+          var text = kind === 'account' ? bankAccountNo() : (kind === 'amount' ? won(amountFn ? amountFn() : 0) : bankOneLine());
+          copyBank(text, showToast);
+          var prod = (ctx && ctx.product) || '';
+          var val = (ctx && ctx.value) || '';
+          track('bank_copy_click', { product: prod, value: val, extra: 'kind=' + kind + ' where=' + ((ctx && ctx.where) || 'paid') });
+          if (kind === 'account') track('copy_account', { product: prod, value: val });
+        });
+      })(btns[i]);
+    }
+  }
+  /* 주문 폼에서 지금 적용된 입금 금액(추천인 코드 할인 반영) */
+  function orderFormAmount() {
+    var box = document.getElementById('jw-order');
+    if (!box) return 0;
+    var planId = box.getAttribute('data-plan') || '';
+    var base = (PLANS[planId] && PLANS[planId].price) || 0;
+    if (!base) return 0;
+    return Math.max(0, base - readRefState().discount);
   }
 
   /* ══════════════════════════════════════════════════════════════════════
@@ -850,6 +931,9 @@
       if (discEl) { discEl.textContent = ''; discEl.hidden = true; }
       if (btn) btn.textContent = '동의하고 ' + won(base) + ' 신청 — 입금 계좌 바로 보여드려요';
     }
+    /* 무통장 계좌 안내 영역의 '입금 금액' 표시도 할인 반영 금액으로 즉시 갱신 */
+    var amtEls = box.querySelectorAll('[data-jw-bank-amount]');
+    for (var ai = 0; ai < amtEls.length; ai++) amtEls[ai].textContent = won(pay);
   }
 
   /* 내 초대 링크 상자 — 입금 안내 화면과 공유카드 섹션에서 함께 쓴다 */
@@ -1242,6 +1326,15 @@
       '<div class="jw-error" id="jw-order-error" role="alert" hidden></div>' +
       '<button type="button" class="jw-order__submit" id="jw-order-submit">' + esc(cta) + '</button>' +
       '<p class="jw-order__consent">누르면 <a href="/privacy/" target="_blank" rel="noopener">개인정보 수집·이용</a>과 <a href="../#apply" target="_blank" rel="noopener">환불 안내</a>에 동의한 것으로 봅니다.</p>' +
+      /* 2026-12-31 (3) 무통장 결제 마찰 제거 — 주문 폼 계좌 안내 · 원탭 복사 3종 · 1줄 스텝 */
+      '<div class="jw-bank jw-bank--form" id="jw-bank-form" data-jw-bank="form">' +
+        '<p class="jw-bank__acct"><span>' + esc(bankName()) + ' · 예금주 ' + esc(bankAccountHolder()) + '</span><b>' + esc(bankAccountNo()) + '</b></p>' +
+        '<p class="jw-bank__amtline"><span>입금 금액 <em style="font-style:normal">(추천인 코드 할인 반영)</em></span><b data-jw-bank-amount>' + won(Math.max(0, (PLANS[payload.plan] && PLANS[payload.plan].price || payload.price || 0) - (refPrefill ? REF_DISCOUNT : 0))) + '</b></p>' +
+        '<p class="jw-bank__hintline">신청하면 이 계좌로 입금 안내가 바로 나와요. 미리 복사해 둘 수 있어요.</p>' +
+        bankStepsHtml() +
+        bankCopyButtonsHtml('form') +
+        bankSendLinksHtml() +
+      '</div>' +
       '<button type="button" class="jw-order__alt" id="jw-order-alt">웹샵 신청서에서 직접 확인하기</button>' +
       (kakaoUrl ? '<p class="jw-order__note">이메일 넣기가 번거로우시면 <a href="' + esc(kakaoUrl) + '" target="_blank" rel="noopener">카톡으로 10초 신청</a>하셔도 됩니다.</p>' : '');
 
@@ -1267,6 +1360,8 @@
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
     if (isEx) wireExampleOrderFields(box);
+    /* 무통장 계좌 안내 — 원탭 복사 3종(금액은 추천인 할인 반영 실제 금액) */
+    wireBankCopy(box.querySelector('#jw-bank-form'), orderFormAmount, { product: (PRODUCT_OF[payload.plan] || ''), value: payload.price, where: 'form' });
 
     /* 친구 초대 추천인 코드 — 입력/삭제 즉시 1,000원 할인과 결제 예정 금액을 갱신 */
     var refInput = box.querySelector('#jw-order-ref');
@@ -1627,9 +1722,14 @@
         '</div>';
     }
     html += '<div class="jw-paid__acct">' +
-      '<span class="jw-paid__acct-bank">' + esc(bank.bankName || '신한은행') + ' · 예금주 ' + esc(bank.accountHolder || '이세진') + '</span>' +
-      '<b>' + esc(bank.accountNumber || '') + '</b>' +
-      '<button type="button" class="jw-copy jw-copy--big" id="jw-copy-account">계좌번호 복사</button>' +
+      '<span class="jw-paid__acct-bank">' + esc(bankName()) + ' · 예금주 ' + esc(bankAccountHolder()) + '</span>' +
+      '<b>' + esc(bankAccountNo()) + '</b>' +
+      '</div>' +
+      /* 2026-12-31 (3) 무통장 결제 마찰 제거 — 원탭 복사 3종(입금 금액 = 초대 할인 적용 실제 금액) */
+      '<div class="jw-bank" id="jw-bank-paid" data-jw-bank="paid">' +
+        bankStepsHtml() +
+        bankCopyButtonsHtml('paid') +
+        bankSendLinksHtml() +
       '</div>' +
       '<p class="jw-paid__copyfail">복사가 안 되면 위 계좌번호를 길게 눌러 그대로 선택할 수 있어요.</p>';
     html += '<p class="jw-paid__eta">입금 후 평균 24시간 내 이메일로 PDF 발송</p>';
@@ -1674,13 +1774,7 @@
         track('copy_order_id', { product: body.product, value: amount });
       });
     }
-    var copyBtn = document.getElementById('jw-copy-account');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        copyText(bank.accountNumber || '', copyBtn);
-        track('copy_account', { product: body.product, value: amount });
-      });
-    }
+    wireBankCopy(document.getElementById('jw-bank-paid'), function () { return amount; }, { product: body.product, value: amount, where: 'paid' });
     var again = document.getElementById('jw-order-again');
     if (again) {
       again.addEventListener('click', function () {
@@ -1714,6 +1808,25 @@
     });
     widget.addEventListener('janwol:selectPlan', function () {
       ladder.hidden = true;
+    });
+  })();
+
+  /* 2026-12-31 (3) — 12개월 상세 잠금 해제(잠긴 달 · 2,900원 잠금 해제 · 40쪽 종합) 보조 계측.
+     기존 이벤트(select_product · inline_order_open)는 그대로 발화하고 이 이벤트만 추가한다. */
+  (function () {
+    var widget = document.getElementById('janwol-preview');
+    if (!widget) return;
+    widget.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('#jw-caldet [data-jw-plan]') : null;
+      if (!el) return;
+      var plan = el.getAttribute('data-jw-plan') || 'signal';
+      var where = el.getAttribute('data-cal-unlock') || 'row';
+      var month = el.getAttribute('data-cal-month') || '';
+      track('calendar_unlock_click', {
+        product: plan,
+        value: plan === 'full' ? 9900 : 2900,
+        extra: 'where=' + where + (month ? ' month=' + month : '')
+      });
     });
   })();
 
@@ -1918,6 +2031,34 @@
     document.body.classList.remove('jw-example');
     var box = document.getElementById('jw-result');
     if (box) { box.classList.remove('jw-result--example'); box.removeAttribute('data-example'); }
+    syncYtBar();
+  }
+
+  /* ── 2026-12-31 (3) 유튜브 링크 전용 최상단 얇은 고정 띠 ─────────────
+     utm_source 가 youtube | yt 이면 표시(문구·버튼 그대로). 누르면 생년월일 바텀 시트 즉시 오픈.
+     실제 결과가 나오면(leaveExample) 내린다 — 예시 쇼케이스와 겹치지 않게 body padding-top 을 띠 높이만큼 민다. */
+  var ytQuickBar = (function () {
+    function okYt(v) { v = String(v || '').toLowerCase(); return v === 'youtube' || v === 'yt'; }
+    var src = '';
+    try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch (e) { src = ''; }
+    if (!okYt(src)) {
+      try {
+        var m = JSON.parse(sessionStorage.getItem('saju_meta') || 'null');
+        if (m && okYt(m.utm_source)) src = m.utm_source;
+      } catch (e) { /* 무시 */ }
+    }
+    return okYt(src) ? String(src).toLowerCase() : '';
+  })();
+  function syncYtBar() {
+    var bar = document.getElementById('jw-ytbar');
+    if (!bar) return;
+    var show = !!ytQuickBar && exampleMode;
+    bar.hidden = !show;
+    document.body.classList.toggle('jw-ytbar-on', show);
+    if (show) {
+      var h = Math.round(bar.getBoundingClientRect().height) || 50;
+      document.documentElement.style.setProperty('--ytbar-h', h + 'px');
+    }
   }
 
   function sheetEl() { return document.getElementById('jw-sheet'); }
@@ -1980,6 +2121,7 @@
     });
     fillInviteBoxes(box);
     try { widget.dispatchEvent(new CustomEvent('janwol:showcase', { detail: res.profile, bubbles: true })); } catch (e) { /* 무시 */ }
+    syncYtBar();
     return true;
   }
 
@@ -1988,6 +2130,10 @@
     if (!widget) return;
     var entryBtn = document.getElementById('jw-entry-calc');
     if (entryBtn) entryBtn.addEventListener('click', function () { track('entry_calc_click'); openSheet(); });
+    /* 유튜브 퀵 바 — [내 사주 바로 보기] → 생년월일 바텀 시트 즉시 오픈 */
+    var ytBtn = document.getElementById('jw-ytbar-btn');
+    if (ytBtn) ytBtn.addEventListener('click', function () { track('yt_quick_bar_click'); openSheet(); });
+    window.addEventListener('resize', function () { syncYtBar(); }, { passive: true });
     var closeBtn = document.getElementById('jw-sheet-close');
     if (closeBtn) closeBtn.addEventListener('click', function () { closeSheet(); });
     var sheet = sheetEl();
@@ -2006,7 +2152,7 @@
       renderExampleShowcase();
       openSheet();
     });
-    function boot() { renderExampleShowcase(); }
+    function boot() { renderExampleShowcase(); syncYtBar(); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
   })();
