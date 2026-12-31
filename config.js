@@ -55,7 +55,7 @@ window.SAJU_CONFIG = {
     // '카카오페이로 송금하기' 버튼이 그대로 나타난다. 비어 있으면 버튼 없이 계좌 안내만.
     // 토스 앱 → 송금 → 링크 만들기, 카카오페이 → 송금 → 링크 복사 로 만든 URL을 붙여넣으면 된다.
     tossLink: "",
-    kakaoPayLink: ""
+    kakaoPayLink: "https://qr.kakaopay.com/281006011000030970672038"
   },
 
   // 40쪽 미리보기 — 화면은 web/index.html 의 확대 컷 카드(zoom-*.jpg)를 쓴다.
