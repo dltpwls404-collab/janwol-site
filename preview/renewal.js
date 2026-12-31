@@ -1482,6 +1482,7 @@
           '<button type="button" class="jw-rn-sharecard__btn jw-rn-sharecard__btn--share" id="jw-card-share" data-jw-card="share" hidden>내 2027 카드 공유하기</button>' +
         '</div>' +
         '<p class="jw-rn-sharecard__note">같은 띠라도 8글자에 따라 계절은 달라요. · 무료 8글자 확인 janwol.pages.dev</p>' +
+        '<div class="jw-rn-sharecard__invite" data-jw-ref-invite></div>' +
       '</section>';
   }
 

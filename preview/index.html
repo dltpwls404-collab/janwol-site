@@ -488,7 +488,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=18">
+<link rel="stylesheet" href="./renewal.css?v=19">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
@@ -644,7 +644,7 @@
 <script src="../tracking.js"></script>
 <script src="./saju_widget.js?v=14"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=20"></script>
+<script src="./renewal.js?v=21"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -679,6 +679,7 @@
         ctaId: 'jw-cta-signal',
         kakaoUrl: (cfg.contact && cfg.contact.kakaoUrl) || ''
       });
+      fillInviteBoxes(root);
       closeSheet();
       /* 제출 직후 — 모달을 닫고 본인 급소 3줄 상단으로 부드럽게 */
       setTimeout(function () {
@@ -733,6 +734,177 @@
       document.body.appendChild(ta); ta.select();
       document.execCommand('copy'); document.body.removeChild(ta);
     } catch (e) { /* 무시 */ }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     2026-12-31 — 친구 초대 양쪽 1,000원 할인 (한국 /preview/ 전용)
+     ──────────────────────────────────────────────────────────────────────
+     · 내 초대코드: 이 기기 localStorage(janwol:refOwn)에 JW-XXXX 로 1회 생성·보관
+       (영문 대문자+숫자 4~6자, 헷갈리는 O/0/I/1 제외)
+     · ?ref=JW-XXXX 로 들어오면 주문 폼의 '추천인 코드' 칸 자동 입력 +
+       결제 예정 금액 1,000원 할인 (2,900→1,900 / 9,900→8,900)
+     · 자기 추천(본인 코드)·형식 오류는 차단. 입금 확인된 친구 초대 1건당
+       다음 주문에 쓸 1,000원 할인권(다른 할인과 중복 불가)
+     · GAS payload 에 ref_code · own_ref_code · discount_krw 를 추가하고
+       note 에 [초대할인 -1,000원 / ref:JW-XXXX] 를 남긴다(시트 스키마 변경 0)
+     ══════════════════════════════════════════════════════════════════════ */
+  var REF_RE = /^JW-[A-HJ-NP-Z2-9]{4,6}$/;
+  var REF_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var REF_DISCOUNT = 1000;
+  var REF_OWN_KEY = 'janwol:refOwn';
+  var REF_INCOMING_KEY = 'janwol:refIncoming';
+  var REF_LINK_BASE = 'https://janwol.pages.dev/preview/?ref=';
+  var refOwnCache = '';
+  var refIncoming = '';
+
+  function refStoreGet(key) {
+    try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+  }
+  function refStoreSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) { /* 무시 */ }
+  }
+  function refSessionGet(key) {
+    try { return sessionStorage.getItem(key) || ''; } catch (e) { return ''; }
+  }
+  function refRandomCode() {
+    var arr = null;
+    try {
+      if (window.crypto && window.crypto.getRandomValues) { arr = new Uint8Array(4); window.crypto.getRandomValues(arr); }
+    } catch (e) { arr = null; }
+    var s = 'JW-';
+    for (var i = 0; i < 4; i++) {
+      var n = arr ? arr[i] : Math.floor(Math.random() * 256);
+      s += REF_ALPHABET.charAt(n % REF_ALPHABET.length);
+    }
+    return s;
+  }
+  function ownRefCode() {
+    if (refOwnCache) return refOwnCache;
+    var saved = refStoreGet(REF_OWN_KEY);
+    if (REF_RE.test(saved)) { refOwnCache = saved; return refOwnCache; }
+    refOwnCache = refRandomCode();
+    refStoreSet(REF_OWN_KEY, refOwnCache);
+    return refOwnCache;
+  }
+  function normalizeRef(v) { return String(v == null ? '' : v).trim().toUpperCase(); }
+  function refLink() { return REF_LINK_BASE + ownRefCode(); }
+  function refShareLine() { return '내 2027년 사주 무료로 보기 → ' + refLink(); }
+
+  (function initIncomingRef() {
+    var q = '';
+    try { q = normalizeRef(new URLSearchParams(location.search).get('ref') || ''); } catch (e) { q = ''; }
+    if (q) {
+      /* 형식에 맞는 코드만 기억한다. 본인 코드면 폼에서 '본인 초대코드' 안내를 띄운다. */
+      if (REF_RE.test(q)) {
+        refIncoming = q;
+        if (q !== ownRefCode()) {
+          try { sessionStorage.setItem(REF_INCOMING_KEY, q); } catch (e) { /* 무시 */ }
+        }
+      }
+      return;
+    }
+    var saved = normalizeRef(refSessionGet(REF_INCOMING_KEY));
+    if (saved && REF_RE.test(saved) && saved !== ownRefCode()) refIncoming = saved;
+  })();
+
+  /* 추천인 코드 입력칸의 현재 상태 — 빈 값/형식 오류/본인 코드/유효(1,000원 할인) */
+  function readRefState() {
+    var el = document.getElementById('jw-order-ref');
+    var code = el ? normalizeRef(el.value) : '';
+    if (!code) return { code: '', discount: 0, error: '', msg: '' };
+    if (code === ownRefCode()) return { code: '', discount: 0, error: 'self', msg: '본인 초대코드는 사용할 수 없어요.' };
+    if (!REF_RE.test(code)) return { code: '', discount: 0, error: 'format', msg: '추천인 코드는 JW- 영문·숫자 4~6자리예요. 예: JW-AB23' };
+    return { code: code, discount: REF_DISCOUNT, error: '', msg: '' };
+  }
+
+  /* 주문 폼 안의 결제 예정 금액(제목·할인 줄·버튼)·코드 안내를 즉시 갱신 */
+  function syncOrderRefUI() {
+    var box = document.getElementById('jw-order');
+    if (!box || box.classList.contains('jw-paid')) return;
+    var planId = box.getAttribute('data-plan') || '';
+    var plan = PLANS[planId] || {};
+    var base = plan.price || 0;
+    if (!base) return;
+    var st = readRefState();
+    var pay = Math.max(0, base - st.discount);
+    var priceEl = document.getElementById('jw-order-price');
+    var wasEl = document.getElementById('jw-order-was');
+    var discEl = document.getElementById('jw-order-discount');
+    var btn = document.getElementById('jw-order-submit');
+    var msgEl = document.getElementById('jw-order-ref-msg');
+    if (msgEl) {
+      if (st.error) { msgEl.textContent = st.msg; msgEl.hidden = false; }
+      else { msgEl.textContent = ''; msgEl.hidden = true; }
+    }
+    if (st.discount) {
+      if (priceEl) priceEl.innerHTML = '<s class="jw-was">' + won(base) + '</s>' + won(pay);
+      if (wasEl) wasEl.hidden = true;
+      if (discEl) {
+        discEl.innerHTML = '친구 초대 <b>' + won(st.discount) + ' 할인 적용</b> · ' + won(base) + ' → <b>' + won(pay) + '</b> · 추천인 ' + esc(st.code);
+        discEl.hidden = false;
+      }
+      if (btn) btn.textContent = '동의하고 ' + won(pay) + ' 신청 — 입금 계좌 바로 보여드려요';
+    } else {
+      if (priceEl) priceEl.textContent = won(base);
+      if (wasEl) wasEl.hidden = false;
+      if (discEl) { discEl.textContent = ''; discEl.hidden = true; }
+      if (btn) btn.textContent = '동의하고 ' + won(base) + ' 신청 — 입금 계좌 바로 보여드려요';
+    }
+  }
+
+  /* 내 초대 링크 상자 — 입금 안내 화면과 공유카드 섹션에서 함께 쓴다 */
+  function inviteBoxHtml() {
+    var link = refLink();
+    var threads = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(refShareLine());
+    return '' +
+      '<div class="jw-refbox" data-jw-refbox>' +
+        '<p class="jw-refbox__kicker">친구 초대 · 양쪽 1,000원 할인</p>' +
+        '<p class="jw-refbox__title">친구도 1,000원, 나도 1,000원</p>' +
+        '<p class="jw-refbox__desc">친구가 내 링크로 주문하면 친구는 1,000원 할인, 나는 다음 주문에 쓸 1,000원 할인권을 받아요. 입금 확인된 친구 초대 1건당 다음 주문에 쓸 1,000원 할인권(다른 할인과 중복 불가).</p>' +
+        '<p class="jw-refbox__code">내 초대코드 <b>' + esc(ownRefCode()) + '</b></p>' +
+        '<div class="jw-refbox__row">' +
+          '<input type="text" class="jw-refbox__link" readonly value="' + esc(link) + '" aria-label="내 초대 링크" data-jw-ref-link>' +
+          '<button type="button" class="jw-refbox__copy" data-jw-ref-copy>복사</button>' +
+        '</div>' +
+        '<div class="jw-refbox__actions">' +
+          '<button type="button" class="jw-refbox__btn" data-jw-ref-share="kakao">카카오톡 공유</button>' +
+          '<a class="jw-refbox__btn" data-jw-ref-share="threads" href="' + esc(threads) + '" target="_blank" rel="noopener">스레드 공유</a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function wireInviteBox(root) {
+    if (!root || !root.querySelectorAll) return;
+    var boxes = root.querySelectorAll('[data-jw-refbox]');
+    for (var i = 0; i < boxes.length; i++) {
+      (function (box) {
+        var copyBtn = box.querySelector('[data-jw-ref-copy]');
+        if (copyBtn) copyBtn.addEventListener('click', function () { copyText(refLink(), copyBtn); });
+        var kakaoBtn = box.querySelector('[data-jw-ref-share="kakao"]');
+        if (kakaoBtn) kakaoBtn.addEventListener('click', function () {
+          var url = refLink();
+          if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+            try {
+              var pr = navigator.share({ title: '잔월 · 2027 사주 무료 맛보기', text: '내 2027년 사주 무료로 보기', url: url });
+              if (pr && pr.catch) pr.catch(function () { /* 사용자가 공유 취소 */ });
+            } catch (e) { copyText(refShareLine(), kakaoBtn); }
+          } else {
+            copyText(refShareLine(), kakaoBtn);
+          }
+        });
+      })(boxes[i]);
+    }
+  }
+
+  function fillInviteBoxes(root) {
+    var host = root || document;
+    var nodes = host.querySelectorAll('[data-jw-ref-invite]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].getAttribute('data-jw-ref-filled') === '1') continue;
+      nodes[i].innerHTML = inviteBoxHtml();
+      nodes[i].setAttribute('data-jw-ref-filled', '1');
+      wireInviteBox(nodes[i]);
+    }
   }
 
   /* 기존 이동 경로 — 웹샵 신청서(#apply)로 넘길 값을 sessionStorage에 남긴다. */
@@ -799,6 +971,8 @@
       if (p.question2) noteParts.push('[질문2] ' + p.question2);
     }
     if (p.preview) noteParts.push('[사주] ' + (p.preview.pillars ? [p.preview.pillars.year, p.preview.pillars.month, p.preview.pillars.day, p.preview.pillars.hour].filter(Boolean).join(' ') : ''));
+    var refSt = readRefState();
+    if (refSt.discount > 0) noteParts.push('[초대할인 -' + won(refSt.discount) + ' / ref:' + refSt.code + ']');
     return {
       product: PRODUCT_OF[p.plan] || 'A',
       plan: p.plan,
@@ -823,7 +997,10 @@
       phone: '',
       depositor: name,
       hp: readField('jw-order-hp'),
-      meta: readMeta()
+      meta: readMeta(),
+      ref_code: refSt.code || '',
+      own_ref_code: ownRefCode(),
+      discount_krw: refSt.discount || 0
     };
   }
 
@@ -1009,6 +1186,9 @@
     var plan = PLANS[payload.plan] || {};
     var kakaoUrl = (cfg.contact && cfg.contact.kakaoUrl) || '';
     var cta = '동의하고 ' + won(payload.price) + ' 신청 — 입금 계좌 바로 보여드려요';
+    /* 친구 초대 — ?ref= 코드 자동 입력. 본인 코드로 들어오면 칸은 비워 두고 안내만 띄운다. */
+    var refPrefill = (refIncoming && refIncoming !== ownRefCode() && REF_RE.test(refIncoming)) ? refIncoming : '';
+    var refSelfNotice = !!(refIncoming && refIncoming === ownRefCode());
     var old = resultBox.querySelector('#jw-order');
     /* 같은 상품 폼이 이미 열려 있으면 지우고 다시 그리지 않는다 — 다시 누를 때 입력해 둔 이메일·이름이 날아가던 문제(2026-12-27) */
     if (old && old.parentNode && old.getAttribute('data-plan') === payload.plan && !old.classList.contains('jw-paid') && old.querySelector('#jw-order-email') && document.body.contains(old)) {
@@ -1035,7 +1215,8 @@
 
     var html = '' +
       '<div class="jw-eyebrow">' + (isEx ? '신청 · 내 생년월일 + 이메일' : '신청 · 이메일 한 칸이면 끝') + '</div>' +
-      '<h3>' + esc(plan.name || payload.productName || '') + ' · ' + won(payload.price) + ' ' + (plan.regularPrice ? '<s class="jw-was">' + won(plan.regularPrice) + '</s>' : '') + '</h3>' +
+      '<h3>' + esc(plan.name || payload.productName || '') + ' · <span id="jw-order-price">' + won(payload.price) + '</span> ' + (plan.regularPrice ? '<s class="jw-was" id="jw-order-was">' + won(plan.regularPrice) + '</s>' : '') + '</h3>' +
+      '<p class="jw-order__discount" id="jw-order-discount" hidden></p>' +
       '<p class="jw-order__assure">제작 착수 전 전액 환불 · 입금 확인 후 24시간 내 PDF 발송</p>' +
       '<p class="jw-order__lead">' + lead + '</p>' +
       birthSum +
@@ -1050,6 +1231,12 @@
         (isEx ? orderBirthFieldsHtml() : '') +
         worryFieldHtml(payload.plan, payload) +
         questionFieldsHtml(payload.plan) +
+        '<label class="jw-order__f jw-order__f--ref" id="jw-order-ref-wrap">' +
+          '<span class="jw-order__flabel">추천인 코드 <em>선택 · 있으면 1,000원 할인</em></span>' +
+          '<input type="text" id="jw-order-ref" maxlength="9" placeholder="JW-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="jw-order-ref-hint" value="' + esc(refPrefill) + '">' +
+          '<span class="jw-order__hint" id="jw-order-ref-hint">친구 초대 코드를 넣으면 이 주문이 1,000원 할인돼요. 입금 확인된 친구 초대 1건당 다음 주문에 쓸 1,000원 할인권(다른 할인과 중복 불가)</span>' +
+          '<span class="jw-order__ref-msg" id="jw-order-ref-msg" role="alert" hidden></span>' +
+        '</label>' +
       '</div>' +
       '<div class="jw-order__hp" aria-hidden="true"><label>웹사이트<input type="text" id="jw-order-hp" name="hp" tabindex="-1" autocomplete="off"></label></div>' +
       '<div class="jw-error" id="jw-order-error" role="alert" hidden></div>' +
@@ -1080,6 +1267,24 @@
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
     if (isEx) wireExampleOrderFields(box);
+
+    /* 친구 초대 추천인 코드 — 입력/삭제 즉시 1,000원 할인과 결제 예정 금액을 갱신 */
+    var refInput = box.querySelector('#jw-order-ref');
+    if (refInput) {
+      refInput.addEventListener('input', function () {
+        var up = normalizeRef(refInput.value);
+        if (refInput.value !== up) refInput.value = up;
+        setFieldInvalid(refInput, false);
+        var ebRef = document.getElementById('jw-order-error');
+        if (ebRef) ebRef.hidden = true;
+        syncOrderRefUI();
+      });
+    }
+    syncOrderRefUI();
+    if (refSelfNotice) {
+      var refMsg0 = document.getElementById('jw-order-ref-msg');
+      if (refMsg0) { refMsg0.textContent = '본인 초대코드는 사용할 수 없어요.'; refMsg0.hidden = false; }
+    }
 
     var worrySel = document.getElementById('jw-order-worry');
     if (worrySel) {
@@ -1193,6 +1398,15 @@
       reasons.push('invalid_email');
       problems.push('이메일 주소 형식이 맞지 않아요. 예: name@example.com');
       firstInvalid = emailEl; invalidEls.push(emailEl);
+    }
+    /* 추천인 코드 — 형식 오류·본인 코드는 접수 전에 막는다 */
+    var refSt = readRefState();
+    if (refSt.error) {
+      reasons.push(refSt.error === 'self' ? 'self_ref' : 'invalid_ref');
+      problems.push(refSt.msg);
+      var refEl = document.getElementById('jw-order-ref');
+      if (!firstInvalid) firstInvalid = refEl;
+      if (refEl) invalidEls.push(refEl);
     }
     var exBuilt = null, exInputUsed = null, exWorry = '', exQ1 = '', exQ2 = '';
     if (exampleOrder) {
@@ -1386,7 +1600,10 @@
     var box = document.getElementById('jw-order');
     if (!box || !p) return;
     var plan = PLANS[p.plan] || {};
-    var amount = plan.price || p.price;
+    var baseAmount = plan.price || p.price;
+    var discount = Math.max(0, Number(body && body.discount_krw) || 0);
+    var amount = Math.max(0, baseAmount - discount);
+    var refCode = (body && body.ref_code) || '';
     var kakao = (cfg.contact && cfg.contact.kakaoUrl) || '';
     var orderId = (data && data.order_id) ? String(data.order_id) : '';
     var isDup = !!(data && data.duplicate);
@@ -1398,7 +1615,10 @@
     }
     html += '<div class="jw-paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
     if (plan.regularPrice) {
-      html += '<p class="jw-paid__note"><strong>' + esc(plan.saleLabel || '연말 첫 주문 특가') + '</strong> 적용 — 정가 <s>' + won(plan.regularPrice) + '</s> → <b>' + won(amount) + '</b></p>';
+      html += '<p class="jw-paid__note"><strong>' + esc(plan.saleLabel || '연말 첫 주문 특가') + '</strong> 적용 — 정가 <s>' + won(plan.regularPrice) + '</s> → <b>' + won(baseAmount) + '</b></p>';
+    }
+    if (discount > 0) {
+      html += '<p class="jw-paid__note jw-paid__discount"><strong>친구 초대 ' + won(discount) + ' 할인 적용</strong> — 추천인 코드 <b>' + esc(refCode) + '</b> · ' + won(baseAmount) + ' → <b>' + won(amount) + '</b> (다른 할인과 중복 불가)</p>';
     }
     if (orderId) {
       html += '<div class="jw-paid__idrow">' +
@@ -1423,6 +1643,7 @@
     if (p.worry) html += '<div><dt>고민</dt><dd>' + esc(p.worry) + '</dd></div>';
     if (p.question1) html += '<div><dt>질문 1</dt><dd>' + esc(p.question1) + '</dd></div>';
     if (p.question2) html += '<div><dt>질문 2</dt><dd>' + esc(p.question2) + '</dd></div>';
+    if (discount > 0) html += '<div><dt>친구 초대 할인</dt><dd>-' + won(discount) + ' (' + esc(refCode) + ')</dd></div>';
     html += '<div><dt>입금자명</dt><dd>' + esc(body.depositor) + '</dd></div>';
     if (p.customer && p.customer.birthSolar) {
       var btxt = (p.customer.calendar === 'lunar' && p.customer.birthLunar)
@@ -1434,14 +1655,17 @@
     html += '</dl>';
     html += '<p class="jw-paid__note">입금자명이 신청한 성함과 다르면 <strong>아래 카카오톡 채널로</strong> 한 줄만 남겨 주세요.</p>';
     if (p.plan === 'signal' && orderId) {
-      html += '<p class="jw-paid__note"><strong>40쪽 종합으로 이어 보기</strong> — 이미 결제하신 2,900원을 빼고 <strong>차액 7,000원</strong>만 내면 40쪽 종합으로 전환됩니다. <a href="' + esc('/upgrade/?order=' + encodeURIComponent(orderId)) + '">차액 7,000원으로 40쪽 종합 보기</a></p>';
+      html += '<p class="jw-paid__note"><strong>40쪽 종합으로 이어 보기</strong> — 이미 결제하신 ' + won(amount) + '을 빼고 <strong>차액 7,000원</strong>만 내면 40쪽 종합으로 전환됩니다. <a href="' + esc('/upgrade/?order=' + encodeURIComponent(orderId)) + '">차액 7,000원으로 40쪽 종합 보기</a></p>';
     }
+    /* 내 초대 링크 — 친구 초대 양쪽 1,000원 할인 */
+    html += inviteBoxHtml();
     if (kakao) {
       html += '<a class="jw-kakao" href="' + esc(kakao) + '" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>';
     }
     html += '<button type="button" class="jw-order__alt" id="jw-order-again">신청 내용 수정하기</button>';
     box.className = 'jw-order jw-paid';
     box.innerHTML = html;
+    wireInviteBox(box);
 
     var copyOrderBtn = document.getElementById('jw-copy-order');
     if (copyOrderBtn && orderId) {
@@ -1754,6 +1978,7 @@
       kakaoUrl: (cfg.contact && cfg.contact.kakaoUrl) || '',
       example: true
     });
+    fillInviteBoxes(box);
     try { widget.dispatchEvent(new CustomEvent('janwol:showcase', { detail: res.profile, bubbles: true })); } catch (e) { /* 무시 */ }
     return true;
   }
