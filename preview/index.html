@@ -155,6 +155,15 @@
     color:var(--jw-gold-soft);text-decoration:underline
   }
   .jw-form__note{font-size:12px;color:var(--jw-muted);margin:0}
+  /* 2026-12-31 T1 — 생년월일 1칸 우선, 이름·성별·태어난 시간은 접어 둔다 */
+  .jw-form__lead{margin:0;font-size:12.5px;line-height:1.6;color:var(--jw-gold-soft)}
+  .jw-form__more{border:1px solid rgba(242,233,220,.14);border-radius:12px;background:rgba(255,255,255,.02)}
+  .jw-form__more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:13px;line-height:1.5;color:var(--jw-gold-soft)}
+  .jw-form__more>summary::-webkit-details-marker{display:none}
+  .jw-form__more>summary::after{content:"＋";flex:none;font-size:15px;color:var(--jw-muted)}
+  .jw-form__more[open]>summary::after{content:"－"}
+  .jw-form__more[open]>summary{border-bottom:1px solid rgba(242,233,220,.1)}
+  .jw-form__more__body{display:grid;gap:16px;padding:14px 14px 16px}
 
   /* result */
   .jw-result{margin-top:26px;border-top:1px solid var(--jw-line);padding-top:24px}
@@ -479,7 +488,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=14">
+<link rel="stylesheet" href="./renewal.css?v=15">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
@@ -504,10 +513,7 @@
     <form class="jw-form" id="jw-form" novalidate>
       <h2 id="jw-title" class="jw-eyebrow" style="margin:0">무료 맛보기</h2>
 
-      <div class="jw-field">
-        <label class="jw-field__label" for="jw-name">이름 <span>선택</span></label>
-        <input type="text" id="jw-name" name="name" autocomplete="name" maxlength="20" placeholder="비우면 '당신'으로 표시됩니다">
-      </div>
+      <p class="jw-form__lead">필수는 생년월일 하나예요. 나머지는 비워도 바로 계산됩니다.</p>
 
       <div class="jw-field">
         <span class="jw-field__label">생년월일 <span>양력·음력</span></span>
@@ -531,24 +537,34 @@
         </div>
       </div>
 
-      <div class="jw-field">
-        <span class="jw-field__label">성별 <span>대운 방향에만 씁니다</span></span>
-        <div class="jw-chips" role="radiogroup" aria-label="성별">
-          <label class="jw-chip"><input type="radio" name="jw-gender" value="female" id="jw-gender-female"><span>여성</span></label>
-          <label class="jw-chip"><input type="radio" name="jw-gender" value="male" id="jw-gender-male"><span>남성</span></label>
+      <details class="jw-form__more">
+        <summary>이름·성별·태어난 시간 넣기 (선택) — 넣으면 2글자 더 정확해져요</summary>
+        <div class="jw-form__more__body">
+          <div class="jw-field">
+            <label class="jw-field__label" for="jw-name">이름 <span>선택</span></label>
+            <input type="text" id="jw-name" name="name" autocomplete="name" maxlength="20" placeholder="비우면 '당신'으로 표시됩니다">
+          </div>
+
+          <div class="jw-field">
+            <span class="jw-field__label">성별 <span>대운 방향에만 씁니다</span></span>
+            <div class="jw-chips" role="radiogroup" aria-label="성별">
+              <label class="jw-chip"><input type="radio" name="jw-gender" value="female" id="jw-gender-female"><span>여성</span></label>
+              <label class="jw-chip"><input type="radio" name="jw-gender" value="male" id="jw-gender-male"><span>남성</span></label>
+            </div>
+          </div>
+
+          <div class="jw-field">
+            <label class="jw-field__label" for="jw-time">태어난 시간 <span>선택</span></label>
+            <p class="jw-hint" id="jw-time-hint">시간을 몰라도 바로 볼 수 있어요 · 시간을 넣으면 시주 2글자까지 반영해 더 정밀하게 봅니다.</p>
+            <input type="time" id="jw-time" name="time">
+            <label class="jw-check">
+              <input type="checkbox" id="jw-time-unknown" name="timeUnknown"> 태어난 시간을 모릅니다
+            </label>
+          </div>
         </div>
-      </div>
+      </details>
 
-      <div class="jw-field">
-        <label class="jw-field__label" for="jw-time">태어난 시간 <span>선택</span></label>
-        <p class="jw-hint" id="jw-time-hint">시간을 몰라도 바로 볼 수 있어요 · 시간을 넣으면 시주 2글자까지 반영해 더 정밀하게 봅니다.</p>
-        <input type="time" id="jw-time" name="time">
-        <label class="jw-check">
-          <input type="checkbox" id="jw-time-unknown" name="timeUnknown"> 태어난 시간을 모릅니다
-        </label>
-      </div>
-
-      <button type="submit" class="jw-submit" id="jw-submit">내 사주 8글자 무료로 보기</button>
+      <button type="submit" class="jw-submit" id="jw-submit">생년월일만으로 내 8글자 무료로 보기</button>
       <p class="jw-error" id="jw-error" role="alert" hidden></p>
       <p class="jw-form__note">입력한 정보는 이 페이지 안에서만 계산됩니다. 신청 버튼을 누를 때만 주문에 필요한 정보가 전송됩니다.</p>
     </form>
@@ -596,9 +612,9 @@
 
 <script src="../config.js?v=20261227a"></script>
 <script src="../tracking.js"></script>
-<script src="./saju_widget.js?v=12"></script>
+<script src="./saju_widget.js?v=13"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=16"></script>
+<script src="./renewal.js?v=17"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -1292,6 +1308,67 @@
       document.body.style.paddingBottom = '';
       var ctrl = widget.__janwolInit;
       if (ctrl && ctrl.selectPlan) ctrl.selectPlan('signal');
+    });
+  })();
+
+  /* 2026-12-31 Top5 보조 계측 — 기존 이벤트 이름·임계값은 그대로 두고 새 이벤트만 추가한다.
+     · form_first_focus: #jw-form 첫 입력칸 포커스(폼 시작)
+     · more_fields_open: 접힌 '이름·성별·태어난 시간' 펼침
+     · result_scroll_25/50/75: 결과 문서 스크롤 깊이 1회씩
+     · cta_btn_center_view: CTA 버튼이 화면 중앙 50% 안에 들어옴 (기존 cta_button_view 45%와 별도) */
+  (function () {
+    var widget = document.getElementById('janwol-preview');
+    var form = document.getElementById('jw-form');
+    if (!widget || !form) return;
+    var focusFired = false;
+    form.addEventListener('focusin', function (e) {
+      if (focusFired) return;
+      var t = e.target;
+      if (!t || !t.tagName || !/^(INPUT|SELECT)$/.test(t.tagName)) return;
+      focusFired = true;
+      track('form_first_focus', { extra: 'field=' + (t.id || t.name || '') });
+    });
+    var more = form.querySelector('details.jw-form__more');
+    if (more) {
+      var openFired = false;
+      more.addEventListener('toggle', function () {
+        if (!more.open || openFired) return;
+        openFired = true;
+        track('more_fields_open');
+      });
+    }
+    var marks = [25, 50, 75], hit = {}, armed = false, ticking = false;
+    function checkDepth() {
+      ticking = false;
+      if (!armed) return;
+      var max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      var pct = (window.scrollY || 0) / max * 100;
+      for (var i = 0; i < marks.length; i++) {
+        var k = marks[i];
+        if (!hit[k] && pct >= k) { hit[k] = true; track('result_scroll_' + k); }
+      }
+    }
+    widget.addEventListener('janwol:preview', function () {
+      if (armed) return;
+      armed = true;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        setTimeout(checkDepth, 120);
+      }, { passive: true });
+      checkDepth();
+    });
+    widget.addEventListener('janwol:preview', function () {
+      var ctaBtn = document.getElementById('jw-cta-signal-btn');
+      if (!ctaBtn || !('IntersectionObserver' in window)) return;
+      var ioCenter = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          track('cta_btn_center_view', { product: 'signal', value: 2900 });
+          ioCenter.unobserve(en.target);
+        });
+      }, { rootMargin: '-25% 0px -25% 0px', threshold: 0 });
+      ioCenter.observe(ctaBtn);
     });
   })();
 })();

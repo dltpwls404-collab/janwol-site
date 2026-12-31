@@ -589,9 +589,32 @@
     return ' (선착순 ' + remaining + '자리)';
   }
 
+  /* ── ④-c 실제 체험 후기 2건 (2026-12-31 T4) ──────────────────────
+     홈 #reviews에 이미 라이브 중인 익명 공개 동의 후기 2건(@jbyuna·@ssona_0426)을
+     원문 그대로 옮긴다. 새 후기 창작·각색·수치 과장 없음. */
+  function reviewsHtml() {
+    return '' +
+      '<section class="jw-rn-reviews" id="jw-rn-reviews" aria-labelledby="jw-rn-reviews-title">' +
+        '<span class="jw-rn-eyebrow">실제 후기 · 무료 체험 2건</span>' +
+        '<h3 class="jw-rn-reviews__title" id="jw-rn-reviews-title">먼저 받아 본 분들이 남긴 말</h3>' +
+        '<p class="jw-rn-reviews__lead">무료 맛보기 체험단이 남긴 원문 그대로의 후기입니다</p>' +
+        '<ul class="jw-rn-reviews__list">' +
+          '<li class="jw-rn-review">' +
+            '<blockquote class="jw-rn-review__quote">과거 운이 안풀리는 부분의 이유가 너무 명쾌해요. 잘 보시네요.</blockquote>' +
+            '<p class="jw-rn-review__meta"><b>익명 (Threads 무료 체험)</b> · 무료 체험으로 받은 후기 · 2026-12-29</p>' +
+          '</li>' +
+          '<li class="jw-rn-review">' +
+            '<blockquote class="jw-rn-review__quote">제성향 책임감이강하다는점이맞는거같아요!</blockquote>' +
+            '<p class="jw-rn-review__meta"><b>익명 (Threads 무료 체험)</b> · 무료 체험으로 받은 후기 · 2026-12-29</p>' +
+          '</li>' +
+        '</ul>' +
+        '<p class="jw-rn-reviews__note">※ 무료 체험으로 리포트를 받아 보신 분들이 익명 공개에 동의해 주신 원문 그대로입니다.</p>' +
+        '<a class="jw-rn-reviews__link" href="../#reviews">후기 원문 보기 →</a>' +
+      '</section>';
+  }
+
   function ctaHtml(v, opts) {
     var yr = v.year;
-    var fp = fullPlanText();
     var kakao = (opts && opts.kakaoUrl) || '';
     var ctaId = (opts && opts.ctaId) || 'jw-rn-cta'; /* live 스크립트의 #jw-cta-signal 추적·고정 CTA와 연결하려면 ctaId:'jw-cta-signal' */
     var cfgBank = (global.SAJU_CONFIG && global.SAJU_CONFIG.bank) || {};
@@ -619,8 +642,8 @@
           '<li><b>절입 시각(KASI) 기준 만세력</b> · 합·충·형 점수 근거 2쪽</li>' +
         '</ul>' +
         '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">치고 나갈 달·피할 행동 3줄, 2,900원으로 보기</button>' +
-        '<p class="jw-rn-cta__helper">생년월일만으로 바로 확인 · 태어난 시간 몰라도 됩니다</p>' +
-        '<p class="jw-rn-cta__upsell">40쪽 종합 PDF가 필요하면 업그레이드 — 정가 <s>' + esc(fp.regular) + '</s> <b>' + esc(fp.label) + ' ' + esc(fp.price) + '</b>' + esc(flashSeatsText()) + ' · 1/5까지</p>' +
+        '<p class="jw-rn-cta__helper">입금 확인 후 평균 24시간 내 이메일로 PDF · 착수 전 100% 환불</p>' +
+        /* 2026-12-31 T3: 2,900원 버튼 바로 아래 9,900원 업셀 박스 삭제 — 9,900 안내는 아래 '상품 2가지 길'(pathsHtml)에 그대로 있다. */
         '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(' + esc(bankName) + (holder ? ' · 예금주 ' + esc(holder) : '') + ')가 바로</b> 뜹니다 · <b>입금 확인 후 평균 24시간</b> 내 이메일로 PDF 발송</p>' +
         '<p class="jw-rn-cta__note">입금 계좌 바로 보여드려요 · 착수 전 100% 환불' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
@@ -1286,11 +1309,12 @@
     var order = (opts.order && opts.order.length === 4) ? opts.order : DEFAULT_ORDER;
     return '<div class="jw-rn" data-jw-renewal>' +
       ohangHtml(v) +
+      gistHtml(v, lk) +      /* 2026-12-31 T2 CRO: 소름 3줄 급소를 결과 첫 화면으로 — '와 맞다'를 먼저 */
+      cautionHtml(v) +
+      reviewsHtml() +        /* 2026-12-31 T4: 실제 체험 후기 2건 — 1차 CTA 바로 위 */
+      ctaHtml(v, opts) +     /* 2026-12-28 CRO: 1차 CTA를 vault·sample보다 앞으로 */
       pillarsHtml(v, order) +
       balanceHtml(v) +
-      gistHtml(v, lk) +
-      cautionHtml(v) +
-      ctaHtml(v, opts) + /* 2026-12-28 CRO: 1차 CTA를 vault·sample보다 앞으로 — 무료 공개 직후 결정한 사람이 바로 누르게 */
       shareCardHtml(v) +
       vaultHtml(v, opts) +
       sampleHtml(v) +
@@ -1299,11 +1323,22 @@
       '</div>';
   }
 
+  /* 2026-12-31 T5 — 하단 고정 CTA를 계산된 '조심할 달'로 개인화. 값이 없으면 기존 문구 유지. */
+  function personalizeSticky(profile) {
+    var txt = document.querySelector('#jw-sticky-cta .jw-sticky__txt');
+    if (!txt || !profile) return;
+    var c = profile.target && profile.target.caution;
+    var m = c && c.startMonth ? Number(c.startMonth) : 0;
+    if (!m || m < 1 || m > 12) return;
+    txt.innerHTML = '조심할 달은 ' + esc(m) + '월. 치고 나갈 달은?<span>피할 행동 3줄 · 2페이지 카드</span>';
+  }
+
   function mount(el, profile, opts) {
     if (!el) return null;
     el.innerHTML = render(profile, opts);
     wireConcern(el);
     wireShareCard(el, profile);
+    personalizeSticky(profile);
     var ot = ohangType(view(profile));
     if (ot) track('saju_type_view', { extra: 'element=' + ot.element + ' variant=' + ot.variant });
     return el;
@@ -1319,6 +1354,7 @@
     render: render,
     mount: mount,
     cautionHtml: cautionHtml,
+    reviewsHtml: reviewsHtml,
     pathsHtml: pathsHtml,
     concernHtml: concernHtml,
     shareCardHtml: shareCardHtml,
