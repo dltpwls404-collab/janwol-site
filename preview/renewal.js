@@ -1349,7 +1349,7 @@
       goLabel: '힘을 쓸 달', goMonth: go.big, goSub: go.sub,
       cautionLabel: '조심할 달', cautionMonth: ca.big, cautionSub: ca.sub,
       foot1: '같은 띠라도 8글자에 따라 계절은 달라요.',
-      foot2: '무료 8글자 확인 · janwol.pages.dev'
+      foot2: '무료 8글자 확인 · janwol.pages.dev/preview'
     };
   }
 
@@ -1574,7 +1574,7 @@
           '<button type="button" class="jw-rn-sharecard__btn jw-rn-sharecard__btn--save" id="jw-card-save" data-jw-card="save">내 2027 카드 이미지 저장</button>' +
           '<button type="button" class="jw-rn-sharecard__btn jw-rn-sharecard__btn--share" id="jw-card-share" data-jw-card="share" hidden>내 2027 카드 공유하기</button>' +
         '</div>' +
-        '<p class="jw-rn-sharecard__note">같은 띠라도 8글자에 따라 계절은 달라요. · 무료 8글자 확인 janwol.pages.dev</p>' +
+        '<p class="jw-rn-sharecard__note">같은 띠라도 8글자에 따라 계절은 달라요. · 무료 8글자 확인 janwol.pages.dev/preview</p>' +
         '<div class="jw-rn-sharecard__invite" data-jw-ref-invite></div>' +
       '</section>';
   }

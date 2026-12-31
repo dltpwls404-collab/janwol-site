@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0b0e">
+<!-- 2027-01-01 — 루트(/)로 들어온 유입은 새 상세페이지(/preview/)로 즉시 이동한다.
+     · 예외: 구 홈의 특정 섹션으로 명시 진입한 앵커(#apply · #reviews · #compareSec 등)는 그 섹션을 그대로 연다.
+     · utm_* · ref · fbclid · kmckid 등 쿼리스트링을 하나도 빼지 않고 그대로 이어 붙인다.
+     · meta refresh 아님 — JS location.replace 만 쓴다. -->
+<script>
+(function () {
+  try {
+    var KEEP = { apply: 1, reviews: 1, compareSec: 1, compare: 1, 'real-reviews': 1, qa: 1, how: 1, 'year-grid': 1, preview: 1, story: 1, why: 1, live: 1, top: 1 };
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h && KEEP[h]) return;
+    location.replace('/preview/' + (location.search || ''));
+  } catch (e) {}
+})();
+</script>
 <title>잔월 | 2027 신년운세 · 5대 고전 정통사주 — 신청</title>
 <meta name="description" content="생년월일만 넣으면 사주 8글자와 2027년 가장 조심할 달을 무료로 확인. 5대 고전 명리 이론으로 풀이한 40쪽 정통사주 리포트, 잔월. 입금 확인 후 평균 24시간, 최대 48시간 이내 발송.">
 <meta name="robots" content="index,follow">
@@ -38,6 +52,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://janwol.pages.dev/#website","url":"https://janwol.pages.dev/","name":"잔월","alternateName":"JANWOL","inLanguage":"ko","publisher":{"@id":"https://janwol.pages.dev/#organization"}},{"@type":"Organization","@id":"https://janwol.pages.dev/#organization","name":"잔월","alternateName":"JANWOL","url":"https://janwol.pages.dev/","logo":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/hero-moon.png"},"sameAs":["https://instagram.com/janwol.saju"]},{"@type":"WebPage","@id":"https://janwol.pages.dev/#webpage","url":"https://janwol.pages.dev/","name":"잔월 | 2027 신년운세 · 5대 고전 정통사주 — 신청","description":"생년월일만 넣으면 사주 8글자와 2027년 가장 조심할 달을 무료로 확인. 5대 고전 명리 이론으로 풀이한 40쪽 정통사주 리포트, 잔월.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/og-home-2027.jpg"}},{"@type":"FAQPage","@id":"https://janwol.pages.dev/#faq","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#webpage"},"mainEntity":[{"@type":"Question","name":"신청하면 언제 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"입금이 확인된 뒤 평균 24시간 안에 발송하며, 접수가 집중되는 12월 중순~1월 초에는 최대 48시간까지 걸릴 수 있습니다. 신청서에 적어 주신 이메일로 PDF를 보내드립니다."}},{"@type":"Question","name":"리포트에는 어떤 내용이 담기나요?","acceptedAnswer":{"@type":"Answer","text":"종합(40쪽)에는 원국과 오행 비율, 대운·세운 10년 표, 2026년과 2027년의 흐름, 2027 정미년 12개월 월별 흐름 별첨, 가장 고단한 시기와 조심할 일, 지금 해볼 수 있는 개운법 45개가 담깁니다. 장마다 5대 고전을 근거로 쓴 심층 풀이와 쉬운 풀이를 2단으로 배치해, 근거를 확인하면서 읽으실 수 있습니다. 신청서에 질문을 적어 주시면 질문 Q1·Q2 전용 풀이 장에 각각 따로 풀이합니다."}},{"@type":"Question","name":"태어난 시간을 모릅니다.","acceptedAnswer":{"@type":"Answer","text":"시간을 모르셔도 신청하실 수 있습니다. 12시진에서 대략의 시간대를 고르시거나 ‘모름’을 선택하시면 됩니다. 이 경우 시주를 제외한 세 기둥(년·월·일)으로 계산하고, 리포트에 시주 참고로 표시합니다. 태어난 시간은 주로 시주와 그에 딸린 영역(자녀·말년·속마음)에 영향을 주므로 나머지 분석은 그대로 받아 보실 수 있습니다."}},{"@type":"Question","name":"입금했는데 확인이 안 됩니다.","acceptedAnswer":{"@type":"Answer","text":"입금자명이 신청서의 이름과 다르면 확인이 늦어질 수 있습니다. 입금자명이 신청서와 같으면 자동으로 확인됩니다. 다를 경우에만 인스타 DM으로 입금자명을 알려주시면 바로 대조해 드립니다. 무통장 입금은 은행 처리 시간에 따라 반영이 조금 늦어질 수 있습니다."}},{"@type":"Question","name":"메일이 보이지 않습니다.","acceptedAnswer":{"@type":"Answer","text":"스팸함과 프로모션함을 먼저 확인해 주세요. PDF가 첨부되지 않고 내려받기 링크로 안내되는 경우도 있으니 본문도 함께 봐 주시면 좋습니다. 그래도 없다면 @janwol.saju DM으로 신청하신 성함과 날짜를 알려주세요. 확인 후 바로 다시 보내드립니다."}},{"@type":"Question","name":"문의는 어디로 하나요?","acceptedAnswer":{"@type":"Answer","text":"인스타 DM @janwol.saju 또는 카카오톡 채널로 주세요. 신청 전 질문과 메일 재발송은 같은 곳에서 처리하고, 확인하는 대로 순서대로 답장드립니다."}}]}]}</script>
 </head>
 <body>
+<noscript>
+  <div style="padding:14px 16px;background:#0a0b0e;color:#f4efe4;font-family:sans-serif;font-size:15px;line-height:1.6;text-align:center">
+    잔월 상세페이지가 새로 바뀌었습니다. <a href="/preview/" style="color:#f0d48a;font-weight:700;text-decoration:underline">새 상세페이지로 이동 →</a>
+  </div>
+</noscript>
 
 <!-- 배경 대기 레이어 — 스크롤 진행에 따라 밤하늘 → 안개 → 차콜 → 슬레이트 → 비네트 -->
 <div class="atmo" aria-hidden="true">
