@@ -44,6 +44,104 @@
   }
   function has(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
 
+  /* ── 핵심 문맥 강조 (2026-12-31 모바일 폴리시) ────────────────────────────
+     · 01 기질 급소 · 02 돈 새는 패턴: 결론 어구(마지막 2~3 어절)를 딥 브론즈로 굵게.
+       카피 풀 90개 유형 어디서나 조사·의존어 조각이 앞에 남지 않게 어절 경계를 다듬는다.
+     · 03 2027 주의점: 충·해·파·형, 체면 지출·지인 부탁·과로·구설 등 경고 키워드 1~2곳을 딥 테라코타로.
+     · 처음 보는 문구·유형이 와도 강조를 건너뛰고 원문을 그대로(esc) 돌려 안전하게 통과한다. */
+  var HL_BOUND = /^(한|반|걸|건|줄|도|티|티를|번에|박자|두는|내는|쓰는|않는|않아|않고|없는|없이|한테|에게|보다|처럼|만큼|때|앞|뒤|쪽|것|수|만|더|안|못|다|쓸|내|제|그|이|저|매|첫|전|후|중|밖|탓|척|듯|양|편|띌)$/;
+  var HL_CAUTION_RULES = [
+    /[가-힣]{0,2}(?:해|파|충|형)\((?:害|破|沖|刑)\)/g,
+    /(체면 지출|체면 유지비|지인 부탁|지인 돈거래|지인에게|금전 거래|돈 거래|과시 지출|충동 구매|충동구매|충동 베팅|과시|의리 부탁|의리 지출|보증|대출|동업|투자|베팅|도박|결제 버튼|공동 지출|공동 비용|공동 수익|지출이 늡니다|지출이 늡|돈이 샙니다|새는 돈|지출도 함께 커져|쓸데없는 선심|모임·체면|과한 지출|지출을 방치|지출은 비상금|쏘아대는 지출|승부 지출|체면을 쓰지|돈과 체면|체면과 돈을 함께 잃|체면을 지키느라|통장이 빕니다|구멍이 됩니다|몫을 놓칩니다|계획 없이 돈을 씁니다|흐르는 대로 쓰다가|지갑을 닫아야|지출 전에|내 살림이 먼저 비어|돈을 놓칩니다)/g,
+    /(과로|번아웃|체력이 못 받쳐|몸이 먼저 지치|몸과 신뢰를 함께 잃습니다|몸을 혹사|잠·식사|소화기와 수면|감기·불면·과로|몸이 먼저 신호|몸과 마음을 더 혹사|몸과 결정 모두|피로가 커지고|체력이 먼저 지치)/g,
+    /(말조심|구설|실언|뒷말|정이 상|서운하게|각을 세우|아는 척하는 말|오해를 사|오해가 생길|관계를 스스로 좁힙니다|말로 남을 흔들어|상처 받|상처받|상처를|상처 주|상처가|말이 사고를 치고|말이 앞서고|말재주가 앞서|말솜씨가 나서지만|말이 과해지면|말이 길어지고|신뢰를 잃기 쉽|말이 상하고|부딪히고|독단|평판을 한 번에 깎아먹|말을 아끼느라|남의 일에 실어|말로만 넘기면)/g,
+    /(과열된 승부|부채로 돌아|고집이 더 세지|매달리면|결정을 미루다|결정을 미루고|기한을 정해|부탁을 다 들어주다|부탁은 반만|손을 벌리는|손 벌리는|문서로 정해|선을 그어야|윗사람·제도|남의 말에 흔들려)/g
+  ];
+
+  /* 마지막 결론 어구(어절 경계 기준). 실패하면 null → 강조 없이 원문 유지 */
+  function hlTailPhrase(text, maxLen) {
+    var body = String(text || '').replace(/[.!?]+$/, '');
+    var parts = body.split(/, |— |: /);
+    var clause = parts[parts.length - 1];
+    var words = clause.split(' ').filter(Boolean);
+    if (words.length < 2) words = body.split(' ').filter(Boolean);
+    if (words.length < 2) return null;
+    var start = words.length - 1;
+    for (var i = words.length - 1; i >= 0; i--) {
+      var cand = words.slice(i).join(' ');
+      if (cand.length <= maxLen) start = i; else break;
+    }
+    var guard = 0;
+    while (start > 0 && guard++ < 4) {
+      var w0 = words[start];
+      if (HL_BOUND.test(w0)) start--; else break;
+    }
+    var phrase = words.slice(start).join(' ');
+    if (/['"‘’“”]/.test(phrase)) return null; /* 따옴표 조각으로 잘리면 건너뛴다 */
+    return phrase;
+  }
+
+  function hlPickSpans(text, rules, max) {
+    var picked = [];
+    for (var r = 0; r < rules.length && picked.length < max; r++) {
+      var re = rules[r]; re.lastIndex = 0; var m;
+      while ((m = re.exec(text)) && picked.length < max) {
+        var s = m.index, e = m.index + m[0].length;
+        var ok = m[0].trim().length >= 2;
+        for (var i = 0; i < picked.length && ok; i++) if (s < picked[i].e && e > picked[i].s) ok = false;
+        if (ok) picked.push({ s: s, e: e });
+        if (m[0].length === 0) re.lastIndex++;
+      }
+    }
+    return picked.sort(function (a, b) { return a.s - b.s; });
+  }
+
+  function hlWrap(text, spans, cls) {
+    if (!spans || !spans.length) return esc(text);
+    var out = '', last = 0;
+    spans.forEach(function (sp) {
+      var frag = text.slice(sp.s, sp.e);
+      var w = (frag.length <= 12 || /[([]/.test(frag)) ? ' jw-nw' : ''; /* 짧은 강조어·괄호어는 줄가운데서 쪼개지 않는다 */
+      out += esc(text.slice(last, sp.s)) + '<strong class="' + cls + w + '">' + esc(frag) + '</strong>';
+      last = sp.e;
+    });
+    return out + esc(text.slice(last));
+  }
+
+  function hlSpan(text, phrase, cls) {
+    var s = String(text || '').indexOf(phrase);
+    if (s < 0) return esc(text);
+    return hlWrap(text, [{ s: s, e: s + phrase.length }], cls);
+  }
+
+  /* 급소 3줄 본문 — kind: persona | money | caution */
+  function hlGist(text, kind) {
+    var t = String(text || '');
+    if (!t) return '';
+    if (kind === 'caution') {
+      var sp = hlPickSpans(t, HL_CAUTION_RULES, 2);
+      if (sp.length) return hlWrap(t, sp, 'jw-hl jw-hl--warn');
+      var tail = hlTailPhrase(t, 12);
+      return tail ? hlSpan(t, tail, 'jw-hl jw-hl--warn') : esc(t);
+    }
+    var p = hlTailPhrase(t, 12);
+    return p ? hlSpan(t, p, 'jw-hl') : esc(t);
+  }
+
+  /* 주의점 · 조심할 달 안내 문구 속 경고 어구 */
+  function hlCautionInline(text) {
+    var t = String(text || '');
+    if (!t) return '';
+    return hlWrap(t, hlPickSpans(t, HL_CAUTION_RULES, 2), 'jw-hl jw-hl--warn');
+  }
+
+  /* '소개·추천이' · '육합(六合)이'처럼 가운데점·괄호로 이어진 낱말은 줄가운데서 쪼개지지 않게 묶는다 */
+  function escNw(text) {
+    return esc(text).replace(/[가-힣A-Za-z0-9]+(?:(?:·[가-힣A-Za-z0-9]+)+|\([^)]+\)[가-힣]+)/g, function (m) {
+      return '<span class="jw-nw">' + m + '</span>';
+    });
+  }
+
   /* ── 카피 풀 주입 ─────────────────────────────────────────────── */
   function setPool(p) {
     if (typeof p === 'string') {
@@ -392,7 +490,7 @@
     if (lk.hook) subBits.push('십성 보정 <b>' + esc(lk.hook.label) + '</b>');
 
     var hookHtml = lk.hook
-      ? '<p class="jw-rn-gist__hook"><span>＋</span><b>' + esc(lk.hook.label) + ' 보정 한 줄</b>' + esc(lk.hook.money_pattern) + '</p>'
+      ? '<p class="jw-rn-gist__hook"><span>＋</span><b>' + esc(lk.hook.label) + ' 보정 한 줄</b>' + hlGist(lk.hook.money_pattern, 'money') + '</p>'
       : '';
 
     return '' +
@@ -405,17 +503,17 @@
           '<li class="jw-rn-gist__item">' +
             '<span class="jw-rn-gist__no" aria-hidden="true">01</span>' +
             '<div><span class="jw-rn-gist__label">타고난 기질 급소</span>' +
-            '<p class="jw-rn-gist__text">' + esc(e.personality_weakness) + '</p></div>' +
+            '<p class="jw-rn-gist__text">' + hlGist(e.personality_weakness, 'persona') + '</p></div>' +
           '</li>' +
           '<li class="jw-rn-gist__item">' +
             '<span class="jw-rn-gist__no" aria-hidden="true">02</span>' +
             '<div><span class="jw-rn-gist__label">돈 새는 패턴</span>' +
-            '<p class="jw-rn-gist__text">' + esc(e.money_pattern) + '</p></div>' +
+            '<p class="jw-rn-gist__text">' + hlGist(e.money_pattern, 'money') + '</p></div>' +
           '</li>' +
           '<li class="jw-rn-gist__item jw-rn-gist__item--caution">' +
             '<span class="jw-rn-gist__no" aria-hidden="true">03</span>' +
             '<div><span class="jw-rn-gist__label">' + esc(v.year) + ' ' + esc((v.targetGanji && v.targetGanji.label) || '정미') + '년 주의점</span>' +
-            '<p class="jw-rn-gist__text">' + esc(e.year_2027_caution) + '</p></div>' +
+            '<p class="jw-rn-gist__text">' + hlGist(e.year_2027_caution, 'caution') + '</p></div>' +
           '</li>' +
         '</ol>' +
         hookHtml +
@@ -531,8 +629,8 @@
           '<p>무료 맛보기에서 ′가장 조심할 달′까지 열었습니다. 나머지 세 가지는 2,900원 시그널 카드(A4 2쪽 PDF)에 담겨 있습니다.</p>' +
         '</div>' +
         '<div class="jw-rn-vault__grid">' +
-          card('go', '치고 나갈 달', goB, '<b>' + esc(goT.head) + '</b>' + (goT.tail ? '. ' + esc(goT.tail) : '.')) +
-          card('second', '두 번째 조심할 달', secondB, '<b>조심할 달 다음으로 겹침이 큰 달</b> — 한 해에 조심할 달은 두 번입니다. 큰 결정을 한 번 더 미룰 기간.') +
+          card('go', '치고 나갈 달', goB, '<b>' + escNw(goT.head) + '</b>' + (goT.tail ? '. ' + escNw(goT.tail) : '.')) +
+          card('second', '두 번째 조심할 달', secondB, '<b>조심할 달 다음으로 겹침이 큰 달</b> — 한 해에 조심할 달은 <span class="jw-nw">두 번</span>입니다. 큰 결정을 한 번 더 미룰 기간.') +
         '</div>' +
         '<article class="jw-rn-lockcard jw-rn-lockcard--wide" data-lock="avoid">' +
           '<div class="jw-rn-lockcard__top">' +
@@ -560,9 +658,9 @@
     var c = v.target && v.target.caution;
     var m = (c && c.startMonth) ? c.startMonth + '월' : '';
     if (m) {
-      return esc(v.year) + '년 가장 조심할 달은 <b>' + esc(m) + '</b>. 그런데 <b>치고 나갈 달</b>은 다른 달이고, 그 달에 무엇을 먼저 해야 하는지는…';
+      return esc(v.year) + '년 가장 조심할 달은 <strong class="jw-hl">' + esc(m) + '</strong>. 그런데 <strong class="jw-hl">치고 나갈 달</strong>은 다른 달이고, 그 달에 무엇을 먼저 해야 하는지는…';
     }
-    return esc(v.year) + '년 <b>치고 나갈 달</b>은 ○월, 그 달에 무엇을 먼저 해야 하는지는…';
+    return esc(v.year) + '년 <strong class="jw-hl">치고 나갈 달</strong>은 ○월, 그 달에 무엇을 먼저 해야 하는지는…';
   }
 
   /* 40쪽 종합(full) 현재 표시가 — PLANS.full 이 단일 출처(2026-12-26: 9,900원 · 선착순 10명 한정 특가). */
@@ -600,12 +698,12 @@
         '<p class="jw-rn-reviews__lead">무료 맛보기 체험단이 남긴 원문 그대로의 후기입니다</p>' +
         '<ul class="jw-rn-reviews__list">' +
           '<li class="jw-rn-review">' +
-            '<blockquote class="jw-rn-review__quote">과거 운이 안풀리는 부분의 이유가 너무 명쾌해요. 잘 보시네요.</blockquote>' +
-            '<p class="jw-rn-review__meta"><b>익명 (Threads 무료 체험)</b> · 무료 체험으로 받은 후기 · 2026-12-29</p>' +
+            '<blockquote class="jw-rn-review__quote">과거 운이 안풀리는 부분의 <strong class="jw-hl">이유가 너무 명쾌해요</strong>. 잘 보시네요.</blockquote>' +
+            '<p class="jw-rn-review__meta"><b>익명 (Threads 무료 체험)</b> · <span class="jw-nw">2026-12-29</span></p>' +
           '</li>' +
           '<li class="jw-rn-review">' +
-            '<blockquote class="jw-rn-review__quote">제성향 책임감이강하다는점이맞는거같아요!</blockquote>' +
-            '<p class="jw-rn-review__meta"><b>익명 (Threads 무료 체험)</b> · 무료 체험으로 받은 후기 · 2026-12-29</p>' +
+            '<blockquote class="jw-rn-review__quote">제성향 <strong class="jw-hl">책임감이강하다는점이맞는거같아요</strong>!</blockquote>' +
+            '<p class="jw-rn-review__meta"><b>익명 (Threads 무료 체험)</b> · <span class="jw-nw">2026-12-29</span></p>' +
           '</li>' +
         '</ul>' +
         '<p class="jw-rn-reviews__note">※ 무료 체험으로 리포트를 받아 보신 분들이 익명 공개에 동의해 주신 원문 그대로입니다.</p>' +
@@ -626,25 +724,25 @@
       '<section class="jw-rn-cta" id="' + esc(ctaId) + '" aria-labelledby="' + esc(ctaId) + '-title">' +
         '<div class="jw-rn-cta__head">' +
           '<span class="jw-rn-cta__badge">STEP 1 · 연말 첫 주문 특가</span>' +
-          '<span class="jw-rn-cta__price"><s class="jw-rn-was">4,900원</s>2,900원</span>' +
+          '<span class="jw-rn-cta__price"><s class="jw-rn-was">4,900원</s><strong class="jw-hl">2,900원</strong></span>' +
         '</div>' +
         '<p class="jw-rn-cta__loop">' + ctaLoopLine(v) + '</p>' +
         '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">2,900원 시그널 카드에서<br>내 12개월 타이밍 바로 열람</h3>' +
         '<ul class="jw-rn-cta__list">' +
-          '<li><b>치고 나갈 달</b> — 절기 경계일까지 날짜로, 왜 그 달인지 근거와 함께</li>' +
-          '<li><b>두 번째 조심할 달</b> — ' + (cm ? esc(cm) + ' 말고 한 번 더' : '조심할 달 말고 한 번 더') + '</li>' +
-          '<li><b>피할 행동 3줄</b> — 그 달에 피해야 할 선택</li>' +
-          '<li><b>2쪽 근거·해법</b> — 만세력 원국 · 오행 분포 · 점수 근거 · 해법 4줄</li>' +
+          '<li><b class="jw-hl">치고 나갈 달</b> — 절기 경계일까지 날짜로, 왜 <span class="jw-nw">그 달인지</span> 근거와 함께</li>' +
+          '<li><b class="jw-hl">두 번째 조심할 달</b> — ' + (cm ? esc(cm) + ' 말고 한 번 더' : '조심할 달 말고 한 번 더') + '</li>' +
+          '<li><b class="jw-hl">피할 행동 3줄</b> — 그 달에 피해야 할 선택</li>' +
+          '<li><b class="jw-hl">2쪽 근거·해법</b> — 만세력 원국 · 오행 분포 · <span class="jw-nw">점수 근거 · 해법 4줄</span></li>' +
         '</ul>' +
         '<ul class="jw-rn-cta__proof" aria-label="잔월 신뢰 안내">' +
-          '<li><b>제작 착수 전 100% 환불</b></li>' +
+          '<li><b class="jw-hl">제작 착수 전 100% 환불</b></li>' +
           '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
-          '<li><b>절입 시각(KASI) 기준 만세력</b> · 합·충·형 점수 근거 2쪽</li>' +
+          '<li><b>절입 시각(KASI) 기준 만세력</b><br><span class="jw-nw">합·충·형 점수 근거 2쪽</span></li>' +
         '</ul>' +
         '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">치고 나갈 달·피할 행동 3줄, 2,900원으로 보기</button>' +
-        '<p class="jw-rn-cta__helper">입금 확인 후 평균 24시간 내 이메일로 PDF · 착수 전 100% 환불</p>' +
+        '<p class="jw-rn-cta__helper"><strong class="jw-hl jw-nw">입금 확인 후 평균 24시간 내</strong> 이메일로 PDF · <strong class="jw-hl jw-nw">착수 전 100% 환불</strong></p>' +
         /* 2026-12-31 T3: 2,900원 버튼 바로 아래 9,900원 업셀 박스 삭제 — 9,900 안내는 아래 '상품 2가지 길'(pathsHtml)에 그대로 있다. */
-        '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(' + esc(bankName) + (holder ? ' · 예금주 ' + esc(holder) : '') + ')가 바로</b> 뜹니다 · <b>입금 확인 후 평균 24시간</b> 내 이메일로 PDF 발송</p>' +
+        '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(<span class="jw-nw">' + esc(bankName) + ' ·</span> ' + (holder ? '<span class="jw-nw">예금주 ' + esc(holder) + ')가 바로</span>' : '<span class="jw-nw">)가 바로</span>') + '</b> 뜹니다. <b><span class="jw-nw">입금 확인 후 평균 24시간</span> 내</b> 이메일로 PDF 발송</p>' +
         '<p class="jw-rn-cta__note">입금 계좌 바로 보여드려요 · 착수 전 100% 환불' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
       '</section>';
@@ -674,7 +772,7 @@
         '<figure class="jw-rn-quote" aria-label="실제 리포트 풀이 문장 예시">' +
           '<figcaption class="jw-rn-quote__tag">실제 리포트 본문 · ′쉽게 풀면 이런 뜻이에요′ 中</figcaption>' +
           '<blockquote class="jw-rn-quote__text">' +
-            '<p class="jw-rn-quote__p"><span class="jw-rn-quote__mark" aria-hidden="true">“</span>이 사주는 돈이 안 들어오는 게 아니라 들어온 뒤에 새는 게 문제예요. 사람 때문에 쓰는 돈, 시작했다가 접는 일에 들어간 돈이 많아요.</p>' +
+            '<p class="jw-rn-quote__p"><span class="jw-rn-quote__mark" aria-hidden="true">“</span>이 사주는 돈이 안 들어오는 게 아니라 들어온 뒤에 <strong class="jw-hl">새는 게 문제</strong>예요. 사람 때문에 쓰는 돈, 시작했다가 접는 일에 들어간 돈이 많아요.</p>' +
             ' ' +
             '<p class="jw-rn-quote__p">그래서 큰돈보다 작은 돈이 자주 드나드는 구조를 만들면 오히려 남아요.</p>' +
             ' ' +
@@ -729,15 +827,27 @@
     else if (c.headline) why = String(c.headline).replace(/^[^—]*—\s*/, '');
     else why = '겹치는 흐름이 많은 달';
     var month = c.labelText || (yr + '년 ' + (c.startMonth ? c.startMonth + '월' : ''));
+    var monthHtml = esc(month);
+    var mm = String(month).match(/^(.*?)(\d{1,2}월)$/);
+    if (mm) monthHtml = esc(mm[1]) + '<strong class="jw-hl">' + esc(mm[2]) + '</strong>';
     var sub = [c.name || '', c.label ? c.label + '월' : ''].filter(Boolean).join(' · ');
     var span = (c.startText && c.endText) ? (c.startText + ' ~ ' + c.endText) : '';
+    /* 안내 문장 속 경고 어구(충·해·파·형 등)와 앞머리 — 다크 배경 소프트 코랄 */
+    var whyHtml = hlCautionInline(why);
+    var noteHtml = '';
+    if (c.note) {
+      var nm = String(c.note).match(/^(.*?)( — .*)$/);
+      noteHtml = '<p class="jw-rn-caution__note">' + (nm
+        ? '<strong class="jw-hl jw-hl--warn">' + esc(nm[1]) + '</strong>' + esc(nm[2])
+        : hlCautionInline(c.note)) + '</p>';
+    }
     return '' +
       '<section class="jw-rn-card jw-rn-caution" id="jw-rn-caution" aria-labelledby="jw-rn-caution-title">' +
         '<span class="jw-rn-eyebrow">' + esc(yr) + ' ' + esc(gl) + '년 · 무료 공개</span>' +
         '<h3 class="jw-rn-title" id="jw-rn-caution-title">가장 조심할 달</h3>' +
-        '<p class="jw-rn-caution__month">' + esc(month) + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</p>' +
-        '<p class="jw-rn-caution__sub">' + (span ? esc(span) + ' · ' : '') + esc(why) + '</p>' +
-        (c.note ? '<p class="jw-rn-caution__note">' + esc(c.note) + '</p>' : '') +
+        '<p class="jw-rn-caution__month">' + monthHtml + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</p>' +
+        '<p class="jw-rn-caution__sub">' + (span ? esc(span) + ' · ' : '') + whyHtml + '</p>' +
+        noteHtml +
       '</section>';
   }
 
@@ -786,7 +896,9 @@
           '<ul class="jw-rn-path__list">' + list + '</ul>' +
           '<div class="jw-rn-path__actions">' +
             '<button type="button" class="jw-rn-path__btn" data-jw-plan="' + esc(pc.id) + '">' +
-              (pc.id === 'signal' ? '내 2027 타이밍 카드 열기 · ' + esc(price) : esc(price) + '으로 40쪽 종합 신청하기') +
+              (pc.id === 'signal'
+                ? '내 2027 타이밍 카드 열기<br><strong class="jw-hl">' + esc(price) + '</strong>으로 보기'
+                : esc(price) + '으로<br>40쪽 종합 신청하기') +
             '</button>' +
             '<a class="jw-rn-path__link" href="' + esc(detailHref) + '">상세 비교 보기</a>' +
           '</div>' +
@@ -815,7 +927,7 @@
      인라인 주문 폼·select_product 추적과 자동으로 연결된다. */
   var CONCERNS = [
     {
-      id: 'career', tab: '직장·부서이동·이직', mainLabel: '직장·이직 흐름 40쪽 전체 보기',
+      id: 'career', tab: '직장·이직', mainLabel: '직장·이직 흐름 40쪽 전체 보기',
       hook: [
         '지금 자리에서 버텨야 할지, 옮겨야 할지 고민되시죠?',
         '같은 시기라도 사람마다 힘이 실리는 달과 쉬어야 할 달은 다릅니다.',
@@ -870,8 +982,8 @@
           '<p class="jw-rn-concern__toclabel">40쪽 목차 요약</p>' +
           '<ol>' + c.toc.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
         '</div>' +
-        '<button type="button" class="jw-rn-concern__main" data-jw-plan="full" data-concern-main="' + esc(c.id) + '">' + esc(c.mainLabel + ' · ' + fp.price + seats) + '</button>' +
-        '<button type="button" class="jw-rn-concern__sub" data-jw-plan="signal" data-concern-sub="' + esc(c.id) + '">먼저 핵심 2쪽 요약만 보기 · ' + esc(sigPrice) + '</button>' +
+        '<button type="button" class="jw-rn-concern__main" data-jw-plan="full" data-concern-main="' + esc(c.id) + '">' + esc(c.mainLabel) + '<br>' + esc(fp.price + seats) + '</button>' +
+        '<button type="button" class="jw-rn-concern__sub" data-jw-plan="signal" data-concern-sub="' + esc(c.id) + '">먼저 핵심 2쪽 요약만 보기<br><span class="jw-nw">' + esc(sigPrice) + '</span></button>' +
       '</div>';
     }).join('');
     return '' +
@@ -1330,7 +1442,7 @@
     var c = profile.target && profile.target.caution;
     var m = c && c.startMonth ? Number(c.startMonth) : 0;
     if (!m || m < 1 || m > 12) return;
-    txt.innerHTML = '조심할 달은 ' + esc(m) + '월. 치고 나갈 달은?<span>피할 행동 3줄 · 2페이지 카드</span>';
+    txt.innerHTML = '<strong class="jw-hl">조심할 달은 ' + esc(m) + '월</strong>. 치고 나갈 달은?<span><strong class="jw-hl">피할 행동 3줄</strong> · 2페이지 카드</span>';
   }
 
   function mount(el, profile, opts) {

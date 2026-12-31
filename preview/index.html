@@ -488,7 +488,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=15">
+<link rel="stylesheet" href="./renewal.css?v=16">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
@@ -500,12 +500,12 @@
 
   <div class="jw-hero">
     <h1>2027년, 내 사주 여덟 글자와<br><em>가장 조심할 달</em>까지</h1>
-    <p>생년월일만 넣으면 <em>결제·회원가입 없이</em> 지금 이 화면에서 바로 계산해 보여드립니다.</p>
+    <p><strong class="jw-hl">생년월일만 넣으면</strong> <strong class="jw-hl">결제·회원가입 없이</strong><br>지금 이 화면에서 바로 계산해 보여드립니다.</p>
     <ul class="jw-hero__points">
-      <li>사주 8글자 즉시</li>
-      <li>소름 3줄 성격·돈 급소</li>
-      <li>2027 조심할 달 1개</li>
-      <li>치고 나갈 달 · 피할 행동 3줄 잠금</li>
+      <li>사주 <strong class="jw-hl">8글자</strong> 즉시</li>
+      <li>소름 3줄 <strong class="jw-hl">성격·돈 급소</strong></li>
+      <li>2027 <strong class="jw-hl">조심할 달</strong> 1개</li>
+      <li><strong class="jw-hl">치고 나갈 달</strong> · 피할 행동 3줄 잠금</li>
     </ul>
   </div>
 
@@ -513,7 +513,7 @@
     <form class="jw-form" id="jw-form" novalidate>
       <h2 id="jw-title" class="jw-eyebrow" style="margin:0">무료 맛보기</h2>
 
-      <p class="jw-form__lead">필수는 생년월일 하나예요. 나머지는 비워도 바로 계산됩니다.</p>
+      <p class="jw-form__lead"><strong class="jw-hl">필수는 생년월일 하나</strong>예요. 나머지는 비워도 바로 계산됩니다.</p>
 
       <div class="jw-field">
         <span class="jw-field__label">생년월일 <span>양력·음력</span></span>
@@ -538,7 +538,7 @@
       </div>
 
       <details class="jw-form__more">
-        <summary>이름·성별·태어난 시간 넣기 (선택) — 넣으면 2글자 더 정확해져요</summary>
+        <summary><span class="jw-form__more-txt"><span class="jw-form__more-title">이름·성별·태어난 시간 넣기 <em>선택</em></span><span class="jw-form__more-sub">넣으면 2글자 더 정확해져요</span></span></summary>
         <div class="jw-form__more__body">
           <div class="jw-field">
             <label class="jw-field__label" for="jw-name">이름 <span>선택</span></label>
@@ -566,7 +566,7 @@
 
       <button type="submit" class="jw-submit" id="jw-submit">생년월일만으로 내 8글자 무료로 보기</button>
       <p class="jw-error" id="jw-error" role="alert" hidden></p>
-      <p class="jw-form__note">입력한 정보는 이 페이지 안에서만 계산됩니다. 신청 버튼을 누를 때만 주문에 필요한 정보가 전송됩니다.</p>
+      <p class="jw-form__note">입력한 정보는 이 페이지 안에서만 계산됩니다.<br>신청 버튼을 누를 때만 주문에 필요한 정보가 전송됩니다.</p>
     </form>
 
     <div class="jw-result" id="jw-result" hidden></div>
@@ -582,7 +582,7 @@
   <div class="jw-ladder" aria-label="상품 2단 안내">
     <div class="jw-ladder__row">
       <span class="jw-ladder__step">STEP 1</span>
-      <span class="jw-ladder__name">2027 타이밍 시그널 카드<em>치고 나갈 달 · 조심할 달 · 피할 행동 3줄 · 연말 첫 주문 특가</em></span>
+      <span class="jw-ladder__name">2027 타이밍 시그널 카드<em><span class="jw-nw">치고 나갈 달</span> · <span class="jw-nw">조심할 달</span> · <span class="jw-nw">피할 행동 3줄</span> · <span class="jw-nw">연말 첫 주문 특가</span></em></span>
       <span class="jw-ladder__price"><s class="jw-was">4,900원</s>2,900원</span>
     </div>
     <!-- [특가 기간 숨김 · 2026-12-26] A(고민 1개 + 고전 원문 처방전 · 9,900원)는 B 특가와 가격이 겹쳐 2단으로 정리하며 숨김.
@@ -595,18 +595,18 @@
     -->
     <div class="jw-ladder__row">
       <span class="jw-ladder__step">STEP 2</span>
-      <span class="jw-ladder__name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em>5대 고전 리포트 + 2027 월별 흐름 별첨 · 선착순 10명 한정 특가</em></span>
+      <span class="jw-ladder__name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em>5대 고전 리포트 + 2027 월별 흐름 별첨 · <span class="jw-nw">선착순 10명 한정 특가</span></em></span>
       <span class="jw-ladder__price"><s class="jw-was">24,900원</s>9,900원</span>
     </div>
   </div>
 
-  <p style="text-align:center;font-size:13px;color:var(--jw-muted);margin:22px 0 6px">내 일간이 뭔지 모르겠다면 <a href="../guide/" style="color:var(--jw-gold-soft)">2027 정미년 10천간 일간별 신년운세 — 갑목부터 계수까지</a></p>
+  <p class="jw-guide-line" style="text-align:center;font-size:13px;color:var(--jw-muted);margin:22px 0 6px">내 일간이 뭔지 모르겠다면 <a href="../guide/" style="color:var(--jw-gold-soft)">2027 정미년 10천간 일간별 신년운세 — 갑목부터 계수까지</a></p>
   <footer class="jw-footer">
     <p>잔월의 무료 맛보기는 전통 명리 이론을 참고자료로 제공합니다. 미래를 확정하거나 의학·법률·투자 판단을 대신하지 않습니다.</p>
     <p>생년월일과 태어난 시간은 주문에 필요한 범위에서만 사용하며, 공개 댓글로는 받지 않습니다.</p>
     <p>광고 성과 측정을 위해 Meta 픽셀을 사용합니다 — 생년월일 등 개인정보는 전송하지 않습니다.</p>
     <p class="jw-footer__review"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdgFCauCkFnUgPJq6oIvWtjrP_2xuD7llxnT5d9QzhH0lV--w/viewform" target="_blank" rel="noopener">후기 남기기</a></p>
-    <p><a href="../guide/">2027 정미년 10천간 일간별 신년운세</a> · <a href="../">잔월 리포트</a> · <a href="../link/">링크 모음</a> · <a href="../privacy/">개인정보 처리방침</a></p>
+    <p><a href="../guide/">2027 정미년 10천간 일간별 신년운세</a> · <a href="../">잔월 리포트</a> · <a href="../link/">링크 모음</a> · <a href="../privacy/" class="jw-nw">개인정보 처리방침</a></p>
   </footer>
 </div>
 
@@ -614,7 +614,7 @@
 <script src="../tracking.js"></script>
 <script src="./saju_widget.js?v=13"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=17"></script>
+<script src="./renewal.js?v=18"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------

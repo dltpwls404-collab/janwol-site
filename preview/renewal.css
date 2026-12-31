@@ -1083,3 +1083,69 @@ body{
   .jw-rn-ohang{padding:13px 12px}
   .jw-rn-ohang__type{font-size:17px}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑫ 2026-12-31 모바일 타이포그래피 · 핵심 문맥 강조 폴리시
+   ──────────────────────────────────────────────────────────────────────────
+   · 한글은 단어 안에서 끊지 않는다(word-break:keep-all). 긴 단어·URL만 예외(overflow-wrap)
+   · 제목·버튼·짧은 안내는 balance, 본문은 pretty — 끝줄에 한 단어만 홀로 떨어지는 고아 줄을 줄인다
+   · 핵심 문맥 강조(.jw-hl): 다크 배경엔 따뜻한 골드 #F2D794(보조 #E7C980)
+     · 경고 문맥(.jw-hl--warn): 다크 배경 소프트 코랄 #F0A48C / 종이 카드 딥 테라코타 #B2432F
+     · 종이 카드(.jw-rn-gist · .jw-rn-quote): 딥 브론즈 #8C5A16
+     · 명도 대비 — 골드 #F2D794 vs #0a0b0e ≈ 14:1, 브론즈 #8C5A16 vs #fffdf7 ≈ 5.8:1,
+       테라코타 #B2432F vs #fffdf7 ≈ 5.5:1 → 모두 WCAG AA(4.5:1) 이상
+   ══════════════════════════════════════════════════════════════════════════ */
+body,button,input,select,textarea{word-break:keep-all;overflow-wrap:break-word}
+.jw-sticky,.jw-sticky__txt{word-break:keep-all;overflow-wrap:break-word}
+:where(.jw-page p,.jw-page li,.jw-page figcaption,.jw-page summary,.jw-page label,.jw-rn p,.jw-rn li,.jw-rn blockquote,.jw-rn dd,.jw-rn figcaption,.jw-sticky__txt){text-wrap:pretty}
+.jw-hero h1,.jw-hero p,.jw-free__title,.jw h2,.jw h3,.jw-form__lead,.jw-form__note,.jw-submit,
+.jw-rn-title,.jw-rn-sub,.jw-rn-caution__sub,.jw-rn-caution__note,.jw-rn-cta__title,.jw-rn-cta__helper,
+.jw-rn-cta__note,.jw-rn-cta__trust,.jw-rn-cta__btn,.jw-rn-cta__badge,.jw-rn-path__btn,.jw-rn-path__name,
+.jw-rn-concern__main,.jw-rn-concern__sub,.jw-rn-concern__tab,.jw-rn-reviews__title,.jw-rn-reviews__lead,
+.jw-rn-ohang__type,.jw-rn-ohang__note,.jw-order__assure,.jw-order__lead,
+.jw-rn-more__note,.jw-rn-more__head h3,.jw-rn-more__head p,.jw-rn-gaeun__more,.jw-rn-gaeun__title,
+.jw-rn-sample__head h3,.jw-ladder__name,.jw-ladder__name em,.jw-sticky__txt,.jw-guide-line,
+.jw-rn-gist__hook,.jw-rn-sample__back,.jw-rn-vault__head h3,.jw-rn-vault__head p,.jw-rn-reviews__note,
+.jw-rn-path__meta,.jw-rn-vault__hint,.jw-footer p,.jw-rn-sharecard__head p,.jw-rn-cta__list li,
+.jw-rn-sample__more{text-wrap:balance}
+.jw-rn-cta__note a{white-space:nowrap}
+.jw-nw{white-space:nowrap}
+
+/* ── 핵심 문맥 강조 ─────────────────────────────────────────────── */
+.jw-hl{font-weight:700;color:#F2D794}
+.jw-hl--soft{color:#E7C980}
+.jw-hl--warn{color:#F0A48C}
+/* 종이(밝은) 카드 위 — 깊은 브론즈 · 딥 테라코타 */
+.jw-rn-gist .jw-hl,.jw-rn-quote .jw-hl{color:#8C5A16}
+.jw-rn-gist__hook .jw-hl{color:#8C5A16}
+.jw-rn-gist__item--caution .jw-rn-gist__text .jw-hl,
+.jw-rn-gist .jw-hl--warn{color:#B2432F}
+
+/* 랜딩 히어로 · 칩 · 폼 안내 */
+.jw-hero h1 em{color:#F2D794;border-bottom-color:rgba(242, 215, 148, 0.5)}
+.jw-hero p .jw-hl{color:#F2D794}
+.jw-hero__points li .jw-hl{color:#F2D794;font-weight:700}
+.jw-form__lead .jw-hl{color:#F2D794}
+
+/* 접힌 선택 항목 summary — 두 줄 고정(제목 + 보조 설명) */
+.jw-form__more-txt{display:grid;gap:2px;min-width:0;text-wrap:balance}
+.jw-form__more-title{display:block}
+.jw-form__more-txt em{font-style:normal;font-size:11px;font-weight:400;color:var(--jw-rn-text-dim);border:1px solid var(--jw-rn-border-soft);border-radius:999px;padding:1px 7px;margin-left:4px;line-height:1.5;vertical-align:1px;white-space:nowrap}
+.jw-form__more-sub{display:block;font-size:11.5px;font-weight:400;color:var(--jw-rn-text-dim)}
+
+/* 2027 가장 조심할 달 카드 */
+.jw-rn-caution__month .jw-hl{color:#F2D794;font-weight:700}
+.jw-rn-caution__sub .jw-hl--warn,.jw-rn-caution__note .jw-hl--warn{color:#F0A48C}
+
+/* 1차 2,900원 CTA 카드 */
+.jw-rn-cta__price .jw-hl{color:#F2D794;font-weight:700}
+.jw-rn-cta__loop .jw-hl{color:#F2D794}
+.jw-rn-cta__list .jw-hl{color:#E7C980}
+.jw-rn-cta__proof .jw-hl{color:#F2D794}
+.jw-rn-cta__helper .jw-hl{color:#F2D794}
+
+/* 실제 체험 후기 2건 */
+.jw-rn-review__quote .jw-hl{color:#F2D794}
+
+/* 하단 고정 CTA */
+.jw-sticky__txt .jw-hl,.jw-sticky__txt span .jw-hl{color:#F2D794;font-weight:700}
