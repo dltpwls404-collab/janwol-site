@@ -1877,3 +1877,5 @@ body.jw-sheet-open{overflow:hidden}
 .jw-order__chips{gap:14px; margin:0 0 4px}
 .jw-order .jw-row--3{gap:6px}
 .jw-order .jw-row--3 select{padding-left:8px; padding-right:24px; font-size:15px}
+/* 접수 폼으로 자동 스크롤될 때 상단 28px 챕터 바에 제목이 가리지 않게 */
+.jw-order{scroll-margin-top:44px}
