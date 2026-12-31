@@ -35,6 +35,37 @@
   };
   var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>';
 
+  /* ── 패키지 B (2026-12-31) — 주사 인장(도장) · 한글 챕터 · 12개월 달력 ──────
+     · 인장은 외부 이미지 없이 인라인 SVG 하나(rect 2장 + 글자). data URI 아님. */
+  function sealSvg(txt) {
+    var s = String(txt == null ? '' : txt);
+    if (s.length <= 1) {
+      return '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
+        '<g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1.7" y="1.7" width="36.6" height="36.6" rx="2.4"></rect>' +
+        '<rect x="5.7" y="5.7" width="28.6" height="28.6" rx="0.6" stroke-width="1"></rect></g>' +
+        '<text x="20" y="21.3" text-anchor="middle" dominant-baseline="central" font-size="21" fill="currentColor">' + esc(s) + '</text></svg>';
+    }
+    return '<svg viewBox="0 0 40 62" aria-hidden="true" focusable="false">' +
+      '<g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1.7" y="1.7" width="36.6" height="58.6" rx="2.4"></rect>' +
+      '<rect x="5.5" y="5.5" width="29" height="51" rx="0.6" stroke-width="1"></rect></g>' +
+      '<text x="20" y="19" text-anchor="middle" dominant-baseline="central" font-size="17" fill="currentColor">' + esc(s.charAt(0)) + '</text>' +
+      '<text x="20" y="42" text-anchor="middle" dominant-baseline="central" font-size="17" fill="currentColor">' + esc(s.charAt(1)) + '</text></svg>';
+  }
+  function sealHtml(txt, cls) {
+    return '<span class="jw-seal' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + sealSvg(txt) + '</span>';
+  }
+  var CHAPTERS = {
+    1: { no: '一', name: '기질' },
+    2: { no: '二', name: '주의할 달' },
+    3: { no: '三', name: '2027 풀이' },
+    4: { no: '四', name: '깊이 보기' }
+  };
+  function chHead(n) {
+    var c = CHAPTERS[n];
+    if (!c) return '';
+    return '<header class="jw-ch"><span class="jw-ch__no">' + c.no + '</span><span class="jw-ch__dot" aria-hidden="true">·</span><span class="jw-ch__name">' + esc(c.name) + '</span></header>';
+  }
+
   var state = { pool: null };
 
   function esc(v) {
@@ -348,8 +379,9 @@
     var ot = ohangType(v);
     if (!ot) return '';
     return '' +
-      '<section class="jw-rn-ohang" id="jw-rn-ohang" data-ohang="' + esc(ot.element) + '" data-ohang-variant="' + esc(ot.variant) + '" aria-label="오행 성향 유형">' +
-        '<span class="jw-rn-ohang__label">오행 성향 유형</span>' +
+      '<section class="jw-rn-ohang jw-sec" id="jw-rn-ohang" data-chapter="1" data-ohang="' + esc(ot.element) + '" data-ohang-variant="' + esc(ot.variant) + '" aria-label="오행 성향 유형">' +
+        chHead(1) +
+        '<p class="jw-rn-ohang__label">오행 성향 유형</p>' +
         '<strong class="jw-rn-ohang__type">' + esc(ot.title) + '</strong>' +
         '<span class="jw-rn-ohang__note">' + esc(ot.nuance) + '</span>' +
       '</section>';
@@ -397,9 +429,10 @@
     if (v.strength) bits.push('<b>' + esc(v.strength) + '</b>');
 
     return '' +
-      '<section class="jw-rn-card" id="jw-rn-pillars" aria-labelledby="jw-rn-pillars-title">' +
-        '<span class="jw-rn-eyebrow">만세력 · 시·일·월·년</span>' +
+      '<section class="jw-rn-card jw-sec" id="jw-rn-pillars" data-chapter="3" aria-labelledby="jw-rn-pillars-title">' +
+        chHead(3) +
         '<h3 class="jw-rn-title" id="jw-rn-pillars-title">여덟 글자 만세력 표</h3>' +
+        '<p class="jw-rn-kicker">시주 · 일주 · 월주 · 년주</p>' +
         html +
         '<p class="jw-rn-pillars__meta">' + bits.join(' · ') +
           ((v.saju && v.saju.dayShifted) ? ' · 23시 이후 출생이라 일주를 다음 날로 계산' : '') + '</p>' +
@@ -427,14 +460,19 @@
       }).join('') + '</div>' +
       '<div class="jw-rn-stack__scale" aria-hidden="true"><span>0%</span><span>여덟 글자 100%</span><span>100%</span></div>';
 
-    var rows = ELEMENTS.map(function (el) {
+    var rows = ELEMENTS.map(function (el, ri) {
       var c = counts[el], pct = pp.pct[el];
-      var cls = 'jw-rn-row ' + EL_CLASS[el] + (c === 0 ? ' is-zero' : '') + (top.indexOf(el) >= 0 && max > min ? ' is-top' : '');
-      return '<div class="' + cls + '" data-element="' + el + '">' +
+      var zero = c === 0;
+      var cls = 'jw-rn-row ' + EL_CLASS[el] + (zero ? ' is-zero' : '') + (top.indexOf(el) >= 0 && max > min ? ' is-top' : '');
+      return '<div class="' + cls + '" data-element="' + el + '" style="--i:' + ri + '">' +
         '<span class="jw-rn-row__name">' + el + '<em>' + EL_HANJA[el] + '</em>' +
           (top.indexOf(el) >= 0 && max > min ? '<i class="jw-rn-row__tag">최다</i>' : '') + '</span>' +
-        '<span class="jw-rn-track" role="presentation"><span class="jw-rn-fill" style="width:' + pct + '%"></span></span>' +
-        '<span class="jw-rn-row__val"><b>' + c + '</b>개<em>' + pct + '%</em></span>' +
+        '<span class="jw-rn-track" role="presentation">' +
+          (zero
+            ? '<i class="jw-rn-row__stamp" aria-hidden="true">' + sealSvg('缺') + '</i>'
+            : '<span class="jw-rn-fill" style="--pct:' + (pct / 100) + '"></span>') +
+        '</span>' +
+        '<span class="jw-rn-row__val"><b data-count="' + c + '">' + c + '</b>개<em data-count="' + pct + '" data-suffix="%">' + pct + '%</em></span>' +
       '</div>';
     }).join('');
 
@@ -459,7 +497,7 @@
     }
 
     return '' +
-      '<section class="jw-rn-card jw-rn-balance" id="jw-rn-balance" aria-labelledby="jw-rn-balance-title">' +
+      '<section class="jw-rn-card jw-rn-balance jw-sec" id="jw-rn-balance" data-chapter="3" aria-labelledby="jw-rn-balance-title">' +
         '<div class="jw-rn-balance__head">' +
           '<h3 id="jw-rn-balance-title">오행 밸런스 게이지 <span>여덟 글자 기준</span></h3>' +
           '<span class="jw-rn-balance__total">총 <b>' + total + '</b>글자</span>' +
@@ -470,12 +508,54 @@
       '</section>';
   }
 
-  /* ── ③ 소름 3줄 급소 카드 ─────────────────────────────────────── */
+  /* ── ③ 소름 3줄 급소 카드 (패키지 B: 종이 한지 카드 + 근거 아코디언) ── */
+  function gistWhy(v, lk) {
+    /* 근거 3칸 — 이미 계산된 일주·십성·오행·조심할 달 값만 사실대로 적는다(새 추정 없음) */
+    var e = (lk && lk.entry) || {};
+    var ilju = v.ilju || {};
+    var st = [];
+    if (lk && lk.source === 'ilju') st.push('일주 ' + esc((ilju.hanja ? ilju.hanja + ' ' : '') + (ilju.key || lk.key || '')));
+    else if (e.stem) st.push('일간 ' + esc(e.stem + (e.stem_hanja ? ' ' + e.stem_hanja : '')));
+    if (v.strength) st.push(esc(v.strength));
+    if (lk && lk.hook) st.push('십성 보정 ' + esc(lk.hook.label));
+    var s1 = esc('기질 문장은 ' + (st.length ? st.join(' · ') : '일주 풀이') + '에서 나왔습니다.');
+
+    var cnt = v.counts || {};
+    var zeros = ELEMENTS.filter(function (el) { return (Number(cnt[el]) || 0) === 0; });
+    var mx = 0;
+    ELEMENTS.forEach(function (el) { if ((Number(cnt[el]) || 0) > mx) mx = Number(cnt[el]) || 0; });
+    var tops = ELEMENTS.filter(function (el) { return (Number(cnt[el]) || 0) === mx && mx > 0; });
+    var dist = ELEMENTS.map(function (el) { return el + ' ' + (Number(cnt[el]) || 0) + '개'; }).join(' · ');
+    var s2 = '여덟 글자 오행 분포는 ' + esc(dist) + '.';
+    if (zeros.length) s2 += ' ' + esc(zeros.join('·')) + ' 기운이 0개로 비어 있습니다.';
+    else if (tops.length) s2 += ' ' + esc(tops.join('·')) + ' 기운이 ' + mx + '개로 가장 많습니다.';
+
+    var t = v.target || {};
+    var c = t.caution;
+    var yr = v.year;
+    var gl = (v.targetGanji && v.targetGanji.label) || '정미';
+    var s3;
+    if (c) {
+      var w = (c.careWhy && c.careWhy[0] && c.careWhy[0].text) || c.headline || '';
+      s3 = esc(yr + ' ' + gl + '년 기준 가장 조심할 달은 ' + (c.startMonth || '') + '월' +
+        (c.label ? ' (' + c.label + '월 · ' + (c.startText || '') + '~' + (c.endText || '') + ')' : '') + '.') +
+        (w ? ' ' + esc(String(w)) + '.' : '');
+    } else {
+      s3 = esc(yr + ' ' + gl + '년에는 사주와 크게 부딪히는 달이 없습니다.');
+    }
+    return [s1, s2, s3];
+  }
+
+  function gistWhyBlock(why, i, id) {
+    return '<button type="button" class="jw-rn-gist__why" aria-expanded="false" aria-controls="' + id + '" data-jw-why="' + id + '">왜? <span>근거</span></button>' +
+      '<div class="jw-rn-gist__whybody" id="' + id + '" hidden><p>' + why[i] + '</p></div>';
+  }
+
   function gistHtml(v, lk) {
     if (!lk.entry) {
-      return '<article class="jw-rn-card jw-rn-gist" id="jw-rn-gist">' +
+      return '<article class="jw-rn-card jw-rn-gist jw-sec" id="jw-rn-gist" data-chapter="1">' +
         '<div class="jw-rn-gist__body">' +
-        '<span class="jw-rn-eyebrow">소름 3줄 · 성격·돈 급소</span>' +
+        chHead(1) +
         '<h3 class="jw-rn-title">급소 3줄을 찾지 못했습니다</h3>' +
         '<p class="jw-rn-sub">카피 풀(ilju · day_master_strength)에 이 사주의 키가 없습니다. 키: ' +
           esc(lk.iljuKey || lk.dmKey || '없음') + '</p></div></article>';
@@ -492,28 +572,29 @@
     var hookHtml = lk.hook
       ? '<p class="jw-rn-gist__hook"><span>＋</span><b>' + esc(lk.hook.label) + ' 보정 한 줄</b>' + hlGist(lk.hook.money_pattern, 'money') + '</p>'
       : '';
+    var whys = gistWhy(v, lk);
 
     return '' +
-      '<article class="jw-rn-card jw-rn-gist" id="jw-rn-gist" aria-labelledby="jw-rn-gist-title">' +
+      '<article class="jw-rn-card jw-rn-gist jw-sec" id="jw-rn-gist" data-chapter="1" aria-labelledby="jw-rn-gist-title">' +
         '<div class="jw-rn-gist__body">' +
-        '<span class="jw-rn-eyebrow">소름 3줄 · 성격·돈 급소</span>' +
+        '<p class="jw-rn-kicker">급소 3줄 · 성격과 돈</p>' +
         '<h3 class="jw-rn-title" id="jw-rn-gist-title">' + (v.name === '당신' ? '당신' : esc(v.name) + ' 님') + '의 급소 3줄</h3>' +
         '<p class="jw-rn-sub">' + subBits.join(' · ') + '</p>' +
         '<ol class="jw-rn-gist__list">' +
-          '<li class="jw-rn-gist__item">' +
+          '<li class="jw-rn-gist__item" data-gist="1">' +
             '<span class="jw-rn-gist__no" aria-hidden="true">01</span>' +
-            '<div><span class="jw-rn-gist__label">타고난 기질 급소</span>' +
-            '<p class="jw-rn-gist__text">' + hlGist(e.personality_weakness, 'persona') + '</p></div>' +
+            '<div class="jw-rn-gist__col"><span class="jw-rn-gist__label">타고난 기질 급소</span>' +
+            '<p class="jw-rn-gist__text">' + hlGist(e.personality_weakness, 'persona') + '</p>' + gistWhyBlock(whys, 0, 'jw-gist-why-0') + '</div>' +
           '</li>' +
-          '<li class="jw-rn-gist__item">' +
+          '<li class="jw-rn-gist__item" data-gist="2">' +
             '<span class="jw-rn-gist__no" aria-hidden="true">02</span>' +
-            '<div><span class="jw-rn-gist__label">돈 새는 패턴</span>' +
-            '<p class="jw-rn-gist__text">' + hlGist(e.money_pattern, 'money') + '</p></div>' +
+            '<div class="jw-rn-gist__col"><span class="jw-rn-gist__label">돈 새는 패턴</span>' +
+            '<p class="jw-rn-gist__text">' + hlGist(e.money_pattern, 'money') + '</p>' + gistWhyBlock(whys, 1, 'jw-gist-why-1') + '</div>' +
           '</li>' +
-          '<li class="jw-rn-gist__item jw-rn-gist__item--caution">' +
+          '<li class="jw-rn-gist__item jw-rn-gist__item--caution" data-gist="3">' +
             '<span class="jw-rn-gist__no" aria-hidden="true">03</span>' +
-            '<div><span class="jw-rn-gist__label">' + esc(v.year) + ' ' + esc((v.targetGanji && v.targetGanji.label) || '정미') + '년 주의점</span>' +
-            '<p class="jw-rn-gist__text">' + hlGist(e.year_2027_caution, 'caution') + '</p></div>' +
+            '<div class="jw-rn-gist__col"><span class="jw-rn-gist__label">' + esc(v.year) + ' ' + esc((v.targetGanji && v.targetGanji.label) || '정미') + '년 주의점</span>' +
+            '<p class="jw-rn-gist__text">' + hlGist(e.year_2027_caution, 'caution') + '</p>' + gistWhyBlock(whys, 2, 'jw-gist-why-2') + '</div>' +
           '</li>' +
         '</ol>' +
         hookHtml +
@@ -622,9 +703,10 @@
     ];
 
     return '' +
-      '<section class="jw-rn-vault" id="jw-rn-vault" aria-labelledby="jw-rn-vault-title">' +
+      '<section class="jw-rn-vault jw-sec" id="jw-rn-vault" data-chapter="4" aria-labelledby="jw-rn-vault-title">' +
         '<div class="jw-rn-vault__head">' +
-          '<span class="jw-rn-eyebrow">' + esc(yr) + ' ' + esc(gl) + '년 · 2,900원 카드에 담기는 것</span>' +
+          chHead(4) +
+          '<p class="jw-rn-kicker">' + esc(yr) + ' ' + esc(gl) + '년 · 2,900원 카드에 담기는 것</p>' +
           '<h3 id="jw-rn-vault-title">무료 결과에는 아직 없는 3가지</h3>' +
           '<p>무료 맛보기에서 ′가장 조심할 달′까지 열었습니다. 나머지 세 가지는 2,900원 시그널 카드(A4 2쪽 PDF)에 담겨 있습니다.</p>' +
         '</div>' +
@@ -692,8 +774,8 @@
      원문 그대로 옮긴다. 새 후기 창작·각색·수치 과장 없음. */
   function reviewsHtml() {
     return '' +
-      '<section class="jw-rn-reviews" id="jw-rn-reviews" aria-labelledby="jw-rn-reviews-title">' +
-        '<span class="jw-rn-eyebrow">실제 후기 · 무료 체험 2건</span>' +
+      '<section class="jw-rn-reviews jw-sec" id="jw-rn-reviews" data-chapter="2" aria-labelledby="jw-rn-reviews-title">' +
+        '<p class="jw-rn-kicker">실제 후기 · 무료 체험 2건</p>' +
         '<h3 class="jw-rn-reviews__title" id="jw-rn-reviews-title">먼저 받아 본 분들이 남긴 말</h3>' +
         '<p class="jw-rn-reviews__lead">무료 맛보기 체험단이 남긴 원문 그대로의 후기입니다</p>' +
         '<ul class="jw-rn-reviews__list">' +
@@ -721,9 +803,9 @@
     var c = v.target && v.target.caution;
     var cm = (c && c.startMonth) ? c.startMonth + '월' : '';
     return '' +
-      '<section class="jw-rn-cta" id="' + esc(ctaId) + '" aria-labelledby="' + esc(ctaId) + '-title">' +
+      '<section class="jw-rn-cta jw-sec" id="' + esc(ctaId) + '" data-chapter="2" aria-labelledby="' + esc(ctaId) + '-title">' +
         '<div class="jw-rn-cta__head">' +
-          '<span class="jw-rn-cta__badge">STEP 1 · 연말 첫 주문 특가</span>' +
+          '<span class="jw-rn-cta__badge">' + sealHtml('券', 'jw-seal--xs') + '<span>연말 첫 주문 특가</span></span>' +
           '<span class="jw-rn-cta__price"><s class="jw-rn-was">4,900원</s><strong class="jw-hl">2,900원</strong></span>' +
         '</div>' +
         '<p class="jw-rn-cta__loop">' + ctaLoopLine(v) + '</p>' +
@@ -763,9 +845,9 @@
   function sampleHtml(v) {
     var fp = fullPlanText();
     return '' +
-      '<section class="jw-rn-sample" id="jw-rn-sample" aria-labelledby="jw-rn-sample-title">' +
+      '<section class="jw-rn-sample jw-sec" id="jw-rn-sample" data-chapter="4" aria-labelledby="jw-rn-sample-title">' +
         '<div class="jw-rn-sample__head">' +
-          '<span class="jw-rn-eyebrow">실제 리포트 미리보기</span>' +
+          '<p class="jw-rn-kicker">실제 리포트 미리보기</p>' +
           '<h3 id="jw-rn-sample-title">잔월 리포트는 이렇게 생겼습니다</h3>' +
           '<p>종합(40쪽) 리포트의 실제 본문과 ′한눈에 보기′ 발췌입니다. 2,900원 시그널 카드는 카드 1쪽 + 근거·해법 1쪽, A4 2쪽 PDF로 옵니다.</p>' +
         '</div>' +
@@ -816,6 +898,49 @@
   /* ── ④-b 무료 공개: 2027 가장 조심할 달 ──────────────────────────
      live 위젯이 무료로 계산해 주는 조심할 달(profile.target.caution)을
      리뉴얼 카드 톤으로 그대로 보여 줍니다. (히어로·meta·공유 문구가 약속하는 무료 값) */
+  /* ── 12개월 달력 (패키지 B ①) — 1월 → 12월 띠가 스크롤에 따라 흐르다
+     계산된 조심할 달에서 멈추고 주사 인장이 '쿵' 찍힌다. 기본(CSS만·reduced-motion)은
+     가로 스크롤 달력 + 인장이 이미 찍힌 최종 상태로 보인다. scroll.js가 .is-live를 붙이면
+     sticky pin 스크롤 모드로 바뀐다. */
+  function calHtml(v) {
+    var t = v.target || {};
+    var c = t.caution;
+    var months = (t.months || []).slice();
+    if (!c || !months.length) return '';
+    months.sort(function (a, b) { return (Number(a.startMonth) || 0) - (Number(b.startMonth) || 0); });
+    var ci = -1;
+    for (var i = 0; i < months.length; i++) {
+      var m = months[i];
+      if ((c.label && m.label === c.label && m.startMonth === c.startMonth) || (c.no && m.no === c.no)) { ci = i; break; }
+    }
+    if (ci < 0) return '';
+    var items = months.map(function (m, idx) {
+      var isC = idx === ci;
+      var ym = String(m.labelText || '').match(/^(\d{4})년/);
+      var otherYear = ym && String(ym[1]) !== String(v.year) ? ym[1].slice(2) : '';
+      return '<li class="jw-cal__m' + (isC ? ' is-caution' : '') + '" data-i="' + idx + '"' + (isC ? ' data-caution="1"' : '') + '>' +
+        '<span class="jw-cal__yr"' + (otherYear ? '' : ' aria-hidden="true"') + '>' + (otherYear ? '′' + esc(otherYear) : ' ') + '</span>' +
+        '<span class="jw-cal__no">' + esc(m.startMonth) + '</span><span class="jw-cal__unit">월</span>' +
+        '<span class="jw-cal__ganji">' + esc(m.label) + '</span>' +
+        (isC ? '<span class="jw-cal__tag">조심</span>' : '') +
+      '</li>';
+    }).join('');
+    return '' +
+      '<div class="jw-cal" id="jw-cal" data-caution-index="' + ci + '" data-caution-month="' + esc(c.startMonth) + '" style="--ci:' + ci + '">' +
+        '<div class="jw-cal__pin">' +
+          '<p class="jw-cal__lead">열두 달 중, 내게 가장 조심할 달</p>' +
+          '<p class="jw-cal__cap"><span>' + esc(v.year) + ' ' + esc((v.targetGanji && v.targetGanji.label) || '정미') + '년 · 열두 달</span><span>조심할 달에서 멈춥니다</span></p>' +
+          '<div class="jw-cal__window">' +
+            '<div class="jw-cal__rail">' +
+              '<ol class="jw-cal__track" aria-label="' + esc(v.year) + '년 열두 달 달력">' + items + '</ol>' +
+              '<span class="jw-cal__stamp" aria-hidden="true">' + sealSvg('조심') + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="jw-cal__hint" aria-hidden="true">스크롤하면 달력이 흐르고, 멈추는 달에 도장이 찍힙니다</p>' +
+        '</div>' +
+      '</div>';
+  }
+
   function cautionHtml(v) {
     var t = v.target || {};
     var c = t.caution;
@@ -842,11 +967,12 @@
         : hlCautionInline(c.note)) + '</p>';
     }
     return '' +
-      '<section class="jw-rn-card jw-rn-caution" id="jw-rn-caution" aria-labelledby="jw-rn-caution-title">' +
-        '<span class="jw-rn-eyebrow">' + esc(yr) + ' ' + esc(gl) + '년 · 무료 공개</span>' +
+      '<section class="jw-rn-card jw-rn-caution jw-sec" id="jw-rn-caution" data-chapter="2" aria-labelledby="jw-rn-caution-title">' +
+        chHead(2) +
         '<h3 class="jw-rn-title" id="jw-rn-caution-title">가장 조심할 달</h3>' +
         '<p class="jw-rn-caution__month">' + monthHtml + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</p>' +
         '<p class="jw-rn-caution__sub">' + (span ? esc(span) + ' · ' : '') + whyHtml + '</p>' +
+        calHtml(v) +
         noteHtml +
       '</section>';
   }
@@ -886,7 +1012,7 @@
       return '' +
         '<article class="jw-rn-path ' + pc.cls + '" data-path="' + esc(pc.id) + '">' +
           '<div class="jw-rn-path__top">' +
-            '<span class="jw-rn-path__tags"><span class="jw-rn-path__step">' + esc('STEP ' + (idx + 1) + ' · ' + pc.stepTail) + '</span>' +
+            '<span class="jw-rn-path__tags"><span class="jw-rn-path__step">' + sealHtml('券', 'jw-seal--xs') + '<span>' + esc((idx === 0 ? '一' : '二') + ' · ' + pc.stepTail) + '</span></span>' +
               (saleLabel ? '<span class="jw-rn-path__sale">' + esc(saleLabel) + '</span>' : '') +
             '</span>' +
             '<span class="jw-rn-path__price">' + (regPrice ? '<s class="jw-rn-was">' + esc(regPrice) + '</s>' : '') + esc(price) + '</span>' +
@@ -909,9 +1035,9 @@
       ? '가볍게 타이밍만 볼지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.'
       : '가볍게 타이밍만 볼지, 고민 하나를 파고들지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.';
     return '' +
-      '<section class="jw-rn-more" id="jw-rn-more" aria-labelledby="jw-rn-more-title">' +
+      '<section class="jw-rn-more jw-sec" id="jw-rn-more" data-chapter="4" aria-labelledby="jw-rn-more-title">' +
         '<div class="jw-rn-more__head">' +
-          '<span class="jw-rn-eyebrow">더 깊이 · 상품 ' + n + '가지 길</span>' +
+          '<p class="jw-rn-kicker">더 깊이 · 상품 ' + n + '가지 길</p>' +
           '<h3 id="jw-rn-more-title">상황에 맞게 더 깊이 보는 ' + n + '가지 길</h3>' +
           '<p>' + lead + '</p>' +
         '</div>' +
@@ -987,9 +1113,9 @@
       '</div>';
     }).join('');
     return '' +
-      '<section class="jw-rn-concern" id="jw-rn-concern" aria-labelledby="jw-rn-concern-title">' +
+      '<section class="jw-rn-concern jw-sec" id="jw-rn-concern" data-chapter="4" aria-labelledby="jw-rn-concern-title">' +
         '<div class="jw-rn-concern__head">' +
-          '<span class="jw-rn-eyebrow">40쪽 리포트 · 내 고민별 목차</span>' +
+          '<p class="jw-rn-kicker">40쪽 리포트 · 내 고민별 목차</p>' +
           '<h3 id="jw-rn-concern-title">내 고민 선택</h3>' +
           '<p class="jw-rn-concern__lead">내 고민을 누르면 40쪽 리포트에서 어떤 내용이 담기는지 바로 미리 볼 수 있어요.</p>' +
         '</div>' +
@@ -1018,6 +1144,23 @@
           if (panels[k].getAttribute('data-concern-panel') === id) panels[k].hidden = false;
         }
         track('select_concern', { extra: 'concern=' + id });
+      });
+    }
+  }
+
+  /* 급소 3줄 '왜?' 근거 아코디언 (패키지 B ④) — 버튼 하나로 근거 문장을 펼친다 */
+  function wireGist(el) {
+    var btns = el.querySelectorAll('[data-jw-why]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var id = this.getAttribute('data-jw-why');
+        var body = document.getElementById(id);
+        if (!body) return;
+        var open = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', open ? 'false' : 'true');
+        body.hidden = open;
+        this.classList.toggle('is-open', !open);
+        track('gist_why_toggle', { extra: 'id=' + id + ' open=' + (!open ? '1' : '0') });
       });
     }
   }
@@ -1325,9 +1468,9 @@
 
   function shareCardHtml(v) {
     return '' +
-      '<section class="jw-rn-sharecard" id="jw-rn-sharecard" aria-labelledby="jw-rn-sharecard-title">' +
+      '<section class="jw-rn-sharecard jw-sec" id="jw-rn-sharecard" data-chapter="3" aria-labelledby="jw-rn-sharecard-title">' +
         '<div class="jw-rn-sharecard__head">' +
-          '<span class="jw-rn-eyebrow">공유용 · 한 장 결과 카드</span>' +
+          '<p class="jw-rn-kicker">공유용 · 한 장 결과 카드</p>' +
           '<h3 id="jw-rn-sharecard-title">내 2027 카드 한 장으로 저장·공유</h3>' +
           '<p>지금 계산한 내 일간·올해의 한 줄·힘을 쓸 달·조심할 달이 그대로 담긴 4:5 카드예요. 생년월일과 이름은 들어가지 않습니다.</p>' +
         '</div>' +
@@ -1435,9 +1578,10 @@
       '</div>';
   }
 
-  /* 2026-12-31 T5 — 하단 고정 CTA를 계산된 '조심할 달'로 개인화. 값이 없으면 기존 문구 유지. */
+  /* 2026-12-31 T5 — 하단 고정 CTA를 계산된 '조심할 달'로 개인화. 값이 없으면 기존 문구 유지.
+     패키지 B: 하단 CTA가 2대(2,900 / 9,900)로 모프하므로 개인화 문구는 첫 번째 face(--a)에만 넣는다. */
   function personalizeSticky(profile) {
-    var txt = document.querySelector('#jw-sticky-cta .jw-sticky__txt');
+    var txt = document.querySelector('#jw-sticky-cta .jw-sticky__face--a') || document.querySelector('#jw-sticky-cta .jw-sticky__txt');
     if (!txt || !profile) return;
     var c = profile.target && profile.target.caution;
     var m = c && c.startMonth ? Number(c.startMonth) : 0;
@@ -1449,6 +1593,7 @@
     if (!el) return null;
     el.innerHTML = render(profile, opts);
     wireConcern(el);
+    wireGist(el);
     wireShareCard(el, profile);
     personalizeSticky(profile);
     var ot = ohangType(view(profile));

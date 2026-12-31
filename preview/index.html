@@ -488,30 +488,39 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=16">
+<link rel="stylesheet" href="./renewal.css?v=17">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
+<!-- 패키지 B: 고정 배경 온도 레이어(먹 → 한지 → 쪽빛) + 한지 미세 그레인(전부 CSS·인라인 SVG, 외부 이미지 0) -->
+<div class="jw-bg" aria-hidden="true">
+  <div class="jw-bg__layer jw-bg__layer--hanji"></div>
+  <div class="jw-bg__layer jw-bg__layer--indigo"></div>
+  <div class="jw-bg__grain"></div>
+</div>
+<!-- 2단 sticky 챕터 헤더: 2px 진행선 + 현재 챕터(一·기질 → 四·깊이 보기) — 높이 최소(28px) -->
+<div class="jw-chrome" id="jw-chrome" aria-hidden="true">
+  <span class="jw-chrome__bar"><i id="jw-progress"></i></span>
+  <span class="jw-chrome__row">
+    <span class="jw-chrome__ch"><b id="jw-chapter-no">一</b><i>·</i><span id="jw-chapter-name">기질</span></span>
+    <span class="jw-chrome__mark">잔월 <i>2027</i></span>
+  </span>
+</div>
 <div class="jw-page">
-  <header class="jw-brand">
-    <span class="jw-brand__mark">JANWOL</span>
-    <span class="jw-brand__sub">정미년 2027</span>
+  <header class="jw-cover">
+    <div class="jw-cover__top">
+      <span class="jw-cover__brand">잔월</span>
+      <span class="jw-seal jw-seal--brand" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1.7" y="1.7" width="36.6" height="36.6" rx="2.4"></rect><rect x="5.7" y="5.7" width="28.6" height="28.6" rx="0.6" stroke-width="1"></rect></g><text x="20" y="21.3" text-anchor="middle" dominant-baseline="central" font-size="21" fill="currentColor">月</text></svg></span>
+      <span class="jw-cover__year">丁未 · 2027</span>
+    </div>
+    <h1 class="jw-cover__title">2027년,<br>내 사주 여덟 글자와<br><em>가장 조심할 달</em>까지</h1>
+    <p class="jw-cover__dek"><strong class="jw-hl">생년월일만 넣으면</strong> 결제·회원가입 없이<br>지금 이 화면에서 바로 계산해 보여드립니다.</p>
+    <p class="jw-cover__meta">사주 <strong class="jw-hl">8글자</strong> 즉시 · 성격·돈 <strong class="jw-hl">급소 3줄</strong> · 2027 <strong class="jw-hl">조심할 달</strong> 1개</p>
   </header>
-
-  <div class="jw-hero">
-    <h1>2027년, 내 사주 여덟 글자와<br><em>가장 조심할 달</em>까지</h1>
-    <p><strong class="jw-hl">생년월일만 넣으면</strong> <strong class="jw-hl">결제·회원가입 없이</strong><br>지금 이 화면에서 바로 계산해 보여드립니다.</p>
-    <ul class="jw-hero__points">
-      <li>사주 <strong class="jw-hl">8글자</strong> 즉시</li>
-      <li>소름 3줄 <strong class="jw-hl">성격·돈 급소</strong></li>
-      <li>2027 <strong class="jw-hl">조심할 달</strong> 1개</li>
-      <li><strong class="jw-hl">치고 나갈 달</strong> · 피할 행동 3줄 잠금</li>
-    </ul>
-  </div>
 
   <section class="jw" id="janwol-preview" data-janwol-widget data-target-year="2027" aria-labelledby="jw-title">
     <form class="jw-form" id="jw-form" novalidate>
-      <h2 id="jw-title" class="jw-eyebrow" style="margin:0">무료 맛보기</h2>
+      <h2 id="jw-title" class="jw-form__kicker">무료 맛보기</h2>
 
       <p class="jw-form__lead"><strong class="jw-hl">필수는 생년월일 하나</strong>예요. 나머지는 비워도 바로 계산됩니다.</p>
 
@@ -572,16 +581,20 @@
     <div class="jw-result" id="jw-result" hidden></div>
   </section>
 
-  <!-- 모바일 고정 CTA — 무료 결과가 나오고 1순위 카드가 화면 밖일 때만 보인다 -->
+  <!-- 모바일 고정 CTA — 무료 결과가 나오고 1순위 카드가 화면 밖일 때만 보인다.
+       패키지 B: 1차 CTA를 지나면 face B(40쪽 종합 9,900원)로 문구가 자연스럽게 모프한다. -->
   <div class="jw-sticky" id="jw-sticky-cta" hidden>
-    <div class="jw-sticky__txt">내 2027년 핵심 전환점<span>치고 나갈 달 · 피할 행동 3줄</span></div>
-    <button type="button" class="jw-sticky__btn" id="jw-sticky-btn">2,900원 보기</button>
+    <div class="jw-sticky__txt">
+      <span class="jw-sticky__face jw-sticky__face--a" id="jw-sticky-face-a">내 2027년 핵심 전환점<span>치고 나갈 달 · 피할 행동 3줄</span></span>
+      <span class="jw-sticky__face jw-sticky__face--b" id="jw-sticky-face-b" aria-hidden="true">40쪽 종합이 궁금하면<span>5대 고전 리포트 · 질문 2개 · 9,900원</span></span>
+    </div>
+    <button type="button" class="jw-sticky__btn" id="jw-sticky-btn" data-plan="signal"><span class="jw-sticky__btn-a">2,900원 보기</span><span class="jw-sticky__btn-b" aria-hidden="true">9,900원 보기</span></button>
   </div>
 
   <!-- 상품 2단 (2026-12-26 선착순 10명 한정 특가): C 2,900원 + B 40쪽 종합 9,900원(정가 24,900원) -->
   <div class="jw-ladder" aria-label="상품 2단 안내">
     <div class="jw-ladder__row">
-      <span class="jw-ladder__step">STEP 1</span>
+      <span class="jw-ladder__step"><span class="jw-seal jw-seal--xs" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1.7" y="1.7" width="36.6" height="36.6" rx="2.4"></rect><rect x="5.7" y="5.7" width="28.6" height="28.6" rx="0.6" stroke-width="1"></rect></g><text x="20" y="21.3" text-anchor="middle" dominant-baseline="central" font-size="22" fill="currentColor">券</text></svg></span><em>一</em></span>
       <span class="jw-ladder__name">2027 타이밍 시그널 카드<em><span class="jw-nw">치고 나갈 달</span> · <span class="jw-nw">조심할 달</span> · <span class="jw-nw">피할 행동 3줄</span> · <span class="jw-nw">연말 첫 주문 특가</span></em></span>
       <span class="jw-ladder__price"><s class="jw-was">4,900원</s>2,900원</span>
     </div>
@@ -594,7 +607,7 @@
     </div>
     -->
     <div class="jw-ladder__row">
-      <span class="jw-ladder__step">STEP 2</span>
+      <span class="jw-ladder__step"><span class="jw-seal jw-seal--xs" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1.7" y="1.7" width="36.6" height="36.6" rx="2.4"></rect><rect x="5.7" y="5.7" width="28.6" height="28.6" rx="0.6" stroke-width="1"></rect></g><text x="20" y="21.3" text-anchor="middle" dominant-baseline="central" font-size="22" fill="currentColor">券</text></svg></span><em>二</em></span>
       <span class="jw-ladder__name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em>5대 고전 리포트 + 2027 월별 흐름 별첨 · <span class="jw-nw">선착순 10명 한정 특가</span></em></span>
       <span class="jw-ladder__price"><s class="jw-was">24,900원</s>9,900원</span>
     </div>
@@ -614,7 +627,7 @@
 <script src="../tracking.js"></script>
 <script src="./saju_widget.js?v=13"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=18"></script>
+<script src="./renewal.js?v=19"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -1273,13 +1286,15 @@
     });
   })();
 
-  /* 모바일 고정 CTA — 결과가 나오고 1순위 카드가 화면 밖일 때만 띄우고, 카드가 보이면 내린다. */
+  /* 모바일 고정 CTA — 결과가 나오고 1순위 카드가 화면 밖일 때만 띄우고, 카드가 보이면 내린다.
+     패키지 B: 1차 2,900원 카드를 완전히 지나 아래로 내려가면 face B(40쪽 종합 9,900원)로 문구가 모프한다.
+     sticky_cta_click 이벤트 이름·발화 조건은 그대로 — 누른 상품에 맞는 product/value만 싣는다. */
   (function () {
     var widget = document.getElementById('janwol-preview');
     var bar = document.getElementById('jw-sticky-cta');
     var btn = document.getElementById('jw-sticky-btn');
     if (!widget || !bar || !btn) return;
-    var cardVisible = false;
+    var cardVisible = false, morphed = false, ticking = false;
     function sync() {
       var card = document.getElementById('jw-cta-signal');
       var order = document.getElementById('jw-order');
@@ -1287,8 +1302,32 @@
       bar.hidden = !show;
       document.body.style.paddingBottom = show ? '78px' : '';
     }
+    function setMorph(on) {
+      if (on === morphed) return;
+      morphed = on;
+      bar.classList.toggle('is-morph', on);
+      var fa = bar.querySelector('.jw-sticky__face--a'), fb = bar.querySelector('.jw-sticky__face--b');
+      var ba = bar.querySelector('.jw-sticky__btn-a'), bb = bar.querySelector('.jw-sticky__btn-b');
+      if (fa) fa.setAttribute('aria-hidden', on ? 'true' : 'false');
+      if (fb) fb.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (ba) ba.setAttribute('aria-hidden', on ? 'true' : 'false');
+      if (bb) bb.setAttribute('aria-hidden', on ? 'false' : 'true');
+      btn.setAttribute('data-plan', on ? 'full' : 'signal');
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var card = document.getElementById('jw-cta-signal');
+        if (!card) return;
+        setMorph(card.getBoundingClientRect().bottom < 0);
+      });
+    }
     widget.addEventListener('janwol:preview', function () {
       var card = document.getElementById('jw-cta-signal');
+      cardVisible = false;
+      setMorph(false);
       if (card && 'IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) { cardVisible = en.isIntersecting; sync(); });
@@ -1296,18 +1335,21 @@
         io.observe(card);
       }
       sync();
+      onScroll();
     });
     widget.addEventListener('janwol:selectPlan', function () {
       bar.hidden = true;
       document.body.style.paddingBottom = '';
     });
     widget.addEventListener('click', function () { setTimeout(sync, 60); });
+    window.addEventListener('scroll', onScroll, { passive: true });
     btn.addEventListener('click', function () {
-      track('sticky_cta_click', { product: 'signal', value: 2900 });
+      var plan = morphed ? 'full' : 'signal';
+      track('sticky_cta_click', { product: plan, value: plan === 'full' ? 9900 : 2900 });
       bar.hidden = true;
       document.body.style.paddingBottom = '';
       var ctrl = widget.__janwolInit;
-      if (ctrl && ctrl.selectPlan) ctrl.selectPlan('signal');
+      if (ctrl && ctrl.selectPlan) ctrl.selectPlan(plan);
     });
   })();
 
@@ -1373,5 +1415,7 @@
   })();
 })();
 </script>
+<!-- 패키지 B 시네마틱 스크롤 인터랙션 Top 6 — transform/opacity만, prefers-reduced-motion이면 즉시 최종 상태 -->
+<script src="./scroll.js?v=1"></script>
 </body>
 </html>
