@@ -1316,7 +1316,7 @@
       /* 2027-01-01 — 폼 제출(신청하기 → GAS 접수 성공) 전에는 계좌번호·복사 버튼·카카오페이/토스 송금 버튼을 절대 노출하지 않는다.
          (당근 유입 고객이 폼 제출 전에 계좌를 보고 2,900원을 먼저 송금해 '접수' 시트에 행이 누락된 사고 재발 방지)
          계좌·복사·송금 버튼은 접수 성공 화면(renderPay)에서만 렌더한다. */
-      '<p class="jw-order__gatehint">아직 입금하지 마세요 — 아래 <b>신청하기</b>를 눌러 접수가 끝나면 이 자리에 <b>입금 계좌·금액·송금 버튼</b>이 바로 나옵니다.</p>' +
+      '<p class="jw-order__gatehint">아직 입금하지 마세요 — 위 버튼으로 접수가 끝나면 이 자리에 입금 계좌·금액·송금 버튼이 바로 나옵니다.</p>' +
       '<button type="button" class="jw-order__alt" id="jw-order-alt">웹샵 신청서에서 직접 확인하기</button>' +
       (kakaoUrl ? '<p class="jw-order__note">이메일 넣기가 번거로우시면 <a href="' + esc(kakaoUrl) + '" target="_blank" rel="noopener">카톡으로 10초 신청</a>하셔도 됩니다.</p>' : '');
 
