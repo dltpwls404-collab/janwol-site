@@ -439,6 +439,8 @@
 
   var state = {
     onSelectPlan: null,
+    onSelectPlanNoProfile: null, /* 2026-12-31 (2): 아직 본인 사주를 계산하지 않은 상태(예시 쇼케이스)에서 상품 버튼을 누를 때 */
+    onReset: null,
     orderFormSelector: '[data-janwol-order-form]',
     orderUrl: '',
     targetYear: DEFAULT_TARGET_YEAR
@@ -1330,6 +1332,8 @@
   function configure(options) {
     var next = options || {};
     if (typeof next.onSelectPlan === 'function') state.onSelectPlan = next.onSelectPlan;
+    if (typeof next.onSelectPlanNoProfile === 'function') state.onSelectPlanNoProfile = next.onSelectPlanNoProfile;
+    if (typeof next.onReset === 'function') state.onReset = next.onReset;
     if (next.orderFormSelector) state.orderFormSelector = next.orderFormSelector;
     if (typeof next.orderUrl === 'string') state.orderUrl = next.orderUrl;
     if (next.targetYear) state.targetYear = Number(next.targetYear);
@@ -1497,6 +1501,9 @@
     function selectPlan(planId) {
       var profile = current.profile;
       if (!profile) {
+        /* 2026-12-31 (2): 예시 쇼케이스 상태 — 폼을 몰래 읽어 오류를 내지 않고, 호스트(주문 폼 예시 모드)에 넘긴다 */
+        var noProfile = typeof state.onSelectPlanNoProfile === 'function' ? state.onSelectPlanNoProfile : config.onSelectPlanNoProfile;
+        if (typeof noProfile === 'function') { noProfile(planId); return null; }
         profile = render();
         if (!profile) return null;
       }
@@ -1541,6 +1548,8 @@
       if (resetter) {
         event.preventDefault();
         if (root.__janwolInit) root.__janwolInit.reset();
+        var onReset = typeof state.onReset === 'function' ? state.onReset : config.onReset;
+        if (typeof onReset === 'function') { onReset(); return; }
         try { if (form && form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
       }
     });
@@ -1570,6 +1579,10 @@
         syncCalendarPanels();
         syncLeap();
         syncTime();
+        /* 2026-12-31 (2): 호스트가 예시 쇼케이스를 다시 그린다 */
+        if (typeof root.dispatchEvent === 'function') {
+          root.dispatchEvent(new CustomEvent('janwol:reset', { bubbles: true }));
+        }
       }
     };
     root.__janwolInit = controller;

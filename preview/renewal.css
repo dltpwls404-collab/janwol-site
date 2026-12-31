@@ -1815,3 +1815,65 @@ body.jw-chrome-on .jw-chrome{opacity:1; transform:none}
   .jw-rn .jw-rn-path, .jw-rn .jw-rn-path--full{position:static !important}
   .jw-sticky__face, .jw-sticky__btn-a, .jw-sticky__btn-b{transition:none !important}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑭ 2026-12-31 (2) — 진입 즉시 예시 쇼케이스 · 생년월일시 입력 시트
+   ──────────────────────────────────────────────────────────────────────────
+   · 0초: 표지 + '내 사주 8글자 무료로 계산하기' + 예시 안내 → 예시 명식 쇼케이스 전체
+   · 입력 폼(#jw-form)은 바텀 시트(.jw-sheet) 안에 있고 처음엔 hidden(비노출)
+   · 납작한 색면 + 1px 괘선 + 여백 (둥근 박스·그림자·그라디언트 0 유지)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 예시 배지 (주사朱砂 색면 + 한지 글자) ── */
+.jw-badge{display:inline-block; font-family:var(--jw-font-display); font-style:normal; font-weight:400; line-height:1.5; white-space:nowrap; vertical-align:1px}
+.jw-badge--ex{font-size:10.5px; letter-spacing:.12em; color:#f2ecdf; background:var(--cinnabar); padding:1px 6px; margin-right:4px}
+.jw-ex-only{display:none !important}
+body.jw-example .jw-ex-only{display:inline-block !important}
+body.jw-example .jw-chrome__mark .jw-badge--ex{margin-right:5px}
+body.jw-example #janwol-preview{border-top:0; padding-top:0}
+
+/* ── 히어로 바로 아래 — 무료 계산 주 버튼 + 예시 안내 ── */
+.jw-entry{margin:14px 0 20px; text-align:center}
+.jw-entry__btn{display:block; width:100%; cursor:pointer; border:0; border-radius:2px; background:var(--gold); color:#161208; font-family:var(--jw-font-display); font-weight:400; font-size:17px; letter-spacing:.02em; line-height:1.35; padding:15px 16px; text-wrap:balance}
+.jw-entry__btn:hover{background:var(--gold-2)}
+.jw-entry__btn:active{transform:translateY(1px)}
+.jw-entry__btn:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
+.jw-entry__note{margin:9px 0 0; font-size:12.5px; line-height:1.6; color:var(--text-dim); text-wrap:pretty}
+.jw-entry__note .jw-badge--ex{margin-right:3px}
+
+/* ── 예시 쇼케이스 머리 — 정직 고지 배너 ── */
+.jw-result--example{margin-top:0; border-top:0; padding-top:0}
+.jw-ex-banner{margin:0 0 14px; padding:10px 12px; border:0; border-left:2px solid var(--cinnabar); background:rgba(178,67,47,.09); color:var(--text); font-size:12.5px; line-height:1.62; text-wrap:pretty}
+.jw-ex-banner b{color:#f0c3ac; font-weight:700}
+.jw-ex-sub{color:var(--cinnabar); font-weight:700}
+.jw-rn-gist__ex{margin:0 0 4px; font-size:12px; line-height:1.55; color:#6b5326; font-weight:700; text-wrap:pretty}
+.jw-free--example .jw-again{font-family:var(--jw-font-display); color:var(--gold); border-bottom:1px solid var(--gold); white-space:nowrap}
+
+/* ── 생년월일시 입력 시트(바텀 드로어 모달) ── */
+.jw-sheet{position:fixed; inset:0; z-index:70}
+.jw-sheet[hidden]{display:none !important}
+.jw-sheet__scrim{position:absolute; inset:0; background:rgba(5,6,8,.74)}
+.jw-sheet__panel{position:absolute; left:0; right:0; bottom:0; max-height:88vh; max-height:88dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--ink-2); border-top:1px solid var(--gold); padding:14px 16px calc(22px + env(safe-area-inset-bottom)); box-sizing:border-box}
+.jw-sheet__bar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px; padding:0 0 10px; border-bottom:1px solid var(--rule)}
+.jw-sheet__title{font-family:var(--jw-font-display); font-size:14px; letter-spacing:.06em; color:var(--gold); line-height:1.4}
+.jw-sheet__close{flex:none; cursor:pointer; border:1px solid var(--rule-2); border-radius:2px; background:transparent; color:var(--text-dim); font-family:var(--jw-font-body); font-size:12.5px; padding:6px 10px; line-height:1.2}
+.jw-sheet__close:hover{color:var(--text); border-color:var(--gold)}
+.jw-sheet .jw-form{display:grid; gap:14px}
+@media (min-width:641px){
+  .jw-sheet__panel{left:50%; right:auto; width:min(560px,92vw); margin-left:calc(min(560px,92vw) / -2); border-left:1px solid var(--rule); border-right:1px solid var(--rule)}
+}
+body.jw-sheet-open{overflow:hidden}
+
+/* ── 예시 상태 인라인 주문 폼 — 생년월일시 입력칸 ── */
+.jw-order input[type="date"], .jw-order input[type="time"]{width:100%; appearance:none; -webkit-appearance:none; background:var(--ink); border:1px solid var(--rule-2); border-radius:2px; color:var(--text); font-family:var(--jw-font-body); font-size:16px; padding:11px 12px}
+.jw-order input[type="date"]{text-align:center; font-family:var(--jw-font-display); font-size:18px; letter-spacing:.02em}
+.jw-order input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.75) sepia(.35) saturate(2.4) hue-rotate(2deg); opacity:.75}
+.jw-order input[type="date"]:focus-visible, .jw-order input[type="time"]:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.jw-order input[aria-invalid="true"]{border-color:#c9593f; box-shadow:none}
+.jw-order input[type="date"][hidden], .jw-order .jw-row[hidden], .jw-order .jw-check[hidden]{display:none !important}
+.jw-order__birthsum{margin:0 0 12px; padding:9px 11px; border:0; border-left:2px solid var(--gold); background:rgba(242,236,223,.04); font-size:12.5px; color:var(--text-dim); line-height:1.55}
+.jw-order__birthsum span{color:var(--text-faint); margin-right:6px}
+.jw-order__birthsum b{color:var(--text); font-weight:700}
+.jw-order__chips{gap:14px; margin:0 0 4px}
+.jw-order .jw-row--3{gap:6px}
+.jw-order .jw-row--3 select{padding-left:8px; padding-right:24px; font-size:15px}

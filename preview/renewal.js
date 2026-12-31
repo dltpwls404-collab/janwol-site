@@ -1557,12 +1557,24 @@
   }
 
   /* ── 조립 ─────────────────────────────────────────────────────── */
+  /* 2026-12-31 (2): 예시 쇼케이스(opts.example) — 급소 카드 헤더에 '예시 명식' 배지를 박아
+     실제 본인 사주로 오인되지 않게 한다. 실제 결과(opts.example 없음)는 원문 그대로. */
+  function decorateExample(html) {
+    var k = '<p class="jw-rn-kicker">급소 3줄 · 성격과 돈</p>';
+    if (html.indexOf(k) >= 0) {
+      html = html.replace(k,
+        '<p class="jw-rn-kicker"><em class="jw-badge jw-badge--ex">예시</em> 급소 3줄 · 성격과 돈</p>' +
+        '<p class="jw-rn-gist__ex">예시 명식 · 1995-06-26 (가상) 기준 — 내 생년월일을 넣으면 이 자리가 내 사주로 다시 계산됩니다</p>');
+    }
+    return html;
+  }
+
   function render(profile, opts) {
     opts = opts || {};
     var v = view(profile);
     var lk = lookup(profile, opts);
     var order = (opts.order && opts.order.length === 4) ? opts.order : DEFAULT_ORDER;
-    return '<div class="jw-rn" data-jw-renewal>' +
+    var html = '<div class="jw-rn" data-jw-renewal>' +
       ohangHtml(v) +
       gistHtml(v, lk) +      /* 2026-12-31 T2 CRO: 소름 3줄 급소를 결과 첫 화면으로 — '와 맞다'를 먼저 */
       cautionHtml(v) +
@@ -1576,6 +1588,7 @@
       pathsHtml(v, opts) +
       concernHtml(v, opts) +
       '</div>';
+    return opts.example ? decorateExample(html) : html;
   }
 
   /* 2026-12-31 T5 — 하단 고정 CTA를 계산된 '조심할 달'로 개인화. 값이 없으면 기존 문구 유지.
@@ -1589,15 +1602,65 @@
     txt.innerHTML = '<strong class="jw-hl">조심할 달은 ' + esc(m) + '월</strong>. 치고 나갈 달은?<span><strong class="jw-hl">피할 행동 3줄</strong> · 2페이지 카드</span>';
   }
 
+  /* 2026-12-31 (2): 고정 CTA 는 예시 상태에서 '예시 화면 · 내 사주로 보기 / 2,900원 신청'으로 바뀐다.
+     실제 결과가 나오면 원래 문구로 되돌린 뒤 personalizeSticky 가 조심할 달로 개인화한다. */
+  function setStickyExample() {
+    var bar = document.getElementById('jw-sticky-cta');
+    if (!bar) return;
+    var fa = bar.querySelector('.jw-sticky__face--a');
+    var fb = bar.querySelector('.jw-sticky__face--b');
+    var ba = bar.querySelector('.jw-sticky__btn-a');
+    if (fa) {
+      if (fa.getAttribute('data-orig') === null) fa.setAttribute('data-orig', fa.innerHTML);
+      fa.innerHTML = '<em class="jw-badge jw-badge--ex">예시</em> 화면 · 내 사주로 보기<span>지금은 1995-06-26 가상 명식이에요</span>';
+    }
+    if (fb) {
+      if (fb.getAttribute('data-orig') === null) fb.setAttribute('data-orig', fb.innerHTML);
+      fb.innerHTML = '<em class="jw-badge jw-badge--ex">예시</em> 40쪽 종합이 궁금하면<span>5대 고전 리포트 · 질문 2개 · 9,900원</span>';
+    }
+    if (ba) {
+      if (ba.getAttribute('data-orig') === null) ba.setAttribute('data-orig', ba.textContent);
+      ba.textContent = '2,900원 신청';
+    }
+  }
+  function restoreSticky() {
+    var bar = document.getElementById('jw-sticky-cta');
+    if (!bar) return;
+    var fa = bar.querySelector('.jw-sticky__face--a');
+    var fb = bar.querySelector('.jw-sticky__face--b');
+    var ba = bar.querySelector('.jw-sticky__btn-a');
+    if (fa && fa.getAttribute('data-orig') !== null) { fa.innerHTML = fa.getAttribute('data-orig'); fa.removeAttribute('data-orig'); }
+    if (fb && fb.getAttribute('data-orig') !== null) { fb.innerHTML = fb.getAttribute('data-orig'); fb.removeAttribute('data-orig'); }
+    if (ba && ba.getAttribute('data-orig') !== null) { ba.textContent = ba.getAttribute('data-orig'); ba.removeAttribute('data-orig'); }
+  }
+
+  var exampleViewTracked = false; /* example_showcase_view — 페이지당 1회 */
   function mount(el, profile, opts) {
     if (!el) return null;
+    opts = opts || {};
+    var isEx = !!opts.example;
     el.innerHTML = render(profile, opts);
     wireConcern(el);
     wireGist(el);
     wireShareCard(el, profile);
-    personalizeSticky(profile);
+    if (isEx) {
+      setStickyExample();
+    } else {
+      restoreSticky();
+      personalizeSticky(profile);
+    }
     var ot = ohangType(view(profile));
-    if (ot) track('saju_type_view', { extra: 'element=' + ot.element + ' variant=' + ot.variant });
+    if (ot) {
+      if (isEx) {
+        /* 예시 자동 렌더는 saju_type_view 대신 보조 이벤트만 — 실제 계산(preview_start/complete)과 분리 */
+        if (!exampleViewTracked) {
+          exampleViewTracked = true;
+          track('example_showcase_view', { extra: 'element=' + ot.element + ' variant=' + ot.variant });
+        }
+      } else {
+        track('saju_type_view', { extra: 'element=' + ot.element + ' variant=' + ot.variant });
+      }
+    }
     return el;
   }
 

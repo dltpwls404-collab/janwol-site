@@ -488,7 +488,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=17">
+<link rel="stylesheet" href="./renewal.css?v=18">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
@@ -503,7 +503,7 @@
   <span class="jw-chrome__bar"><i id="jw-progress"></i></span>
   <span class="jw-chrome__row">
     <span class="jw-chrome__ch"><b id="jw-chapter-no">一</b><i>·</i><span id="jw-chapter-name">기질</span></span>
-    <span class="jw-chrome__mark">잔월 <i>2027</i></span>
+    <span class="jw-chrome__mark"><em class="jw-badge jw-badge--ex jw-ex-only">예시</em> 잔월 <i>2027</i></span>
   </span>
 </div>
 <div class="jw-page">
@@ -518,7 +518,22 @@
     <p class="jw-cover__meta">사주 <strong class="jw-hl">8글자</strong> 즉시 · 성격·돈 <strong class="jw-hl">급소 3줄</strong> · 2027 <strong class="jw-hl">조심할 달</strong> 1개</p>
   </header>
 
-  <section class="jw" id="janwol-preview" data-janwol-widget data-target-year="2027" aria-labelledby="jw-title">
+  <!-- 2026-12-31 (2) 진입 즉시 쇼케이스 — 0초에 먼저 보이는 주 버튼(누르면 생년월일시 입력 시트가 열린다) + 예시 안내 -->
+  <div class="jw-entry" id="jw-entry">
+    <button type="button" class="jw-entry__btn" id="jw-entry-calc">내 사주 8글자 무료로 계산하기</button>
+    <p class="jw-entry__note"><em class="jw-badge jw-badge--ex">예시</em> 아래는 예시 명식(1995-06-26 · 가상)입니다. 쭉 내려서 미리 구경해 보세요 ↓</p>
+  </div>
+
+  <section class="jw" id="janwol-preview" data-janwol-widget data-target-year="2027" aria-label="잔월 2027 무료 사주 맛보기">
+    <noscript><style>#jw-sheet{display:block!important;position:static!important} .jw-sheet__scrim,.jw-sheet__bar{display:none!important} .jw-sheet__panel{position:static!important;max-height:none!important;border:0!important;padding:0!important}</style></noscript>
+    <!-- 생년월일시 입력 시트 — 처음 열었을 때는 hidden(비노출). 히어로 버튼·'내 사주로 보기'·신청 흐름에서만 열린다. -->
+    <div class="jw-sheet" id="jw-sheet" hidden>
+      <div class="jw-sheet__scrim" data-jw-sheet-close></div>
+      <div class="jw-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="jw-title">
+        <div class="jw-sheet__bar">
+          <span class="jw-sheet__title" id="jw-sheet-title">내 생년월일 넣고 계산하기</span>
+          <button type="button" class="jw-sheet__close" id="jw-sheet-close">닫기 ✕</button>
+        </div>
     <form class="jw-form" id="jw-form" novalidate>
       <h2 id="jw-title" class="jw-form__kicker">무료 맛보기</h2>
 
@@ -577,8 +592,10 @@
       <p class="jw-error" id="jw-error" role="alert" hidden></p>
       <p class="jw-form__note">입력한 정보는 이 페이지 안에서만 계산됩니다.<br>신청 버튼을 누를 때만 주문에 필요한 정보가 전송됩니다.</p>
     </form>
+      </div>
+    </div>
 
-    <div class="jw-result" id="jw-result" hidden></div>
+    <div class="jw-result jw-result--example" id="jw-result" hidden></div>
   </section>
 
   <!-- 모바일 고정 CTA — 무료 결과가 나오고 1순위 카드가 화면 밖일 때만 보인다.
@@ -625,9 +642,9 @@
 
 <script src="../config.js?v=20261227a"></script>
 <script src="../tracking.js"></script>
-<script src="./saju_widget.js?v=13"></script>
+<script src="./saju_widget.js?v=14"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=19"></script>
+<script src="./renewal.js?v=20"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -647,18 +664,27 @@
   var inFlight = false; /* 접수 요청이 나가 있는 동안 중복 클릭·재시도 연타를 막는다 */
 
   /* v1.1.0 리뉴얼 결과 섹션 마운트 (renewal.js) — 반드시 다른 janwol:preview 리스너보다 먼저 등록한다.
-     같은 이벤트 턴에서 #jw-rn-root 를 채워야 아래 cta_view 관찰·하단 고정 CTA 가 #jw-cta-signal 을 찾는다. */
+     같은 이벤트 턴에서 #jw-rn-root 를 채워야 아래 cta_view 관찰·하단 고정 CTA 가 #jw-cta-signal 을 찾는다.
+     2026-12-31 (2): 실제 계산 완료(janwol:preview)에서만 불린다 — 예시 쇼케이스는 renderExampleShowcase 가 직접 마운트하며
+     이 이벤트를 쏘지 않는다(preview_start/complete·saju_type_view 가짜 발화 0). */
   (function () {
     var widget = document.getElementById('janwol-preview');
     if (!widget || !window.JanwolRenewal) return;
     widget.addEventListener('janwol:preview', function (e) {
       var root = document.getElementById('jw-rn-root');
       if (!root) return;
+      leaveExample();
       window.JanwolRenewal.mount(root, e.detail, {
         pool: window.JANWOL_COPY_POOL,
         ctaId: 'jw-cta-signal',
         kakaoUrl: (cfg.contact && cfg.contact.kakaoUrl) || ''
       });
+      closeSheet();
+      /* 제출 직후 — 모달을 닫고 본인 급소 3줄 상단으로 부드럽게 */
+      setTimeout(function () {
+        var g = document.getElementById('jw-rn-gist');
+        if (g) { try { g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { /* 무시 */ } }
+      }, 80);
     });
   })();
 
@@ -835,11 +861,149 @@
     }, true);
   })();
 
-  function startOrder(payload, profile) {
+  /* 2026-12-31 (2): 예시 상태에서 연 주문 폼의 생년월일시 입력칸 —
+     예시 생일(1995-06-26)이 주문서로 몰래 들어가지 않도록, 예시 상태 신청은
+     이 칸에서 사용자가 직접 넣은 생년월일시로만 payload 를 만든다. */
+  function orderBirthFieldsHtml() {
+    var yOpts = '', mOpts = '', dOpts = '';
+    for (var yy = 2030; yy >= 1920; yy--) yOpts += '<option value="' + yy + '">' + yy + '년</option>';
+    for (var mm = 1; mm <= 12; mm++) mOpts += '<option value="' + mm + '">' + mm + '월</option>';
+    for (var dd = 1; dd <= 30; dd++) dOpts += '<option value="' + dd + '">' + dd + '일</option>';
+    return '' +
+      '<div class="jw-order__f" id="jw-order-birth-wrap">' +
+        '<span class="jw-order__flabel">내 생년월일 <em>필수 · 양력/음력</em></span>' +
+        '<div class="jw-chips jw-order__chips" role="radiogroup" aria-label="달력 구분">' +
+          '<label class="jw-chip"><input type="radio" name="jw-order-calendar" value="solar" checked id="jw-order-cal-solar"><span>양력</span></label>' +
+          '<label class="jw-chip"><input type="radio" name="jw-order-calendar" value="lunar" id="jw-order-cal-lunar"><span>음력</span></label>' +
+        '</div>' +
+        '<input type="date" id="jw-order-birth" min="1920-01-01" max="2030-12-31" aria-label="생년월일 (양력)" aria-required="true" autocomplete="bday">' +
+        '<div class="jw-row jw-row--3" id="jw-order-lunar" hidden>' +
+          '<select id="jw-order-lunar-y" aria-label="음력 연도"><option value="">년</option>' + yOpts + '</select>' +
+          '<select id="jw-order-lunar-m" aria-label="음력 월"><option value="">월</option>' + mOpts + '</select>' +
+          '<select id="jw-order-lunar-d" aria-label="음력 일"><option value="">일</option>' + dOpts + '</select>' +
+        '</div>' +
+        '<label class="jw-check" id="jw-order-lunar-leap-wrap" hidden><input type="checkbox" id="jw-order-lunar-leap"> 윤달입니다</label>' +
+        '<span class="jw-order__hint">지금은 예시 명식(1995-06-26 · 가상)만 보고 있어요. 주문에 쓸 내 생년월일을 여기서 받고, 예시 생일은 접수되지 않습니다.</span>' +
+      '</div>' +
+      '<div class="jw-order__f" id="jw-order-time-wrap">' +
+        '<span class="jw-order__flabel">태어난 시간 <em>선택 · 모르면 그대로 두세요</em></span>' +
+        '<input type="time" id="jw-order-time" autocomplete="off">' +
+        '<label class="jw-check"><input type="checkbox" id="jw-order-time-unknown" checked> 태어난 시간을 모릅니다</label>' +
+      '</div>';
+  }
+  function syncOrderLunarDays() {
+    var y = document.getElementById('jw-order-lunar-y');
+    var m = document.getElementById('jw-order-lunar-m');
+    var d = document.getElementById('jw-order-lunar-d');
+    var leap = document.getElementById('jw-order-lunar-leap');
+    if (!y || !m || !d) return;
+    var yy = Number(y.value), mm = Number(m.value);
+    if (!yy || !mm) return;
+    var days = 30;
+    try {
+      if (window.JanwolPreview && window.JanwolPreview.daysInLunarMonth) days = window.JanwolPreview.daysInLunarMonth(yy, mm, !!(leap && leap.checked)) || 30;
+    } catch (e) { days = 30; }
+    var cur = Number(d.value) || 1;
+    var html = '<option value="">일</option>';
+    for (var i = 1; i <= days; i++) html += '<option value="' + i + '">' + i + '일</option>';
+    d.innerHTML = html;
+    d.value = String(Math.min(cur, days));
+  }
+  function readExampleBirthInput() {
+    var sel = document.querySelector('input[name="jw-order-calendar"]:checked');
+    var cal = sel ? sel.value : 'solar';
+    var input = { calendar: cal, name: '', gender: '' };
+    if (cal === 'lunar') {
+      input.lunarYear = readField('jw-order-lunar-y');
+      input.lunarMonth = readField('jw-order-lunar-m');
+      input.lunarDay = readField('jw-order-lunar-d');
+      input.lunarLeap = !!(document.getElementById('jw-order-lunar-leap') || {}).checked;
+    } else {
+      input.solarDate = readField('jw-order-birth');
+    }
+    var unk = document.getElementById('jw-order-time-unknown');
+    input.timeUnknown = unk ? !!unk.checked : true;
+    input.time = input.timeUnknown ? '' : readField('jw-order-time');
+    return input;
+  }
+  function wireExampleOrderFields(box) {
+    var solar = box.querySelector('#jw-order-birth');
+    var lunar = box.querySelector('#jw-order-lunar');
+    var leapWrap = box.querySelector('#jw-order-lunar-leap-wrap');
+    var timeEl = box.querySelector('#jw-order-time');
+    var unk = box.querySelector('#jw-order-time-unknown');
+    function syncCal() {
+      var sel = box.querySelector('input[name="jw-order-calendar"]:checked');
+      var isLunar = !!(sel && sel.value === 'lunar');
+      if (solar) solar.hidden = isLunar;
+      if (lunar) lunar.hidden = !isLunar;
+      if (leapWrap) leapWrap.hidden = !isLunar;
+      if (isLunar) syncOrderLunarDays();
+    }
+    function syncTime() {
+      if (timeEl && unk) {
+        timeEl.disabled = !!unk.checked;
+        if (unk.checked) timeEl.value = '';
+      }
+    }
+    box.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.name === 'jw-order-calendar') {
+        syncCal();
+        setFieldInvalid(solar, false);
+        var eb0 = document.getElementById('jw-order-error');
+        if (eb0) eb0.hidden = true;
+      }
+      if (t.id === 'jw-order-lunar-y' || t.id === 'jw-order-lunar-m' || t.id === 'jw-order-lunar-leap') syncOrderLunarDays();
+      if (t.id === 'jw-order-time-unknown') syncTime();
+      if (t.id === 'jw-order-birth' || t.id === 'jw-order-lunar-y' || t.id === 'jw-order-lunar-m' || t.id === 'jw-order-lunar-d') {
+        setFieldInvalid(t, false);
+        var eb = document.getElementById('jw-order-error');
+        if (eb) eb.hidden = true;
+      }
+    });
+    /* 같은 방문에서 앞서 넣었던 내 생년월일시가 있으면 prefill(예시 생일은 절대 쓰지 않는다) */
+    if (exampleDraft) {
+      if (exampleDraft.calendar === 'lunar') {
+        var r = box.querySelector('#jw-order-cal-lunar');
+        if (r) r.checked = true;
+        var ly = box.querySelector('#jw-order-lunar-y');
+        if (ly && exampleDraft.lunarYear) ly.value = String(exampleDraft.lunarYear);
+        var lm = box.querySelector('#jw-order-lunar-m');
+        if (lm && exampleDraft.lunarMonth) lm.value = String(exampleDraft.lunarMonth);
+        syncOrderLunarDays();
+        var ld = box.querySelector('#jw-order-lunar-d');
+        if (ld && exampleDraft.lunarDay) ld.value = String(exampleDraft.lunarDay);
+        var lp = box.querySelector('#jw-order-lunar-leap');
+        if (lp) lp.checked = !!exampleDraft.lunarLeap;
+      } else if (exampleDraft.solarDate && solar) {
+        solar.value = exampleDraft.solarDate;
+      }
+      if (exampleDraft.timeKnown && exampleDraft.time && timeEl && unk) {
+        unk.checked = false;
+        timeEl.value = exampleDraft.time;
+      }
+    }
+    syncCal();
+    syncTime();
+  }
+
+  function startOrder(payload, profile, opts) {
     if (!payload) return;
+    var isEx = !!(opts && opts.example);
     inFlight = false;
-    current.payload = payload;
-    if (profile) current.profile = profile;
+    if (isEx) {
+      /* 예시 상태 신청 — payload 에 예시 생일을 담지 않는다. 생년월일시는 주문 폼 입력칸에서 받는다. */
+      exampleOrder = { planId: payload.plan };
+      payload = examplePayloadFor(payload.plan);
+      current.payload = null;
+      current.profile = null;
+    } else {
+      exampleOrder = null;
+      current.payload = payload;
+      if (profile) current.profile = profile;
+    }
     var resultBox = document.getElementById('jw-result');
     if (!resultBox) return;
     var plan = PLANS[payload.plan] || {};
@@ -858,19 +1022,32 @@
     }
     if (old && old.parentNode) old.parentNode.removeChild(old);
 
+    var lead = isEx
+      ? '예시 화면에서 바로 신청하시는 거예요. 아래 <b>내 생년월일</b>과 <b>받을 이메일</b>을 넣고 누르면 입금 계좌가 바로 나와요. <b>예시 생일(1995-06-26)은 접수되지 않습니다.</b>'
+      : '방금 확인한 사주는 그대로 접수됩니다. 아래 <b>받을 이메일</b> 한 칸만 넣고 누르면 입금 계좌가 바로 나와요. 비워 두면 접수되지 않습니다.';
+    var birthSum = '';
+    if (!isEx && payload.customer && payload.customer.birthSolar) {
+      var bs = (payload.customer.calendar === 'lunar' && payload.customer.birthLunar)
+        ? ('음력 ' + payload.customer.birthLunar + ' → 양력 ' + payload.customer.birthSolar)
+        : payload.customer.birthSolar;
+      birthSum = '<p class="jw-order__birthsum"><span>주문할 사주</span><b>' + esc(bs) + '</b> · ' + esc(payload.customer.timeKnown ? (payload.customer.birthTime || '') : '태어난 시간 모름') + '</p>';
+    }
+
     var html = '' +
-      '<div class="jw-eyebrow">신청 · 이메일 한 칸이면 끝</div>' +
+      '<div class="jw-eyebrow">' + (isEx ? '신청 · 내 생년월일 + 이메일' : '신청 · 이메일 한 칸이면 끝') + '</div>' +
       '<h3>' + esc(plan.name || payload.productName || '') + ' · ' + won(payload.price) + ' ' + (plan.regularPrice ? '<s class="jw-was">' + won(plan.regularPrice) + '</s>' : '') + '</h3>' +
       '<p class="jw-order__assure">제작 착수 전 전액 환불 · 입금 확인 후 24시간 내 PDF 발송</p>' +
-      '<p class="jw-order__lead">방금 확인한 사주는 그대로 접수됩니다. 아래 <b>받을 이메일</b> 한 칸만 넣고 누르면 입금 계좌가 바로 나와요. 비워 두면 접수되지 않습니다.</p>' +
+      '<p class="jw-order__lead">' + lead + '</p>' +
+      birthSum +
       '<div class="jw-order__fields">' +
         '<label class="jw-order__f" id="jw-order-email-wrap"><span class="jw-order__flabel">받을 이메일 <em>필수 · PDF 받을 주소</em></span>' +
           '<input type="email" id="jw-order-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-required="true" aria-describedby="jw-order-email-hint" placeholder="example@email.com">' +
           '<span class="jw-order__hint" id="jw-order-email-hint">여기에 적은 주소로 24시간 안에 PDF를 보내드려요.</span>' +
         '</label>' +
         '<label class="jw-order__f"><span class="jw-order__flabel">입금자명 <em>(선택 · 비우면 이메일 앞자리)</em></span>' +
-          '<input type="text" id="jw-order-name" maxlength="40" autocomplete="name" enterkeyhint="done" value="' + esc(payload.customer.name) + '" placeholder="비우면 이메일 앞자리로 자동 입력">' +
+          '<input type="text" id="jw-order-name" maxlength="40" autocomplete="name" enterkeyhint="done" value="' + esc(payload.customer.name || '') + '" placeholder="비우면 이메일 앞자리로 자동 입력">' +
         '</label>' +
+        (isEx ? orderBirthFieldsHtml() : '') +
         worryFieldHtml(payload.plan, payload) +
         questionFieldsHtml(payload.plan) +
       '</div>' +
@@ -902,6 +1079,8 @@
     var anchor = (concernSec && resultBox.contains(concernSec)) ? concernSec : ((fromMore && moreSec) ? moreSec : (ctaCard || moreSec || resultBox.lastElementChild));
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
+    if (isEx) wireExampleOrderFields(box);
+
     var worrySel = document.getElementById('jw-order-worry');
     if (worrySel) {
       worrySel.addEventListener('change', function () {
@@ -931,6 +1110,25 @@
       });
     }
     document.getElementById('jw-order-alt').addEventListener('click', function () {
+      if (exampleOrder) {
+        var exIn = readExampleBirthInput();
+        var exR = window.JanwolPreview ? window.JanwolPreview.computeProfile(exIn) : null;
+        if (!exR || !exR.ok) {
+          var eb = document.getElementById('jw-order-error');
+          if (eb) {
+            var msgs = (exR && exR.errors) ? exR.errors : [{ message: '생년월일을 넣어 주세요.' }];
+            eb.innerHTML = '<strong>확인해 주세요.</strong><ul>' + msgs.map(function (m) { return '<li>' + esc(m.message) + '</li>'; }).join('') + '</ul>';
+            eb.hidden = false;
+            var badEl = document.getElementById(exIn.calendar === 'lunar' ? 'jw-order-lunar-y' : 'jw-order-birth');
+            setFieldInvalid(badEl, true);
+            if (badEl) focusField(badEl);
+          }
+          return;
+        }
+        current.payload = exR.profile.orderPayload(exampleOrder.planId);
+        current.profile = exR.profile;
+        exampleOrder = null;
+      }
       var emailVal = (document.getElementById('jw-order-email').value || '').trim();
       var nm = (document.getElementById('jw-order-name').value || '').trim() || defaultNameFromEmail(emailVal);
       legacyHandoff(nm);
@@ -972,9 +1170,10 @@
 
     var nameInput = nameEl ? (nameEl.value || '').trim() : '';
     var email = (emailEl.value || '').trim();
-    var planId = current.payload ? current.payload.plan : '';
+    var planId = current.payload ? current.payload.plan : (exampleOrder ? exampleOrder.planId : '');
     var productCode = PRODUCT_OF[planId] || '';
-    var price = current.payload ? current.payload.price : '';
+    var price = current.payload ? current.payload.price : ((PLANS[planId] && PLANS[planId].price) || '');
+    var activePlan = planId;
 
     /* ① 제출 버튼 클릭 즉시 — 검증 전에 기록 */
     track('submit_click', {
@@ -995,7 +1194,22 @@
       problems.push('이메일 주소 형식이 맞지 않아요. 예: name@example.com');
       firstInvalid = emailEl; invalidEls.push(emailEl);
     }
-    if (current.payload) {
+    var exBuilt = null, exInputUsed = null, exWorry = '', exQ1 = '', exQ2 = '';
+    if (exampleOrder) {
+      /* 예시 상태 신청 — 주문 폼에 직접 넣은 내 생년월일시로만 계산한다(예시 생일 1995-06-26 은 절대 쓰지 않는다) */
+      exInputUsed = readExampleBirthInput();
+      var exRes = window.JanwolPreview ? window.JanwolPreview.computeProfile(exInputUsed) : null;
+      if (!exRes || !exRes.ok) {
+        reasons.push('missing_birth');
+        var exMsgs = (exRes && exRes.errors && exRes.errors.length) ? exRes.errors : [{ message: '생년월일을 선택해 주세요.' }];
+        exMsgs.forEach(function (m) { problems.push(m.message); });
+        var exField = document.getElementById(exInputUsed.calendar === 'lunar' ? 'jw-order-lunar-y' : 'jw-order-birth');
+        if (!firstInvalid) firstInvalid = exField;
+        if (exField) invalidEls.push(exField);
+      } else {
+        exBuilt = exRes.profile;
+      }
+    } else if (current.payload) {
       var bd = String((current.payload.customer && current.payload.customer.birthSolar) || '');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(bd)) {
         reasons.push('missing_birth');
@@ -1003,17 +1217,18 @@
         if (!firstInvalid) firstInvalid = document.getElementById('jw-solar-date');
       }
     }
-    if (current.payload && current.payload.plan === 'single') {
-      current.payload.worry = readWorry();
-      if (!current.payload.worry) {
+    if (activePlan === 'single') {
+      var wval = readWorry();
+      if (current.payload) current.payload.worry = wval; else exWorry = wval;
+      if (!wval) {
         reasons.push('missing_worry'); problems.push('풀어 드릴 고민을 골라 주세요.');
         var worryEl = document.getElementById('jw-order-worry');
         firstInvalid = firstInvalid || worryEl; invalidEls.push(worryEl);
       }
     }
-    if (current.payload && current.payload.plan === 'full') {
-      current.payload.question1 = readField('jw-order-q1');
-      current.payload.question2 = readField('jw-order-q2');
+    if (activePlan === 'full') {
+      exQ1 = readField('jw-order-q1'); exQ2 = readField('jw-order-q2');
+      if (current.payload) { current.payload.question1 = exQ1; current.payload.question2 = exQ2; }
     }
     if (problems.length) {
       /* ② 클라이언트 검증 실패 — 사유 코드만 */
@@ -1036,6 +1251,21 @@
     }
     clearOrderInvalid();
     errBox.hidden = true;
+
+    if (exampleOrder && exBuilt) {
+      /* 검증 통과 — 내 생년월일시로 만든 실제 payload 로 전환. 예시 생일은 payload 에 없다. */
+      var exPayload = exBuilt.orderPayload(exampleOrder.planId);
+      if (exPayload.plan === 'single' && exWorry) exPayload.worry = exWorry;
+      if (exPayload.plan === 'full') { exPayload.question1 = exQ1; exPayload.question2 = exQ2; }
+      current.payload = exPayload;
+      current.profile = exBuilt;
+      exampleDraft = {
+        calendar: exInputUsed.calendar, solarDate: exInputUsed.solarDate,
+        lunarYear: exInputUsed.lunarYear, lunarMonth: exInputUsed.lunarMonth, lunarDay: exInputUsed.lunarDay, lunarLeap: exInputUsed.lunarLeap,
+        timeKnown: !!exBuilt.timeKnown, time: exBuilt.timeKnown ? (exBuilt.time || '') : ''
+      };
+      exampleOrder = null; /* 이후 재시도·수정은 실제 payload 로 진행 */
+    }
 
     var body = gasPayload(nameInput, email);
     track('submit_order', { product: body.product, value: price });
@@ -1194,6 +1424,12 @@
     if (p.question1) html += '<div><dt>질문 1</dt><dd>' + esc(p.question1) + '</dd></div>';
     if (p.question2) html += '<div><dt>질문 2</dt><dd>' + esc(p.question2) + '</dd></div>';
     html += '<div><dt>입금자명</dt><dd>' + esc(body.depositor) + '</dd></div>';
+    if (p.customer && p.customer.birthSolar) {
+      var btxt = (p.customer.calendar === 'lunar' && p.customer.birthLunar)
+        ? ('음력 ' + p.customer.birthLunar + ' → 양력 ' + p.customer.birthSolar)
+        : p.customer.birthSolar;
+      html += '<div><dt>생년월일</dt><dd>' + esc(btxt) + ' · ' + esc(p.customer.timeKnown ? (p.customer.birthTime || '') : '태어난 시간 모름') + '</dd></div>';
+    }
     html += '<div><dt>받을 이메일</dt><dd>' + esc(body.email) + '</dd></div>';
     html += '</dl>';
     html += '<p class="jw-paid__note">입금자명이 신청한 성함과 다르면 <strong>아래 카카오톡 채널로</strong> 한 줄만 남겨 주세요.</p>';
@@ -1232,13 +1468,23 @@
     try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
   }
 
-  if (window.JanwolPreview) window.JanwolPreview.configure({ onSelectPlan: startOrder });
+  /* 2026-12-31 (2): 실제 계산 전(예시 쇼케이스 상태)에 상품 버튼·고정 CTA를 누르면
+     saju_widget.selectPlan 이 onSelectPlanNoProfile 로 넘긴다 → 생년월일시 입력칸이 있는 주문 폼(예시 모드).
+     onReset 은 janwol:reset 리스너가 예시 쇼케이스 복원 + 입력 시트 열기를 맡으므로 스크롤만 막는 용도다. */
+  if (window.JanwolPreview) window.JanwolPreview.configure({
+    onSelectPlan: startOrder,
+    onSelectPlanNoProfile: function (planId) { startOrder(examplePayloadFor(planId), null, { example: true }); },
+    onReset: function () { /* janwol:reset 리스너가 처리 */ }
+  });
 
   /* 무료 결과가 나오면 하단 3단 안내는 접는다(잠금 영역의 상품 버튼과 중복). */
   (function () {
     var ladder = document.querySelector('.jw-ladder');
     var widget = document.getElementById('janwol-preview');
     if (!ladder || !widget) return;
+    widget.addEventListener('janwol:showcase', function () {
+      ladder.hidden = true;
+    });
     widget.addEventListener('janwol:preview', function () {
       ladder.hidden = true;
     });
@@ -1324,19 +1570,24 @@
         setMorph(card.getBoundingClientRect().bottom < 0);
       });
     }
-    widget.addEventListener('janwol:preview', function () {
+    var stickyIO = null;
+    function armSticky() {
       var card = document.getElementById('jw-cta-signal');
       cardVisible = false;
       setMorph(false);
+      if (stickyIO) { try { stickyIO.disconnect(); } catch (e) { /* 무시 */ } stickyIO = null; }
       if (card && 'IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
+        stickyIO = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) { cardVisible = en.isIntersecting; sync(); });
         }, { threshold: 0.3 });
-        io.observe(card);
+        stickyIO.observe(card);
       }
       sync();
       onScroll();
-    });
+    }
+    widget.addEventListener('janwol:preview', armSticky);
+    /* 예시 쇼케이스도 같은 고정 CTA 를 쓴다 — 예시 모드에서는 문구에 '예시' 배지가 붙는다(renewal.js) */
+    widget.addEventListener('janwol:showcase', armSticky);
     widget.addEventListener('janwol:selectPlan', function () {
       bar.hidden = true;
       document.body.style.paddingBottom = '';
@@ -1413,9 +1664,130 @@
       ioCenter.observe(ctaBtn);
     });
   })();
+
+  /* ════════════════════════════════════════════════════════════════════
+     2026-12-31 (2) — 진입 즉시 예시 쇼케이스(0초 열람) · 생년월일시 입력은
+     '내 사주로 보기 / 신청' 을 눌렀을 때만(바텀 시트 모달 · 예시 주문 폼)
+     ────────────────────────────────────────────────────────────────────
+     · 예시 렌더는 janwol:preview 를 쏘지 않는다 → preview_start·preview_complete·
+       saju_type_view 가짜 발화 0. 예시 전용 보조 이벤트(example_showcase_view)만 1회.
+     · 실제 계산(시트의 #jw-form 제출)부터 기존 퍼널 이벤트가 그대로 발화한다.
+     · 예시 생일(1995-06-26)은 어떤 주문 payload 에도 들어가지 않는다. */
+  var EXAMPLE_DATE = '1995-06-26';
+  var exampleMode = false;
+  var exampleOrder = null;       /* 예시 상태에서 연 주문 폼 { planId } */
+  var exampleDraft = null;       /* 예시 주문에서 사용자가 마지막으로 넣은 생년월일시(재열기 prefill) */
+
+  function examplePayloadFor(planId) {
+    var plan = PLANS[planId] || {};
+    return {
+      plan: planId,
+      price: plan.price,
+      productName: plan.name,
+      customer: { name: '' }
+    };
+  }
+
+  function leaveExample() {
+    exampleMode = false;
+    exampleOrder = null;
+    document.body.classList.remove('jw-example');
+    var box = document.getElementById('jw-result');
+    if (box) { box.classList.remove('jw-result--example'); box.removeAttribute('data-example'); }
+  }
+
+  function sheetEl() { return document.getElementById('jw-sheet'); }
+  function openSheet() {
+    var s = sheetEl();
+    if (!s) return;
+    s.hidden = false;
+    document.body.classList.add('jw-sheet-open');
+    track('calc_sheet_open');
+    setTimeout(function () {
+      var d = document.getElementById('jw-solar-date');
+      if (d) { try { d.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+    }, 80);
+  }
+  function closeSheet() {
+    var s = sheetEl();
+    if (!s || s.hidden) return;
+    s.hidden = true;
+    document.body.classList.remove('jw-sheet-open');
+    var ae = document.activeElement;
+    if (ae && s.contains(ae) && ae.blur) { try { ae.blur(); } catch (e) { /* 무시 */ } }
+  }
+
+  function exampleResultHtml(profile) {
+    var gl = esc((profile.targetGanji && profile.targetGanji.label) || '정미');
+    return '' +
+      '<div class="jw-free jw-free--example">' +
+        '<p class="jw-ex-banner"><em class="jw-badge jw-badge--ex">예시</em> <span>지금 보시는 사주는 <b>1995-06-26 가상 명식</b>입니다. 내 생년월일을 넣으면 이 자리 전체가 <b>내 사주</b>로 바뀝니다.</span></p>' +
+        '<p class="jw-eyebrow">무료 맛보기 · ' + esc(profile.targetYear) + ' ' + gl + '년</p>' +
+        '<div class="jw-free__head">' +
+          '<h2 class="jw-free__title">예시 명식의 사주 여덟 글자</h2>' +
+          '<button type="button" class="jw-again" id="jw-ex-calc">내 사주로 보기</button>' +
+        '</div>' +
+        '<p class="jw-free__meta" id="jw-solar-note">' + esc(profile.solarText) + ' · ' + esc(profile.timeText) +
+          (profile.lunarText ? '<br><span class="jw-sub">' + esc(profile.lunarText) + '</span>' : '') +
+          '<br><span class="jw-sub jw-ex-sub">예시 명식 · 1995-06-26 · 가상</span></p>' +
+        '<div id="jw-rn-root"></div>' +
+      '</div>';
+  }
+
+  function renderExampleShowcase() {
+    var preview = window.JanwolPreview;
+    var widget = document.getElementById('janwol-preview');
+    var box = document.getElementById('jw-result');
+    if (!preview || !window.JanwolRenewal || !widget || !box) return false;
+    var res = preview.computeProfile({ calendar: 'solar', solarDate: EXAMPLE_DATE, timeUnknown: true, name: '', gender: '' });
+    if (!res || !res.ok) return false;
+    exampleMode = true;
+    document.body.classList.add('jw-example');
+    box.className = 'jw-result jw-result--example';
+    box.removeAttribute('hidden');
+    box.setAttribute('data-example', '1');
+    box.innerHTML = exampleResultHtml(res.profile);
+    var root = box.querySelector('#jw-rn-root');
+    window.JanwolRenewal.mount(root, res.profile, {
+      pool: window.JANWOL_COPY_POOL,
+      ctaId: 'jw-cta-signal',
+      kakaoUrl: (cfg.contact && cfg.contact.kakaoUrl) || '',
+      example: true
+    });
+    try { widget.dispatchEvent(new CustomEvent('janwol:showcase', { detail: res.profile, bubbles: true })); } catch (e) { /* 무시 */ }
+    return true;
+  }
+
+  (function () {
+    var widget = document.getElementById('janwol-preview');
+    if (!widget) return;
+    var entryBtn = document.getElementById('jw-entry-calc');
+    if (entryBtn) entryBtn.addEventListener('click', function () { track('entry_calc_click'); openSheet(); });
+    var closeBtn = document.getElementById('jw-sheet-close');
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeSheet(); });
+    var sheet = sheetEl();
+    if (sheet) sheet.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('[data-jw-sheet-close]')) closeSheet(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    /* 예시 결과 헤더의 '내 사주로 보기' 버튼 */
+    widget.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('#jw-ex-calc') : null;
+      if (t) { e.preventDefault(); track('example_calc_click'); openSheet(); }
+    });
+    /* 실제 결과에서 '다시 입력' → 예시 쇼케이스 복원 + 입력 시트 열기 */
+    widget.addEventListener('janwol:reset', function () {
+      current.payload = null;
+      current.profile = null;
+      exampleOrder = null;
+      renderExampleShowcase();
+      openSheet();
+    });
+    function boot() { renderExampleShowcase(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
 })();
 </script>
 <!-- 패키지 B 시네마틱 스크롤 인터랙션 Top 6 — transform/opacity만, prefers-reduced-motion이면 즉시 최종 상태 -->
-<script src="./scroll.js?v=1"></script>
+<script src="./scroll.js?v=2"></script>
 </body>
 </html>

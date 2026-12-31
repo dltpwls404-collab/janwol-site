@@ -304,7 +304,11 @@
   /* 결과가 mount된 뒤(janwol:preview) 매번 재초기화. index.html 인라인 스크립트보다 늦게 등록되므로
      같은 이벤트 턴에서 #jw-rn-root 가 이미 채워진 뒤에 실행된다. */
   var widget = document.getElementById('janwol-preview');
-  if (widget) widget.addEventListener('janwol:preview', function () { setTimeout(init, 0); });
+  if (widget) {
+    widget.addEventListener('janwol:preview', function () { setTimeout(init, 0); });
+    /* 2026-12-31 (2): 진입 즉시 예시 쇼케이스(janwol:showcase)도 같은 인터랙션으로 초기화 */
+    widget.addEventListener('janwol:showcase', function () { setTimeout(init, 0); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   window.addEventListener('load', function () { if (document.getElementById('jw-cal') || document.getElementById('jw-rn-root')) onResize(); });
