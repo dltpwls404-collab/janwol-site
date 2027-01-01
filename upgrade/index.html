@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>잔월 | 차액 17,000원으로 40쪽 종합 열기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet">
 <!--
   잔월 차액 17,000원 업셀 안내 페이지 (2026-12-26, GAS v7 라이브 → 2027-01-01 차액 17,000원 · GAS v9)
   · 2,900원 시그널 카드(C) 구매자 전용 — 원주문 접수번호 + 같은 이메일일 때만 접수(GAS 서버 검증).
@@ -14,71 +17,168 @@
   · 사이트맵·내부 링크에는 걸지 않는다(noindex). 진입: /preview/ 결제 완료 화면의 업그레이드 링크, 또는 이메일의 /upgrade/?order=주문번호.
 -->
 <style>
+  /* /preview/ (renewal.css ⑬ 패키지 B) 토큰과 1:1 — 먹 #0b0c0f · 한지 #f2ecdf · 앤틱 골드 #d9b56e · 주사 인장 #c9593f
+     순수 시각 스타일만 통일. 문구·금액·폼 필드·검증·추적·GAS 연동은 원본 그대로. */
   :root{
-    --ink:#161616; --muted:#6b6b6b; --line:#e5e2db; --bg:#faf8f4; --card:#fff;
-    --accent:#7a2e2e; --accent-ink:#fff; --gold:#b08d57;
+    --ink:#0b0c0f; --ink-2:#101218; --ink-3:#151924;
+    --hanji:#f2ecdf; --hanji-ink:#221f19;
+    --gold:#d9b56e; --gold-2:#ecd39a; --cinnabar:#b2432f; --seal:#c9593f;
+    --rule:rgba(242,236,223,.15); --rule-2:rgba(242,236,223,.32);
+    --text:#f2ecdf; --text-dim:#a8a191; --text-faint:#989184;
+    --bg:var(--ink); --card:var(--ink-2); --line:var(--rule);
+    --accent:var(--gold); --accent-ink:#161208;
+    --font-display:"Song Myung","Noto Serif KR","Gowun Batang","Nanum Myeongjo",Batang,"바탕",serif;
+    --font-body:"Gowun Batang","Noto Serif KR","Nanum Myeongjo",Batang,"바탕",serif;
+    --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .15 0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{background:var(--bg); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased}
-  .wrap{max-width:620px; margin:0 auto; padding:28px 18px 56px}
-  .eyebrow{font-size:12px; letter-spacing:.14em; color:var(--accent); font-weight:700; margin:0 0 8px}
-  h1{font-size:27px; line-height:1.32; margin:0 0 10px; letter-spacing:-.01em}
-  .hook{font-size:16.5px; font-weight:600; color:#333; margin:0 0 18px}
-  .body{font-size:15.5px; color:#333; margin:0 0 20px}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:0 0 16px}
-  .price-row{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px}
-  .price-now{font-size:30px; font-weight:800; color:var(--accent)}
-  .price-was{font-size:14px; color:var(--muted); text-decoration:line-through}
-  .sale{font-size:12.5px; font-weight:700; background:#f6e9e9; color:var(--accent); border-radius:999px; padding:3px 9px}
-  .minus{font-size:13.5px; color:var(--muted); margin:2px 0 0}
-  ul.contents{margin:8px 0 0; padding:0; list-style:none}
-  ul.contents li{position:relative; padding-left:20px; margin:6px 0; font-size:14.5px; color:#333}
-  ul.contents li:before{content:"✓"; position:absolute; left:0; top:0; color:var(--gold); font-weight:800}
-  label{display:block; font-size:13.5px; font-weight:700; margin:12px 0 5px}
-  label em{font-weight:500; color:var(--muted); font-style:normal; font-size:12px}
-  input,textarea{width:100%; font:inherit; font-size:15px; padding:11px 12px; border:1px solid #cfcbc2; border-radius:10px; background:#fff; color:var(--ink)}
-  input:focus,textarea:focus{outline:2px solid #d8b98a; outline-offset:1px; border-color:var(--gold)}
-  textarea{min-height:64px; resize:vertical}
-  .cta{display:block; width:100%; margin-top:18px; padding:15px 16px; font:inherit; font-size:16.5px; font-weight:800; color:var(--accent-ink); background:var(--accent); border:0; border-radius:12px; cursor:pointer}
-  .cta[disabled]{opacity:.55; cursor:not-allowed}
-  .note{font-size:12.5px; color:var(--muted); margin:10px 0 0}
-  .err{display:none; margin-top:12px; padding:11px 12px; border-radius:10px; background:#fbeaea; color:#8a1f1f; font-size:14px; font-weight:600}
+  html{background:var(--ink); -webkit-text-size-adjust:100%}
+  body{
+    position:relative; min-height:100vh;
+    background:
+      radial-gradient(110% 42% at 50% -8%, rgba(217,181,110,.13) 0%, rgba(217,181,110,0) 62%),
+      var(--ink);
+    color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.72;
+    -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+  }
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:var(--noise); opacity:.5}
+  ::selection{background:rgba(217,181,110,.32); color:#fff}
+  a{color:var(--gold); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(217,181,110,.45)}
+  a:hover{color:var(--gold-2)}
+  .wrap{position:relative; z-index:1; max-width:620px; margin:0 auto; padding:30px 18px 56px}
+
+  /* ── 표지 머리 — 주사 인장 + 골드 킥커 + 명조 제목 ── */
+  .eyebrow{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    font-family:var(--font-display); font-weight:400; font-size:11px; letter-spacing:.1em;
+    color:var(--gold); margin:0 0 12px; line-height:1.5;
+  }
+  .eyebrow::before{
+    content:"月"; flex:none; display:inline-flex; align-items:center; justify-content:center;
+    width:20px; height:20px; border:3px double var(--seal); border-radius:2px;
+    font-family:var(--font-display); font-size:10.5px; line-height:1; letter-spacing:0;
+    color:var(--seal); background:rgba(201,89,63,.07);
+  }
+  h1{
+    font-family:var(--font-display); font-weight:400; font-size:clamp(26px,7.2vw,33px);
+    line-height:1.3; letter-spacing:-.012em; color:var(--text);
+    margin:0 0 12px; word-break:keep-all; text-wrap:balance;
+  }
+  h1 .hl{font-style:normal; color:var(--gold); border-bottom:1px solid rgba(217,181,110,.5); padding-bottom:1px}
+  .hook{
+    font-size:16px; font-weight:700; line-height:1.62; color:var(--gold-2);
+    margin:0 0 18px; padding-left:11px; border-left:2px solid rgba(217,181,110,.55); word-break:keep-all;
+  }
+  .body{font-size:15.5px; line-height:1.8; color:#c3bcae; margin:0 0 22px; word-break:keep-all}
+
+  /* ── 납작한 먹빛 카드 + 1px 괘선 ── */
+  .card{
+    position:relative; background:var(--ink-2); border:1px solid var(--rule); border-top-color:var(--rule-2);
+    border-radius:2px; padding:18px; margin:0 0 16px;
+  }
+  .price-row{display:flex; align-items:baseline; gap:6px 10px; flex-wrap:wrap; margin-bottom:8px}
+  .price-now{font-family:var(--font-display); font-weight:400; font-size:31px; line-height:1.18; letter-spacing:-.01em; color:var(--gold)}
+  .price-was{font-size:13.5px; color:var(--text-faint); text-decoration:line-through; text-decoration-color:rgba(152,145,132,.85)}
+  .sale{font-size:11.5px; font-weight:700; letter-spacing:.02em; line-height:1.5; background:var(--cinnabar); color:#f7f1e6; border-radius:2px; padding:3px 8px; white-space:nowrap}
+  .minus{font-size:13.5px; color:var(--text-dim); margin:4px 0 0; line-height:1.6}
+  ul.contents{margin:14px 0 0; padding:13px 0 0; list-style:none; border-top:1px solid var(--rule)}
+  ul.contents li{position:relative; padding-left:22px; margin:0; font-size:14.5px; line-height:1.7; color:#d6cfc0}
+  ul.contents li + li{margin-top:6px}
+  ul.contents li:before{content:"✓"; position:absolute; left:1px; top:0; color:var(--gold); font-family:var(--font-display); font-weight:400; font-size:13.5px; line-height:1.82}
+
+  /* ── 입력 폼 — 먹빛 필드 + 골드 포커스 링 ── */
+  label{
+    display:block; font-family:var(--font-display); font-weight:400; font-size:14.5px;
+    letter-spacing:.03em; color:var(--text); margin:16px 0 6px; line-height:1.5; word-break:keep-all;
+  }
+  #up-form label:first-of-type{margin-top:0}
+  label em{font-family:var(--font-body); font-weight:400; color:var(--text-dim); font-style:normal; font-size:11.5px; letter-spacing:.01em; margin-left:5px}
+  input,textarea{
+    width:100%; font-family:var(--font-body); font-size:16px; line-height:1.5;
+    padding:12px 13px; border:1px solid rgba(242,236,223,.24); border-radius:2px;
+    background:var(--ink); color:var(--text); caret-color:var(--gold);
+    transition:border-color .15s ease, background-color .15s ease;
+  }
+  input::placeholder,textarea::placeholder{color:#8f897d; opacity:1}
+  input:hover,textarea:hover{border-color:rgba(242,236,223,.42)}
+  input:focus,textarea:focus{
+    outline:2px solid var(--gold); outline-offset:1px;
+    border-color:var(--gold); background:#0e1014;
+  }
+  textarea{min-height:72px; resize:vertical}
+  input:-webkit-autofill,input:-webkit-autofill:focus{
+    -webkit-text-fill-color:var(--text); -webkit-box-shadow:0 0 0 1000px #0e1014 inset; caret-color:var(--gold);
+  }
+  .err{display:none; margin-top:14px; padding:11px 13px; border-radius:2px; background:rgba(178,67,47,.16); border:1px solid rgba(201,89,63,.5); border-left:3px solid var(--seal); color:#f6c9b6; font-size:14px; font-weight:700; line-height:1.55}
   .err.show{display:block}
-  .ok{display:none; margin-top:14px; padding:14px; border-radius:12px; background:#eef5ee; color:#1f4d2b; font-size:14.5px}
+  .ok{display:none; margin-top:14px; padding:13px 14px; border-radius:2px; background:rgba(147,201,167,.1); border:1px solid rgba(147,201,167,.35); color:#c7e3d0; font-size:14.5px}
   .ok.show{display:block}
-  .tiny{font-size:12px; color:var(--muted); margin-top:14px}
-  a{color:var(--accent)}
-  /* 접수 성공 뒤 결제 단계 */
+
+  /* 부드러운 골드 버튼 */
+  .cta{
+    display:block; width:100%; margin-top:20px; padding:15px 16px;
+    font-family:var(--font-display); font-weight:400; font-size:17px; letter-spacing:.04em; line-height:1.4;
+    color:var(--accent-ink); background:linear-gradient(180deg,#e3c684 0%,#d9b56e 58%,#d1ab62 100%);
+    border:0; border-radius:2px; cursor:pointer;
+    box-shadow:0 1px 0 rgba(255,246,220,.35) inset, 0 10px 24px rgba(0,0,0,.35);
+    transition:filter .15s ease, transform .08s ease; -webkit-tap-highlight-color:transparent;
+  }
+  .cta:hover{filter:brightness(1.07)}
+  .cta:active{transform:translateY(1px)}
+  .cta:focus-visible{outline:2px solid var(--gold-2); outline-offset:3px}
+  .cta[disabled]{opacity:.55; cursor:not-allowed; filter:saturate(.55); box-shadow:none}
+  .note{font-size:12.5px; color:var(--text-dim); margin:12px 0 0; line-height:1.65}
+  .tiny{font-size:12px; color:var(--text-faint); margin:10px 0 0; padding-top:10px; border-top:1px solid var(--rule); line-height:1.6}
+
+  /* ── 접수 성공 뒤 결제 단계 ── */
   .paid{display:none}
   .paid.show{display:block}
-  .paid__eyebrow{font-size:12px; letter-spacing:.12em; color:var(--accent); font-weight:700}
-  .paid h3{font-size:19px; line-height:1.4; margin:6px 0 12px}
-  .paid__note{font-size:13.5px; color:#444; margin:8px 0}
-  .paid__amount{display:flex; align-items:baseline; justify-content:space-between; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0 6px; background:#fffdf9}
-  .paid__amount span{font-size:13.5px; color:var(--muted)}
-  .paid__amount strong{font-size:26px; font-weight:800; color:var(--accent)}
-  .paid__row{display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin:8px 0; background:#fff}
-  .paid__row span{display:block; font-size:12px; color:var(--muted)}
-  .paid__row b{font-size:17px; letter-spacing:.01em; word-break:break-all}
-  .paid__row--acct b{font-size:20px}
-  .jw-copy{flex:none; font:inherit; font-size:13px; font-weight:700; color:var(--accent); background:#fff; border:1px solid var(--accent); border-radius:9px; padding:8px 11px; cursor:pointer}
-  .jw-copy.done{color:#1f4d2b; border-color:#1f4d2b}
-  .paid ol{margin:10px 0 0; padding-left:20px; font-size:14px; color:#333}
-  .paid ol li{margin:5px 0}
-  .paid dl{margin:14px 0 0; padding:12px 14px; border-radius:12px; background:#faf8f4; font-size:13.5px}
-  .paid dl div{display:flex; gap:10px; margin:4px 0}
-  .paid dt{flex:none; width:76px; color:var(--muted)}
-  .paid dd{margin:0; word-break:break-word}
-  .jw-kakao{display:block; text-align:center; margin-top:14px; padding:12px; border-radius:11px; background:#fee500; color:#3c1e1e; font-weight:800; text-decoration:none}
-  .paid__copyfail{font-size:12px; color:var(--muted); margin:4px 0 0}
+  .paid__eyebrow{display:flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:11.5px; letter-spacing:.14em; color:var(--gold); font-weight:400; line-height:1.5}
+  .paid__eyebrow::before{
+    content:"券"; flex:none; display:inline-flex; align-items:center; justify-content:center;
+    width:19px; height:19px; border:3px double var(--seal); border-radius:2px;
+    font-family:var(--font-display); font-size:10px; line-height:1; letter-spacing:0;
+    color:var(--seal); background:rgba(201,89,63,.07);
+  }
+  .paid h3{font-family:var(--font-display); font-weight:400; font-size:21px; line-height:1.42; letter-spacing:-.01em; margin:8px 0 12px; color:var(--text); word-break:keep-all}
+  .paid__note{font-size:13.5px; color:var(--text-dim); margin:8px 0; line-height:1.7}
+  .paid__amount{display:flex; align-items:baseline; justify-content:space-between; gap:10px; border:1px solid var(--rule); border-top-color:rgba(217,181,110,.55); border-radius:2px; padding:13px 14px; margin:12px 0 6px; background:var(--ink)}
+  .paid__amount span{font-size:13px; color:var(--text-dim)}
+  .paid__amount strong{font-family:var(--font-display); font-size:28px; font-weight:400; letter-spacing:-.01em; color:var(--gold)}
+  .paid__row{display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--rule); border-radius:2px; padding:11px 13px; margin:8px 0; background:var(--ink)}
+  .paid__row > div{min-width:0}
+  .paid__row span{display:block; font-size:11.5px; color:var(--text-dim); line-height:1.5}
+  .paid__row b{display:block; font-family:var(--font-body); font-size:17px; font-weight:700; letter-spacing:.01em; word-break:break-all; color:var(--text); line-height:1.45}
+  .paid__row--acct b{font-family:var(--font-display); font-weight:400; font-size:20px; letter-spacing:.02em; color:var(--gold-2)}
+  .jw-copy{flex:none; font-family:var(--font-display); font-size:13px; font-weight:400; letter-spacing:.03em; color:var(--ink); background:var(--gold); border:0; border-radius:2px; padding:9px 12px; cursor:pointer; line-height:1.4; min-height:40px; -webkit-tap-highlight-color:transparent}
+  .jw-copy:hover{background:var(--gold-2)}
+  .jw-copy:active{transform:translateY(1px)}
+  .jw-copy:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
+  .jw-copy.done{background:transparent; color:#9fd3b0; box-shadow:inset 0 0 0 1px rgba(159,211,176,.6)}
+  .paid__copyfail{font-size:12px; color:var(--text-faint); margin:4px 0 0}
+  .paid ol{margin:14px 0 0; padding-left:20px; font-size:14px; color:#cfc7b8; line-height:1.78}
+  .paid ol li{margin:6px 0; padding-left:2px}
+  .paid ol li::marker{color:var(--gold); font-family:var(--font-display); font-size:13px}
+  .paid ol b{color:var(--text); font-weight:700}
+  .paid dl{margin:16px 0 0; padding:12px 14px; border-radius:2px; background:rgba(11,12,15,.6); border:1px solid var(--rule); font-size:13.5px}
+  .paid dl div{display:flex; gap:10px; margin:5px 0}
+  .paid dt{flex:none; width:72px; color:var(--text-faint); font-size:12.5px; line-height:1.7}
+  .paid dd{margin:0; word-break:break-word; color:#d5cdbe; line-height:1.65}
+  .jw-kakao{display:block; text-align:center; margin-top:14px; padding:13px 12px; border-radius:2px; background:#fee500; color:#3c1e1e; font-family:var(--font-display); font-weight:400; font-size:15px; letter-spacing:.02em; text-decoration:none}
+  .jw-kakao:hover{color:#3c1e1e; filter:brightness(.95)}
+  .jw-kakao:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
   .center{text-align:center}
+  @media (max-width:360px){
+    .wrap{padding:24px 14px 48px}
+    .card{padding:15px}
+  }
 </style>
 </head>
 <body>
   <main class="wrap">
     <p class="eyebrow">잔월 · 2,900원 시그널 카드 구매자 전용</p>
-    <h1>차액 17,000원으로 40쪽 종합 열기</h1>
+    <h1><em class="hl">차액 17,000원</em>으로 40쪽 종합 열기</h1>
     <p class="hook">2쪽에서 멈추셨나요? 차액 17,000원이면 40쪽 종합으로 이어집니다</p>
     <p class="body">시그널 카드(2쪽)에서 2027년 흐름을 보셨다면, 40쪽 종합에는 2027년 12개월 흐름·일·돈·관계·질문 Q1·Q2 전용 풀이까지 들어 있습니다. 이미 결제하신 2,900원을 빼고 차액 17,000원만 내시면 지금 바로 40쪽 PDF로 전환됩니다. 1/5까지·선착순 9자리 (30~50대 직장인 구매자 대상).</p>
 
