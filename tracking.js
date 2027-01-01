@@ -29,7 +29,7 @@
 window.JANWOL_TRACKING_CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbw0IvwYojQpt9iRUFph4ZLbKFQ7e76dPeSsnv9jpaZ2ds3VVcGo95bI1rqSJFINZY9lKA/exec",
   ga4: "",          // 예: "G-ABC1234567"
-  metaPixel: "2442845869819744",    // janwol-media 데이터 세트 ID — 2442845869819744 (아래 플래그가 true일 때만 사용)
+  metaPixel: "4885102891776274",    // janwol-media-web Meta 픽셀 ID — 4885102891776274 (2027-01-01 생성 · 아래 플래그가 true일 때만 사용)
   metaPixelEnabled: true,  // [고지·동의 스위치] 개인정보 처리방침 고지 반영(2026-12-26) + 세진 님 승인 완료
   debug: false,
   test: false
