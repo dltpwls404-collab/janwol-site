@@ -7,15 +7,16 @@ window.SAJU_CONFIG = {
     tagline: "2027 신년운세 · 5대 고전 정통사주"
   },
 
-  // 상품 사다리 — C(2,900 · 정가 4,900) → A(9,900 · 특가 기간 숨김) → B(9,900 · 정가 24,900)
+  // 상품 사다리 — C(2,900 · 정가 4,900) → A(9,900 · 특가 기간 숨김) → B(19,900 · 정가 24,900)
   // 2026-12-24 연말 첫 주문 특가: C 4,900→2,900, B(40쪽 종합 PDF 업그레이드) 24,900→14,900
   // 2026-12-26 선착순 10명 한정 특가: B(40쪽 종합) 14,900→9,900 — A(고민 처방전 9,900)는 가격이 겹쳐 특가 기간 숨김(hidden:true)
+  // 2027-01-01 주력 승격: B(40쪽 종합) 9,900→19,900 (정가 24,900) — /preview/ 1순위 주인공·주력 가격 · GAS v9 FLASH_PRICE=19900 과 일치
   //   복구: flashSale.enabled=false · products.A.hidden 제거 · products.B 14900 / 연말 첫 주문 특가 · preview 쪽 SHOW_SINGLE=true
   flashSale: {
     enabled: true,
     label: "선착순 10명 한정 특가",
     limit: 10,
-    remaining: 9 // 2026-12-27 기준 B(40쪽 9,900) 1건 판매 → 9자리 남음 — /preview/ 고민별 목차 버튼 문구에 사용, 판매 시 갱신
+    remaining: 9 // 2026-12-27 기준 B(40쪽) 1건 판매 → 9자리 남음 — /preview/ 고민별 목차 버튼 문구에 사용, 판매 시 갱신
   },
   products: {
     C: {
@@ -38,7 +39,7 @@ window.SAJU_CONFIG = {
     B: {
       id: "B",
       name: "40쪽 종합 + 내 질문 Q1·Q2 전용 풀이",
-      price: 9900,
+      price: 19900,
       regularPrice: 24900,
       saleLabel: "선착순 10명 한정 특가",
       pages: "40쪽",

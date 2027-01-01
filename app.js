@@ -999,7 +999,7 @@
       box.classList.add("is-error");
       box.innerHTML =
         "<h3>선착순 10명 특가 마감</h3>" +
-        "<p>" + escapeHtml(err.serverMessage || "선착순 10명 9,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.") + "</p>" +
+        "<p>" + escapeHtml(err.serverMessage || "선착순 10명 19,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.") + "</p>" +
         '<p style="margin-top:12px"><a class="btn btn-solid" href="https://open.kakao.com/o/p3gkbj1i" target="_blank" rel="noopener">정상가 재오픈·대기 문의</a></p>';
       box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
       return;

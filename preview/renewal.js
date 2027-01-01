@@ -3,7 +3,7 @@
    ──────────────────────────────────────────────────────────────────────
    · 만세력 8글자 표(시·일·월·년) + 오행 밸런스 게이지 + 소름 3줄 급소 카드
      + 2027 가장 조심할 달(무료 공개) + 2027 핵심 달 블러 잠금 2카드
-     + 2,900원 시그널 카드 CTA + 상황에 맞게 더 깊이 보는 2가지 길(2,900·9,900, 2026-12-26 선착순 10명 한정 특가 / A 숨김)
+     + 1순위 CTA = 40쪽 종합 19,900원(정가 24,900원 · 2027-01-01 주력 승격) + 보조 2,900원 시그널 카드 + 상황에 맞게 더 깊이 보는 2가지 길(40쪽 종합·2,900, 2027-01-01 순서 역전 / A 숨김)
    · 카피 풀(0-janwol_preview_copy_pool.json)을 그대로 받아 일주/일간×신강약/십성 훅에 매핑
    · 의존성 없음(ES5). live 위젯(SAJU 위젯)의 profile 객체를 그대로 넘기면 됩니다.
    사용:
@@ -732,9 +732,11 @@
       '</section>';
   }
 
-  /* ── ⑤ 2,900원 시그널 카드 CTA (연말 첫 주문 특가 · 정가 4,900원) ──
+  /* ── ⑤ 1순위 CTA = 40쪽 종합 19,900원 (2027-01-01 주력 승격 · 정가 24,900원) ──
      뮤즈 1차(2026-12-22): 가격 버튼 → '결과 이어보기'. 무료로 공개된 '가장 조심할 달'과
-     이어지는 미완성 문장(열린 고리)을 CTA 맨 위에 두고, 신뢰 증거 3줄을 버튼 바로 위에 고정. */
+     이어지는 미완성 문장(열린 고리)을 CTA 맨 위에 두고, 신뢰 증거 3줄을 버튼 바로 위에 고정.
+     2027-01-01: 1순위 CTA 를 40쪽 종합(full · data-jw-plan="full")으로 승격. 2,900원 시그널 카드는
+     같은 카드 맨 아래 보조 버튼(data-jw-plan="signal")으로 내린다. */
   /* 2026-12-24: '돈이 붙는 달·최고의 전환점 달' → 상품 C에 실제로 들어가는 '치고 나갈 달'로 정렬 */
   function ctaLoopLine(v) {
     var c = v.target && v.target.caution;
@@ -745,11 +747,11 @@
     return esc(v.year) + '년 <strong class="jw-hl">치고 나갈 달</strong>은 ○월, 그 달에 무엇을 먼저 해야 하는지는…';
   }
 
-  /* 40쪽 종합(full) 현재 표시가 — PLANS.full 이 단일 출처(2026-12-26: 9,900원 · 선착순 10명 한정 특가). */
+  /* 40쪽 종합(full) 현재 표시가 — PLANS.full 이 단일 출처(2027-01-01: 19,900원 · 정가 24,900원 · 선착순 10명 한정 특가). */
   function fullPlanText() {
     var p = (global.JanwolPreview && global.JanwolPreview.PLANS && global.JanwolPreview.PLANS.full) || {};
     return {
-      price: p.priceText || '9,900원',
+      price: p.priceText || '19,900원',
       regular: p.regularPriceText || '24,900원',
       label: p.saleLabel || '선착순 10명 한정 특가'
     };
@@ -794,39 +796,47 @@
   }
 
   function ctaHtml(v, opts) {
-    var yr = v.year;
     var kakao = (opts && opts.kakaoUrl) || '';
     var ctaId = (opts && opts.ctaId) || 'jw-rn-cta'; /* live 스크립트의 #jw-cta-signal 추적·고정 CTA와 연결하려면 ctaId:'jw-cta-signal' */
     var cfgBank = (global.SAJU_CONFIG && global.SAJU_CONFIG.bank) || {};
     var bankName = cfgBank.bankName || '신한은행';
     var holder = cfgBank.accountHolder || '';
-    var c = v.target && v.target.caution;
-    var cm = (c && c.startMonth) ? c.startMonth + '월' : '';
+    var fp = fullPlanText();
+    var sp = (global.JanwolPreview && global.JanwolPreview.PLANS && global.JanwolPreview.PLANS.signal) || {};
+    var sigPrice = sp.priceText || '2,900원';
+    var sigRegular = sp.regularPriceText || '4,900원';
     return '' +
       '<section class="jw-rn-cta jw-sec" id="' + esc(ctaId) + '" data-chapter="2" aria-labelledby="' + esc(ctaId) + '-title">' +
         '<div class="jw-rn-cta__head">' +
-          '<span class="jw-rn-cta__badge">' + sealHtml('券', 'jw-seal--xs') + '<span>연말 첫 주문 특가</span></span>' +
-          '<span class="jw-rn-cta__price"><s class="jw-rn-was">4,900원</s><strong class="jw-hl">2,900원</strong></span>' +
+          '<span class="jw-rn-cta__badge">' + sealHtml('券', 'jw-seal--xs') + '<span>추천 · 선착순 특가</span></span>' +
+          '<span class="jw-rn-cta__price"><s class="jw-rn-was">' + esc(fp.regular) + '</s><strong class="jw-hl">' + esc(fp.price) + '</strong></span>' +
         '</div>' +
         '<p class="jw-rn-cta__loop">' + ctaLoopLine(v) + '</p>' +
-        '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">2,900원 시그널 카드에서<br>내 12개월 타이밍 바로 열람</h3>' +
+        '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">내 질문 Q1·Q2 전용 풀이까지,<br>40쪽 종합으로 2027년 전체 열람</h3>' +
         '<ul class="jw-rn-cta__list">' +
-          '<li><b class="jw-hl">치고 나갈 달</b> — 절기 경계일까지 날짜로, 왜 <span class="jw-nw">그 달인지</span> 근거와 함께</li>' +
-          '<li><b class="jw-hl">두 번째 조심할 달</b> — ' + (cm ? esc(cm) + ' 말고 한 번 더' : '조심할 달 말고 한 번 더') + '</li>' +
-          '<li><b class="jw-hl">피할 행동 3줄</b> — 그 달에 피해야 할 선택</li>' +
-          '<li><b class="jw-hl">2쪽 근거·해법</b> — 만세력 원국 · 오행 분포 · <span class="jw-nw">점수 근거 · 해법 4줄</span></li>' +
+          '<li><b class="jw-hl">5대 고전 40쪽 리포트</b> — 적천수·자평진전·궁통보감·삼명통회·연해자평 인용 9곳, 15개 장</li>' +
+          '<li><b class="jw-hl">2027 월별 흐름 별첨</b> — 열두 달을 절기 경계일까지</li>' +
+          '<li><b class="jw-hl">근거·해결책·생활 비방 45개</b> — 왜 그런지 근거와 지금 해볼 것</li>' +
+          '<li><b class="jw-hl">내 질문 Q1·Q2 전용 풀이</b> — 신청할 때 적는 질문 두 개에 대한 전용 장</li>' +
         '</ul>' +
         '<ul class="jw-rn-cta__proof" aria-label="잔월 신뢰 안내">' +
           '<li><b class="jw-hl">제작 착수 전 100% 환불</b></li>' +
           '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
           '<li><b>절입 시각(KASI) 기준 만세력</b><br><span class="jw-nw">합·충·형 점수 근거 2쪽</span></li>' +
         '</ul>' +
-        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="signal">치고 나갈 달·피할 행동 3줄, 2,900원으로 보기</button>' +
+        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="full">내 질문 Q1·Q2까지, 40쪽 종합 ' + esc(fp.price) + '으로 보기</button>' +
         '<p class="jw-rn-cta__helper"><strong class="jw-hl jw-nw">입금 확인 후 평균 24시간 내</strong> 이메일로 PDF · <strong class="jw-hl jw-nw">착수 전 100% 환불</strong></p>' +
-        /* 2026-12-31 T3: 2,900원 버튼 바로 아래 9,900원 업셀 박스 삭제 — 9,900 안내는 아래 '상품 2가지 길'(pathsHtml)에 그대로 있다. */
         '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(<span class="jw-nw">' + esc(bankName) + ' ·</span> ' + (holder ? '<span class="jw-nw">예금주 ' + esc(holder) + ')가 바로</span>' : '<span class="jw-nw">)가 바로</span>') + '</b> 뜹니다. <b><span class="jw-nw">입금 확인 후 평균 24시간</span> 내</b> 이메일로 PDF 발송</p>' +
         '<p class="jw-rn-cta__note">입금 계좌 바로 보여드려요 · 착수 전 100% 환불' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
+        /* 2027-01-01 주력 승격: 1차 CTA 는 40쪽 종합(full). 2,900원 시그널 카드는 아래 보조 버튼으로 내린다. */
+        '<div class="jw-rn-cta__sub" aria-label="가볍게 먼저 보기">' +
+          '<p class="jw-rn-cta__sub-lead">아직 40쪽은 부담된다면 — 핵심 달만 먼저 가볍게</p>' +
+          '<button type="button" class="jw-rn-cta__subbtn" id="' + esc(ctaId) + '-subbtn" data-jw-plan="signal">' +
+            '<span class="jw-rn-cta__subname"><s class="jw-rn-was">' + esc(sigRegular) + '</s>' + esc(sigPrice) + ' · 2027 타이밍 시그널 카드</span>' +
+            '<span class="jw-rn-cta__subdesc">치고 나갈 달 · 두 번째 조심할 달 · 피할 행동 3줄 · 근거 2쪽</span>' +
+          '</button>' +
+        '</div>' +
       '</section>';
   }
 
@@ -1070,23 +1080,23 @@
       '</section>';
   }
 
-  /* ── ⑥ 상황에 맞게 더 깊이 보는 2가지 길 (2,900 · 9,900) ──
-     2026-12-26 선착순 10명 한정 특가: C(2,900) + B(40쪽 종합 9,900 · 정가 24,900) 2단.
-     A(single, 고민 처방전 9,900)는 B 특가와 가격이 겹쳐 숨김 — PATH_CARDS 의 single 항목은 그대로 두고
+  /* ── ⑥ 2027-01-01 주력 승격 — 상품 2가지 길 순서 역전 (40쪽 종합 19,900원 1순위 · 2,900원 시그널 서브) ──
+     1순위 full(B 40쪽 종합 19,900 · 정가 24,900, 금색 괘선·"추천 · 선착순 특가" 배지) → 2순위 signal(C 2,900 · 정가 4,900 · "가볍게").
+     A(single, 고민 처방전 9,900)는 숨김 — PATH_CARDS 의 single 항목은 그대로 두고
      SHOW_SINGLE = true 로 바꾸면 그대로 복구된다.
      상품명·가격·구성은 live 위젯 PLANS(JanwolPreview.PLANS)에서 그대로 읽어
      상세페이지·주문 흐름과 어긋나지 않게 한다. 버튼은 [data-jw-plan] 이라
      위젯의 selectPlan → preview/index.html 의 인라인 접수 폼(고민/질문 포함)이 그대로 뜬다. */
   var SHOW_SINGLE = false; /* 2026-12-26 특가 기간 A(고민 처방전) 숨김 — true 로 바꾸면 복구 */
   var PATH_CARDS = [
-    { id: 'signal', stepTail: '가볍게', meta: 'PDF 2쪽 · 카드 1쪽 + 근거·해법 1쪽', cls: 'jw-rn-path--signal' },
-    { id: 'single', stepTail: '고민 하나', meta: '8~10쪽 PDF · 연애·재회·이직·금전 중 1가지 고민', cls: 'jw-rn-path--single' },
-    { id: 'full', stepTail: '40쪽 전체 · 추천', meta: '40쪽 PDF · 정통 사주 풀 리포트 + 질문 Q1·Q2 전용 풀이', cls: 'jw-rn-path--full' }
+    { id: 'full', tag: '추천 · 선착순 특가', meta: '40쪽 PDF · 정통 사주 풀 리포트 + 질문 Q1·Q2 전용 풀이', cls: 'jw-rn-path--full' },
+    { id: 'single', tag: '고민 하나', meta: '8~10쪽 PDF · 연애·재회·이직·금전 중 1가지 고민', cls: 'jw-rn-path--single' },
+    { id: 'signal', tag: '가볍게 · 핵심 달만', meta: 'PDF 2쪽 · 카드 1쪽 + 근거·해법 1쪽', cls: 'jw-rn-path--signal' }
   ];
   var PATH_FALLBACK = {
     signal: { name: '2027 타이밍 시그널 카드', priceText: '2,900원', regularPriceText: '4,900원', saleLabel: '연말 첫 주문 특가', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄', '2쪽 근거·해법'] },
     single: { name: '고민 1개 + 고전 원문 처방전', priceText: '9,900원', contents: ['연애·재회·이직·금전 중 1개', '고전 원문 + 쉬운 풀이', '2027 월별 흐름'] },
-    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '9,900원', regularPriceText: '24,900원', saleLabel: '선착순 10명 한정 특가', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
+    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '19,900원', regularPriceText: '24,900원', saleLabel: '선착순 10명 한정 특가', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
   };
 
   function pathsHtml(v, opts) {
@@ -1105,8 +1115,8 @@
       return '' +
         '<article class="jw-rn-path ' + pc.cls + '" data-path="' + esc(pc.id) + '">' +
           '<div class="jw-rn-path__top">' +
-            '<span class="jw-rn-path__tags"><span class="jw-rn-path__step">' + sealHtml('券', 'jw-seal--xs') + '<span>' + esc((idx === 0 ? '一' : '二') + ' · ' + pc.stepTail) + '</span></span>' +
-              (saleLabel ? '<span class="jw-rn-path__sale">' + esc(saleLabel) + '</span>' : '') +
+            '<span class="jw-rn-path__tags"><span class="jw-rn-path__step">' + sealHtml('券', 'jw-seal--xs') + '<span>' + esc(pc.tag) + '</span></span>' +
+              (saleLabel && pc.id !== 'full' ? '<span class="jw-rn-path__sale">' + esc(saleLabel) + '</span>' : '') +
             '</span>' +
             '<span class="jw-rn-path__price">' + (regPrice ? '<s class="jw-rn-was">' + esc(regPrice) + '</s>' : '') + esc(price) + '</span>' +
           '</div>' +
@@ -1125,8 +1135,8 @@
     }).join('');
     var n = visible.length;
     var lead = (n === 2)
-      ? '가볍게 타이밍만 볼지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.'
-      : '가볍게 타이밍만 볼지, 고민 하나를 파고들지, 40쪽 전체를 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.';
+      ? '40쪽 전체로 2027년 흐름을 다 볼지, 핵심 달만 가볍게 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.'
+      : '40쪽 전체로 볼지, 고민 하나를 파고들지, 핵심 달만 가볍게 볼지 고르세요. 어느 쪽이든 이 화면에서 이메일 한 칸으로 바로 접수합니다.';
     return '' +
       '<section class="jw-rn-more jw-sec" id="jw-rn-more" data-chapter="4" aria-labelledby="jw-rn-more-title">' +
         '<div class="jw-rn-more__head">' +
@@ -1686,17 +1696,18 @@
   }
 
   /* 2026-12-31 T5 — 하단 고정 CTA를 계산된 '조심할 달'로 개인화. 값이 없으면 기존 문구 유지.
-     패키지 B: 하단 CTA가 2대(2,900 / 9,900)로 모프하므로 개인화 문구는 첫 번째 face(--a)에만 넣는다. */
+     2027-01-01 주력 승격: face A(기본)가 40쪽 종합 19,900원이므로 개인화 문구도 40쪽 종합으로 유도한다. */
   function personalizeSticky(profile) {
     var txt = document.querySelector('#jw-sticky-cta .jw-sticky__face--a') || document.querySelector('#jw-sticky-cta .jw-sticky__txt');
     if (!txt || !profile) return;
     var c = profile.target && profile.target.caution;
     var m = c && c.startMonth ? Number(c.startMonth) : 0;
     if (!m || m < 1 || m > 12) return;
-    txt.innerHTML = '<strong class="jw-hl">조심할 달은 ' + esc(m) + '월</strong>. 치고 나갈 달은?<span><strong class="jw-hl">피할 행동 3줄</strong> · 2페이지 카드</span>';
+    var fp = fullPlanText();
+    txt.innerHTML = '<strong class="jw-hl">조심할 달은 ' + esc(m) + '월</strong>. 치고 나갈 달은?<span><strong class="jw-hl">40쪽 종합 ' + esc(fp.price) + '</strong> · <span class="jw-nw">질문 Q1·Q2</span></span>';
   }
 
-  /* 2026-12-31 (2): 고정 CTA 는 예시 상태에서 '예시 화면 · 내 사주로 보기 / 2,900원 신청'으로 바뀐다.
+  /* 2026-12-31 (2): 고정 CTA 는 예시 상태에서 '예시 화면 · 내 사주로 보기 / 19,900원 신청'으로 바뀐다.
      실제 결과가 나오면 원래 문구로 되돌린 뒤 personalizeSticky 가 조심할 달로 개인화한다. */
   function setStickyExample() {
     var bar = document.getElementById('jw-sticky-cta');
@@ -1710,11 +1721,11 @@
     }
     if (fb) {
       if (fb.getAttribute('data-orig') === null) fb.setAttribute('data-orig', fb.innerHTML);
-      fb.innerHTML = '<em class="jw-badge jw-badge--ex">예시</em> 40쪽 종합이 궁금하면<span>5대 고전 리포트 · 질문 2개 · 9,900원</span>';
+      fb.innerHTML = '<em class="jw-badge jw-badge--ex">예시</em> 핵심 달만 먼저 가볍게<span>2027 타이밍 시그널 카드 · 2,900원</span>';
     }
     if (ba) {
       if (ba.getAttribute('data-orig') === null) ba.setAttribute('data-orig', ba.textContent);
-      ba.textContent = '2,900원 신청';
+      ba.textContent = '19,900원 신청';
     }
   }
   function restoreSticky() {

@@ -279,7 +279,7 @@
   .jw-lock__note{margin:14px 0 0;font-size:11.5px;color:var(--jw-muted)}
   .jw-order-out{display:none!important}
 
-  /* 1순위 CTA — 무료 결과 바로 아래 2,900원 카드 */
+  /* 1순위 CTA — 무료 결과 바로 아래 40쪽 종합 19,900원 카드(보조 2,900원 시그널) */
   .jw-cta{
     margin:18px 0 0;padding:18px 16px;border-radius:14px;
     border:1px solid var(--jw-line-strong);
@@ -462,6 +462,8 @@
   .jw-ladder__price{font-family:var(--jw-font-serif);font-size:15px;color:var(--jw-gold-soft);white-space:nowrap}
   .jw-was{font-size:.8em;font-weight:400;color:var(--jw-muted);text-decoration:line-through;margin-right:4px}
   .jw-ladder__sale{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;font-family:var(--jw-font-sans);font-size:10px;font-weight:700;letter-spacing:0;color:#181509;background:var(--jw-gold-soft);vertical-align:2px;white-space:nowrap}
+  .jw-ladder__row--hero{border-color:var(--jw-line-strong);background:rgba(212,175,55,.08)}
+  .jw-ladder__badge{display:block;width:max-content;margin:0 0 4px;padding:1px 8px;border-radius:999px;font-family:var(--jw-font-sans);font-size:10px;font-weight:700;letter-spacing:.02em;color:#181509;background:var(--jw-gold-soft);white-space:nowrap}
 
   .jw-footer{max-width:680px;margin:26px auto 0;font-size:11.5px;color:#7E796F;line-height:1.75;text-align:center}
   .jw-footer p{margin:6px 0}
@@ -488,7 +490,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=21">
+<link rel="stylesheet" href="./renewal.css?v=22">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
@@ -604,23 +606,23 @@
   </section>
 
   <!-- 모바일 고정 CTA — 무료 결과가 나오고 1순위 카드가 화면 밖일 때만 보인다.
-       패키지 B: 1차 CTA를 지나면 face B(40쪽 종합 9,900원)로 문구가 자연스럽게 모프한다. -->
+       2027-01-01 주력 승격: 기본(face A)은 40쪽 종합 19,900원(full), 1차 CTA 카드를 지나면 face B(핵심 달만 2,900원)로 문구가 자연스럽게 모프한다. -->
   <div class="jw-sticky" id="jw-sticky-cta" hidden>
     <div class="jw-sticky__txt">
-      <span class="jw-sticky__face jw-sticky__face--a" id="jw-sticky-face-a">내 2027년 핵심 전환점<span>치고 나갈 달 · 피할 행동 3줄</span></span>
-      <span class="jw-sticky__face jw-sticky__face--b" id="jw-sticky-face-b" aria-hidden="true">40쪽 종합이 궁금하면<span>5대 고전 리포트 · 질문 2개 · 9,900원</span></span>
+      <span class="jw-sticky__face jw-sticky__face--a" id="jw-sticky-face-a">40쪽 종합 19,900원 보기<span>5대 고전 · Q1·Q2 질문 · 정가 24,900원</span></span>
+      <span class="jw-sticky__face jw-sticky__face--b" id="jw-sticky-face-b" aria-hidden="true">핵심 달만 먼저 가볍게<span>2027 타이밍 시그널 카드 · 2,900원</span></span>
     </div>
-    <button type="button" class="jw-sticky__btn" id="jw-sticky-btn" data-plan="signal"><span class="jw-sticky__btn-a">2,900원 보기</span><span class="jw-sticky__btn-b" aria-hidden="true">9,900원 보기</span></button>
+    <button type="button" class="jw-sticky__btn" id="jw-sticky-btn" data-plan="full"><span class="jw-sticky__btn-a">19,900원 보기</span><span class="jw-sticky__btn-b" aria-hidden="true">2,900원 보기</span></button>
   </div>
 
-  <!-- 상품 2단 (2026-12-26 선착순 10명 한정 특가): C 2,900원 + B 40쪽 종합 9,900원(정가 24,900원) -->
+  <!-- 상품 2단 (2027-01-01 주력 승격 · 선착순 10명 한정 특가): 1순위 B 40쪽 종합 19,900원(정가 24,900원) + 보조 C 2,900원(정가 4,900원) -->
   <div class="jw-ladder" aria-label="상품 2단 안내">
-    <div class="jw-ladder__row">
+    <div class="jw-ladder__row jw-ladder__row--hero">
       <span class="jw-ladder__step"><span class="jw-seal jw-seal--xs" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1.7" y="1.7" width="36.6" height="36.6" rx="2.4"></rect><rect x="5.7" y="5.7" width="28.6" height="28.6" rx="0.6" stroke-width="1"></rect></g><text x="20" y="21.3" text-anchor="middle" dominant-baseline="central" font-size="22" fill="currentColor">券</text></svg></span><em>一</em></span>
-      <span class="jw-ladder__name">2027 타이밍 시그널 카드<em><span class="jw-nw">치고 나갈 달</span> · <span class="jw-nw">조심할 달</span> · <span class="jw-nw">피할 행동 3줄</span> · <span class="jw-nw">연말 첫 주문 특가</span></em></span>
-      <span class="jw-ladder__price"><s class="jw-was">4,900원</s>2,900원</span>
+      <span class="jw-ladder__name"><span class="jw-ladder__badge">추천 · 선착순 특가</span>40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em><span class="jw-nw">5대 고전 리포트</span> · <span class="jw-nw">2027 월별 흐름 별첨</span> · <span class="jw-nw">근거·해결책·생활 비방</span></em></span>
+      <span class="jw-ladder__price"><s class="jw-was">24,900원</s>19,900원</span>
     </div>
-    <!-- [특가 기간 숨김 · 2026-12-26] A(고민 1개 + 고전 원문 처방전 · 9,900원)는 B 특가와 가격이 겹쳐 2단으로 정리하며 숨김.
+    <!-- [특가 기간 숨김 · 2026-12-26] A(고민 1개 + 고전 원문 처방전 · 9,900원)는 B 와 가격이 겹쳐 2단으로 정리하며 숨김.
          복구: 이 주석을 풀고 preview/renewal.js SHOW_SINGLE · preview/saju_widget.js PLANS.single.hidden · config.js products.A.hidden 을 되돌린다.
     <div class="jw-ladder__row">
       <span class="jw-ladder__step">STEP 2</span>
@@ -630,8 +632,8 @@
     -->
     <div class="jw-ladder__row">
       <span class="jw-ladder__step"><span class="jw-seal jw-seal--xs" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="1.7" y="1.7" width="36.6" height="36.6" rx="2.4"></rect><rect x="5.7" y="5.7" width="28.6" height="28.6" rx="0.6" stroke-width="1"></rect></g><text x="20" y="21.3" text-anchor="middle" dominant-baseline="central" font-size="22" fill="currentColor">券</text></svg></span><em>二</em></span>
-      <span class="jw-ladder__name">40쪽 종합 + 내 질문 Q1·Q2 전용 풀이<em>5대 고전 리포트 + 2027 월별 흐름 별첨 · <span class="jw-nw">선착순 10명 한정 특가</span></em></span>
-      <span class="jw-ladder__price"><s class="jw-was">24,900원</s>9,900원</span>
+      <span class="jw-ladder__name">2027 타이밍 시그널 카드<em><span class="jw-nw">핵심 달만 먼저 가볍게</span> · 치고 나갈 달 · 조심할 달 · 피할 행동 3줄</em></span>
+      <span class="jw-ladder__price"><s class="jw-was">4,900원</s>2,900원</span>
     </div>
   </div>
 
@@ -645,15 +647,15 @@
   </footer>
 </div>
 
-<script src="../config.js?v=20261231b"></script>
+<script src="../config.js?v=20270101a"></script>
 <script src="../tracking.js"></script>
-<script src="./saju_widget.js?v=14"></script>
+<script src="./saju_widget.js?v=15"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=23"></script>
+<script src="./renewal.js?v=24"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
- *  · 상품 2단(2026-12-26 선착순 10명 한정 특가): signal(2,900 · 정가 4,900) / full(9,900 · 정가 24,900, 질문 2개)
+ *  · 상품 2단(2027-01-01 주력 승격): full(40쪽 종합 19,900 · 정가 24,900, 질문 2개) 1순위 / signal(2,900 · 정가 4,900) 보조
  *    single(9,900, 고민 1개)은 가격이 겹쳐 숨김 — PLANS.single 그대로, 화면(PATH_CARDS)에서만 제외
  *  · 이미 입력한 생년월일·사주는 그대로 주문 payload로 넘긴다.
  *  · 주문은 메인 웹샵(app.js)과 같은 GAS 엔드포인트(config.js formEndpoint)로
@@ -813,7 +815,7 @@
      · 내 초대코드: 이 기기 localStorage(janwol:refOwn)에 JW-XXXX 로 1회 생성·보관
        (영문 대문자+숫자 4~6자, 헷갈리는 O/0/I/1 제외)
      · ?ref=JW-XXXX 로 들어오면 주문 폼의 '추천인 코드' 칸 자동 입력 +
-       결제 예정 금액 1,000원 할인 (2,900→1,900 / 9,900→8,900)
+       결제 예정 금액 1,000원 할인 (2,900→1,900 / 19,900→18,900)
      · 자기 추천(본인 코드)·형식 오류는 차단. 입금 확인된 친구 초대 1건당
        다음 주문에 쓸 1,000원 할인권(다른 할인과 중복 불가)
      · GAS payload 에 ref_code · own_ref_code · discount_krw 를 추가하고
@@ -1328,8 +1330,8 @@
     box.setAttribute('aria-live', 'polite');
     box.innerHTML = html;
     /* 누른 자리 바로 아래에 붙인다 (리뉴얼 v1.1.0 레이아웃) —
-       · 1순위 2,900원 시그널 카드(#jw-cta-signal) → 카드 바로 밑
-       · '상황에 맞게 더 깊이 보는 2가지 길'(#jw-rn-more)의 2,900/9,900 버튼 → 2가지 길 섹션 바로 밑
+       · 1순위 40쪽 종합 19,900원 카드(#jw-cta-signal) → 카드 바로 밑
+       · '상황에 맞게 더 깊이 보는 2가지 길'(#jw-rn-more)의 19,900/2,900 버튼 → 2가지 길 섹션 바로 밑
        · '내 고민 선택' 3종 목차 미리보기(#jw-rn-concern)의 버튼 → 목차 섹션 바로 밑 (2026-12-27)
        · 하단 고정 CTA → 1순위 시그널 카드 밑 */
     var trigger = lastPlanTrigger;
@@ -1631,7 +1633,7 @@
     if (reason === 'server-flash_sold_out') {
       errBox.innerHTML =
         '<strong>선착순 10명 특가 마감</strong>' +
-        '<p>' + esc(err.serverMessage || '선착순 10명 9,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.') + '</p>' +
+        '<p>' + esc(err.serverMessage || '선착순 10명 19,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.') + '</p>' +
         '<a class="jw-error__kakao" href="' + esc(KAKAO_OPENCHAT) + '" target="_blank" rel="noopener">정상가 재오픈·대기 문의</a>';
       errBox.hidden = false;
       try { errBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* 무시 */ }
@@ -1735,7 +1737,7 @@
     html += '</dl>';
     html += '<p class="jw-paid__note">입금자명이 신청한 성함과 다르면 <strong>아래 카카오톡 채널로</strong> 한 줄만 남겨 주세요.</p>';
     if (p.plan === 'signal' && orderId) {
-      html += '<p class="jw-paid__note"><strong>40쪽 종합으로 이어 보기</strong> — 이미 결제하신 ' + won(amount) + '을 빼고 <strong>차액 7,000원</strong>만 내면 40쪽 종합으로 전환됩니다. <a href="' + esc('/upgrade/?order=' + encodeURIComponent(orderId)) + '">차액 7,000원으로 40쪽 종합 보기</a></p>';
+      html += '<p class="jw-paid__note"><strong>40쪽 종합으로 이어 보기</strong> — 이미 결제하신 ' + won(amount) + '을 빼고 <strong>차액 17,000원</strong>만 내면 40쪽 종합으로 전환됩니다. <a href="' + esc('/upgrade/?order=' + encodeURIComponent(orderId)) + '">차액 17,000원으로 40쪽 종합 보기</a></p>';
     }
     /* 내 초대 링크 — 친구 초대 양쪽 1,000원 할인 */
     html += inviteBoxHtml();
@@ -1815,7 +1817,7 @@
       var month = el.getAttribute('data-cal-month') || '';
       track('calendar_unlock_click', {
         product: plan,
-        value: plan === 'full' ? 9900 : 2900,
+        value: (PLANS[plan] && PLANS[plan].price) || (plan === 'full' ? 19900 : 2900),
         extra: 'where=' + where + (month ? ' month=' + month : '')
       });
     });
@@ -1840,7 +1842,7 @@
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          track('cta_view', { product: 'signal', value: 2900 }); /* 섹션 상단 노출 (기존과 동일 정의 유지) */
+          track('cta_view', { product: 'full', value: 19900 }); /* 섹션 상단 노출 — 2027-01-01 1순위 CTA 가 40쪽 종합 19,900원으로 승격 */
           io.unobserve(en.target);
         });
       }, { threshold: 0.45 });
@@ -1851,7 +1853,7 @@
           entries.forEach(function (en) {
             /* 2026-12-30: threshold 0.45 — 교차비가 45% 미만인 경계 접촉(첫 관측 부분 노출)은 발화하지 않는다. */
             if (!en.isIntersecting || en.intersectionRatio < 0.45) return;
-            track('cta_button_view', { product: 'signal', value: 2900 });
+            track('cta_button_view', { product: 'full', value: 19900 });
             ioBtn.unobserve(en.target);
           });
         }, { threshold: 0.45 });
@@ -1861,7 +1863,8 @@
   })();
 
   /* 모바일 고정 CTA — 결과가 나오고 1순위 카드가 화면 밖일 때만 띄우고, 카드가 보이면 내린다.
-     패키지 B: 1차 2,900원 카드를 완전히 지나 아래로 내려가면 face B(40쪽 종합 9,900원)로 문구가 모프한다.
+     2027-01-01 주력 승격: 기본(face A·data-plan=full)은 40쪽 종합 19,900원, 1차 CTA 카드를 완전히 지나 아래로 내려가면
+     face B(핵심 달만 2,900원 시그널 카드)로 문구가 모프한다.
      sticky_cta_click 이벤트 이름·발화 조건은 그대로 — 누른 상품에 맞는 product/value만 싣는다. */
   (function () {
     var widget = document.getElementById('janwol-preview');
@@ -1886,7 +1889,7 @@
       if (fb) fb.setAttribute('aria-hidden', on ? 'false' : 'true');
       if (ba) ba.setAttribute('aria-hidden', on ? 'true' : 'false');
       if (bb) bb.setAttribute('aria-hidden', on ? 'false' : 'true');
-      btn.setAttribute('data-plan', on ? 'full' : 'signal');
+      btn.setAttribute('data-plan', on ? 'signal' : 'full');
     }
     function onScroll() {
       if (ticking) return;
@@ -1923,8 +1926,9 @@
     widget.addEventListener('click', function () { setTimeout(sync, 60); });
     window.addEventListener('scroll', onScroll, { passive: true });
     btn.addEventListener('click', function () {
-      var plan = morphed ? 'full' : 'signal';
-      track('sticky_cta_click', { product: plan, value: plan === 'full' ? 9900 : 2900 });
+      var plan = btn.getAttribute('data-plan') || (morphed ? 'signal' : 'full');
+      var planPrice = (PLANS[plan] && PLANS[plan].price) || (plan === 'full' ? 19900 : 2900);
+      track('sticky_cta_click', { product: plan, value: planPrice });
       bar.hidden = true;
       document.body.style.paddingBottom = '';
       var ctrl = widget.__janwolInit;
@@ -1985,7 +1989,7 @@
       var ioCenter = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          track('cta_btn_center_view', { product: 'signal', value: 2900 });
+          track('cta_btn_center_view', { product: 'full', value: 19900 });
           ioCenter.unobserve(en.target);
         });
       }, { rootMargin: '-25% 0px -25% 0px', threshold: 0 });

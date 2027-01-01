@@ -1511,6 +1511,16 @@ body.jw-chrome-on .jw-chrome{opacity:1; transform:none}
 .jw-rn-cta__note{margin:8px 0 0; font-size:11.5px; line-height:1.55; color:var(--text-faint); text-align:left}
 .jw-rn-cta__note a{color:var(--gold-2); border-bottom:1px solid rgba(217,181,110,.4)}
 
+/* ── 1차 CTA 보조 — 가볍게 핵심 달만 (2,900원 시그널 카드) 2027-01-01 ── */
+.jw-rn-cta__sub{margin:16px 0 0; padding:12px 0 0; border-top:1px solid var(--rule)}
+.jw-rn-cta__sub-lead{margin:0 0 8px; font-size:12px; line-height:1.55; color:var(--text-faint)}
+.jw-rn .jw-rn-cta__subbtn{display:block; width:100%; cursor:pointer; text-align:left; padding:11px 12px; border:1px solid var(--rule-2); border-radius:2px; background:transparent; color:var(--text-dim); font-family:var(--jw-font-body); font-weight:400}
+.jw-rn .jw-rn-cta__subbtn:hover{border-color:var(--gold); color:var(--text)}
+.jw-rn .jw-rn-cta__subbtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.jw-rn-cta__subname{display:block; font-family:var(--jw-font-display); font-size:14.5px; line-height:1.4; color:var(--text)}
+.jw-rn-cta__subname .jw-rn-was{font-size:.78em; color:var(--text-faint); text-decoration:line-through; margin-right:4px}
+.jw-rn-cta__subdesc{display:block; margin-top:3px; font-size:11.5px; line-height:1.5; color:var(--text-faint)}
+
 /* ── 三 · 2027 풀이: 만세력 표(괘선 격자) ── */
 .jw-rn .jw-rn-pillars{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin:0}
 .jw-rn .jw-rn-pillar{
@@ -1683,12 +1693,12 @@ body.jw-chrome-on .jw-chrome{opacity:1; transform:none}
 .jw-rn-path__link{flex:none; padding:4px 2px; font-size:11.5px; color:var(--text-dim); text-decoration:none; border-bottom:1px solid var(--rule-2); white-space:nowrap}
 .jw-rn-more__note{margin:14px 0 0; padding-top:10px; border-top:1px solid var(--rule); text-align:left; font-size:11.5px; color:var(--text-faint); line-height:1.65}
 .jw-rn-more__note b{color:var(--text-dim); font-weight:700}
-/* 카드 스택: 2,900 카드가 위에 붙고 9,900 카드가 그 위로 겹쳐 올라온다 (sticky, 모션 허용 시에만) */
+/* ── 카드 스택(2027-01-01 순서 역전): 1순위 40쪽 종합(19,900원)이 먼저 붙고, 2순위 시그널 카드가 그 위로 겹쳐 올라온다 ── */
 @media (prefers-reduced-motion:no-preference){
   .jw-rn-paths{display:block}
   .jw-rn .jw-rn-path{position:sticky; top:32px; z-index:1; background:#121213; padding-bottom:18px}
-  .jw-rn .jw-rn-path--full{top:44px; z-index:2; background:#131315}
-  .jw-rn .jw-rn-path + .jw-rn-path{margin-top:0; border-top:1px solid var(--gold)}
+  .jw-rn .jw-rn-path--full{top:32px; z-index:1; background:#131315}
+  .jw-rn .jw-rn-path + .jw-rn-path{top:44px; z-index:2; margin-top:0; border-top:1px solid var(--gold)}
 }
 
 /* ── 내 고민 선택(3종 목차) ── */
@@ -1778,13 +1788,18 @@ body.jw-chrome-on .jw-chrome{opacity:1; transform:none}
 
 /* ── 결과 전 상품 2단 안내 · 푸터 ── */
 .jw-ladder{max-width:640px; margin:20px auto 0; display:grid; gap:0; border-top:1px solid var(--rule-2)}
-.jw-ladder__row{display:grid; grid-template-columns:44px 1fr auto; gap:10px; align-items:center; padding:12px 0; border:0; border-bottom:1px solid var(--rule); border-radius:0; background:transparent}
+.jw-ladder__row{display:grid; grid-template-columns:44px 1fr auto; gap:10px; align-items:center; padding:12px 8px; border:0; border-bottom:1px solid var(--rule); border-radius:0; background:transparent}
 .jw-ladder__step{display:inline-flex; align-items:center; gap:5px; font-family:var(--jw-font-display); font-size:13px; letter-spacing:0; color:var(--gold)}
 .jw-ladder__step em{font-style:normal; font-size:13px; line-height:1}
 .jw-ladder__name{font-size:13.5px; color:var(--text); line-height:1.5}
 .jw-ladder__name em{display:block; font-style:normal; font-size:11.5px; color:var(--text-dim)}
 .jw-ladder__price{font-family:var(--jw-font-display); font-size:16px; color:var(--gold); white-space:nowrap}
 .jw-ladder__price .jw-was{font-size:.72em; font-weight:400; color:var(--text-faint); text-decoration:line-through; margin-right:5px}
+/* 2027-01-01 주력 승격 — 1순위 40쪽 종합 행(금색 강조) + 추천 배지 */
+.jw-ladder__row--hero{border-bottom:1px solid var(--gold); background:rgba(217,181,110,.07)}
+.jw-ladder__row--hero .jw-ladder__name{font-size:14px; color:var(--text)}
+.jw-ladder__row--hero .jw-ladder__price{font-size:18px; color:var(--gold)}
+.jw-ladder__badge{display:block; width:max-content; margin:0 0 4px; padding:0 7px; border-radius:0; background:var(--gold); color:#161208; font-family:var(--jw-font-body); font-size:10px; font-weight:700; letter-spacing:.02em; line-height:1.7; white-space:nowrap}
 .jw-guide-line{color:var(--text-dim) !important; font-size:12.5px !important}
 .jw-guide-line a{color:var(--gold-2) !important}
 .jw-footer{color:var(--text-faint); font-size:11.5px; line-height:1.75}

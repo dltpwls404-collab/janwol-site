@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>잔월 | 차액 7,000원으로 40쪽 종합 열기</title>
+<title>잔월 | 차액 17,000원으로 40쪽 종합 열기</title>
 <!--
-  잔월 차액 7,000원 업셀 안내 페이지 (2026-12-26, GAS v7 라이브)
-  · 2,900원 시그널 카드(C) 구매자 전용 — 원주문 접수번호 + 같은 이메일일 때만 접수(GAS v7 서버 검증).
+  잔월 차액 17,000원 업셀 안내 페이지 (2026-12-26, GAS v7 라이브 → 2027-01-01 차액 17,000원 · GAS v9)
+  · 2,900원 시그널 카드(C) 구매자 전용 — 원주문 접수번호 + 같은 이메일일 때만 접수(GAS 서버 검증).
+  · 2027-01-01: 40쪽 종합 주력 가격 19,900원으로 오르며 차액도 17,000원(2,900 + 17,000 = 19,900)으로 통일.
   · 문구 출처: work/janwol_growth_token_plan_1226/upsell_ipchun_copy_1226.json UPSELL-PAGE (ogilvy_lint 100 PASS · ad_policy_check 0건)
   · 결제·계좌 안내는 GAS 접수(ok:true) 뒤 결제 단계에서만 보여 준다(랜딩에 계좌·입금 문구 금지).
   · 사이트맵·내부 링크에는 걸지 않는다(noindex). 진입: /preview/ 결제 완료 화면의 업그레이드 링크, 또는 이메일의 /upgrade/?order=주문번호.
@@ -77,17 +78,17 @@
 <body>
   <main class="wrap">
     <p class="eyebrow">잔월 · 2,900원 시그널 카드 구매자 전용</p>
-    <h1>차액 7,000원으로 40쪽 종합 열기</h1>
-    <p class="hook">2쪽에서 멈추셨나요? 차액 7,000원이면 40쪽 종합으로 이어집니다</p>
-    <p class="body">시그널 카드(2쪽)에서 2027년 흐름을 보셨다면, 40쪽 종합에는 2027년 12개월 흐름·일·돈·관계·질문 Q1·Q2 전용 풀이까지 들어 있습니다. 이미 결제하신 2,900원을 빼고 차액 7,000원만 내시면 지금 바로 40쪽 PDF로 전환됩니다. 1/5까지·선착순 9자리 (30~50대 직장인 구매자 대상).</p>
+    <h1>차액 17,000원으로 40쪽 종합 열기</h1>
+    <p class="hook">2쪽에서 멈추셨나요? 차액 17,000원이면 40쪽 종합으로 이어집니다</p>
+    <p class="body">시그널 카드(2쪽)에서 2027년 흐름을 보셨다면, 40쪽 종합에는 2027년 12개월 흐름·일·돈·관계·질문 Q1·Q2 전용 풀이까지 들어 있습니다. 이미 결제하신 2,900원을 빼고 차액 17,000원만 내시면 지금 바로 40쪽 PDF로 전환됩니다. 1/5까지·선착순 9자리 (30~50대 직장인 구매자 대상).</p>
 
     <section class="card" aria-label="40쪽 종합 구성">
       <div class="price-row">
-        <span class="price-now">차액 7,000원</span>
+        <span class="price-now">차액 17,000원</span>
         <span class="price-was">정가 24,900원</span>
         <span class="sale">선착순 9자리 · 1/5까지</span>
       </div>
-      <p class="minus">이미 결제하신 2,900원을 뺀 금액입니다 (2,900 + 7,000 = 9,900원).</p>
+      <p class="minus">이미 결제하신 2,900원을 뺀 금액입니다 (2,900 + 17,000 = 19,900원).</p>
       <ul class="contents">
         <li>2027년 12개월 흐름</li>
         <li>일·돈·관계 상세 풀이</li>
@@ -113,7 +114,7 @@
       <textarea id="up-q2" maxlength="400" placeholder="예: 직장생활에서의 운"></textarea>
 
       <div class="err" id="up-err" role="alert"></div>
-      <button type="button" class="cta" id="up-submit">차액 7,000원으로 40쪽 종합 보기</button>
+      <button type="button" class="cta" id="up-submit">차액 17,000원으로 40쪽 종합 보기</button>
       <p class="note">누르면 <a href="/privacy/" target="_blank" rel="noopener">개인정보 수집·이용</a>과 <a href="../#apply" target="_blank" rel="noopener">환불 안내</a>에 동의한 것으로 봅니다.</p>
       <p class="tiny">결제는 접수 확인 뒤 입금 안내(계좌) 화면에서 진행됩니다.</p>
     </section>
@@ -179,7 +180,7 @@
   /* 서버가 ok:true 로 확인해 준 뒤에만 부른다 — 계좌 안내는 이 단계에서만 보여 준다. */
   function renderPaid(body, data) {
     var bank = CFG.bank || {};
-    var amount = (data && data.amount) ? Number(data.amount) : 7000;
+    var amount = (data && data.amount) ? Number(data.amount) : 17000;
     var orderId = (data && data.order_id) ? String(data.order_id) : '';
     var isDup = !!(data && data.duplicate);
     var kakao = (CFG.contact && CFG.contact.kakaoUrl) || '';
@@ -189,7 +190,7 @@
     h += '<h3>입금해 주시면 24시간 안에 이메일로 40쪽 종합 PDF를 보내드립니다</h3>';
     if (isDup) h += '<p class="paid__note">이미 접수된 신청입니다. 아래 주문번호로 그대로 진행하시면 됩니다.</p>';
     h += '<div class="paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
-    h += '<p class="paid__note">이미 결제하신 2,900원을 뺀 차액입니다 (2,900 + 7,000 = 9,900원).</p>';
+    h += '<p class="paid__note">이미 결제하신 2,900원을 뺀 차액입니다 (2,900 + 17,000 = 19,900원).</p>';
     if (orderId) {
       h += '<div class="paid__row"><div><span>주문번호</span><b>' + esc(orderId) + '</b></div>' +
         '<button type="button" class="jw-copy" id="up-copy-order">주문번호 복사</button></div>';
@@ -230,8 +231,8 @@
     if (inFlight) return;
     var order = ($('up-order').value || '').trim();
     var email = ($('up-email').value || '').trim();
-    if (!order) { showErr('기존 주문번호를 입력해 주세요.'); track('upsell_validation_error', { product: 'U', value: 7000 }); return; }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showErr('결제하실 때 쓴 이메일을 정확히 입력해 주세요.'); track('upsell_validation_error', { product: 'U', value: 7000 }); return; }
+    if (!order) { showErr('기존 주문번호를 입력해 주세요.'); track('upsell_validation_error', { product: 'U', value: 17000 }); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showErr('결제하실 때 쓴 이메일을 정확히 입력해 주세요.'); track('upsell_validation_error', { product: 'U', value: 17000 }); return; }
     err.classList.remove('show');
 
     if (!UPSELL_LIVE || !ENDPOINT) {
@@ -249,7 +250,7 @@
       question2: ($('up-q2').value || '').trim(),
       hp: '' /* 허니팟 */
     };
-    track('upsell_submit_click', { product: 'U', value: 7000 });
+    track('upsell_submit_click', { product: 'U', value: 17000 });
     inFlight = true;
     btn.disabled = true;
     var original = btn.textContent;
@@ -265,13 +266,13 @@
         if (!data || data.ok !== true) {
           var code = (data && data.error) ? String(data.error) : '';
           var msg = (data && data.message) ? String(data.message) : '';
-          if (code === 'upgrade_not_eligible') msg = msg || '2,900원 시그널 카드 구매자만 차액 7,000원 업그레이드를 신청할 수 있습니다.';
-          if (code === 'flash_sold_out') msg = msg || '선착순 10명 9,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.';
+          if (code === 'upgrade_not_eligible') msg = msg || '2,900원 시그널 카드 구매자만 차액 17,000원 업그레이드를 신청할 수 있습니다.';
+          if (code === 'flash_sold_out') msg = msg || '선착순 10명 19,900원 특가가 마감되었습니다. 곧 정상가로 재오픈됩니다.';
           showErr(msg || '접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-          track('upsell_submit_fail', { product: 'U', value: 7000, extra: code });
+          track('upsell_submit_fail', { product: 'U', value: 17000, extra: code });
           return;
         }
-        track('upsell_submit_ok', { product: 'U', value: (data && data.amount) ? Number(data.amount) : 7000 });
+        track('upsell_submit_ok', { product: 'U', value: (data && data.amount) ? Number(data.amount) : 17000 });
         renderPaid(body, data);
       })
       .catch(function (e) {
