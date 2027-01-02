@@ -1881,7 +1881,9 @@ body.jw-example #janwol-preview{border-top:0; padding-top:0}
 .jw-entry__btn:hover{background:var(--gold-2)}
 .jw-entry__btn:active{transform:translateY(1px)}
 .jw-entry__btn:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
-.jw-entry__note{margin:9px 0 0; font-size:12.5px; line-height:1.6; color:var(--text-dim); text-wrap:pretty}
+/* 2027-01-02: CTA 버튼 바로 아래 p2 약속 1줄 — 무료 사주표 먼저 · 핵심 달 PDF 2,900원 */
+.jw-entry__promise{margin:8px 0 0; font-family:var(--jw-font-display); font-weight:400; font-size:13.5px; line-height:1.45; letter-spacing:.015em; color:var(--jw-gold-soft); word-break:keep-all; text-wrap:balance; font-variant-numeric:tabular-nums}
+.jw-entry__note{margin:7px 0 0; font-size:12.5px; line-height:1.6; color:var(--text-dim); text-wrap:pretty}
 .jw-entry__note .jw-badge--ex{margin-right:3px}
 
 /* ── 예시 쇼케이스 머리 — 정직 고지 배너 ── */
