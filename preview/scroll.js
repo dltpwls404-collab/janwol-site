@@ -19,7 +19,7 @@
   var MOTION = true;
   try { MOTION = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { MOTION = true; }
 
-  var CH = { '1': ['一', '기질'], '2': ['二', '주의할 달'], '3': ['三', '2027 풀이'], '4': ['四', '깊이 보기'] };
+  var CH = { '1': ['一', '주의할 달'], '2': ['二', '기질'], '3': ['三', '2027 풀이'], '4': ['四', '깊이 보기'] };
 
   var S = {
     ioChapter: null, ioGist: null, ioBal: null,
@@ -64,7 +64,7 @@
     if (progressEl) progressEl.style.transform = 'scaleX(' + clamp(sy / max, 0, 1).toFixed(4) + ')';
     var root = document.getElementById('jw-rn-root');
     var rt = root ? root.getBoundingClientRect().top : 9999;
-    var on = !!root && rt < 6;
+    var on = !!root && rt < 44;   /* 2027-01-02: 착지(섹션 top 40px)에서도 챕터 바가 보이게 */
     document.body.classList.toggle('jw-chrome-on', on);
     /* 결과 구역 위로 돌아가면 배경을 다시 먹빛으로(랜딩에 온도가 남지 않게) */
     if (root && rt > 40 && document.body.getAttribute('data-chapter')) {

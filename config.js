@@ -14,7 +14,7 @@ window.SAJU_CONFIG = {
   //   복구: flashSale.enabled=false · products.A.hidden 제거 · products.B 14900 / 연말 첫 주문 특가 · preview 쪽 SHOW_SINGLE=true
   flashSale: {
     enabled: true,
-    label: "선착순 10명 한정 특가",
+    label: "선착순 10명 중 9자리 남음",
     limit: 10,
     remaining: 9 // 2026-12-27 기준 B(40쪽) 1건 판매 → 9자리 남음 — /preview/ 고민별 목차 버튼 문구에 사용, 판매 시 갱신
   },
@@ -24,7 +24,7 @@ window.SAJU_CONFIG = {
       name: "2027 타이밍 시그널 카드",
       price: 2900,
       regularPrice: 4900,
-      saleLabel: "연말 첫 주문 특가",
+      saleLabel: "신년 첫 주문 특가",
       pages: "카드 1장",
       desc: "치고 나갈 달 · 조심할 달 · 피할 행동 3줄"
     },
@@ -41,7 +41,7 @@ window.SAJU_CONFIG = {
       name: "40쪽 종합 + 내 질문 Q1·Q2 전용 풀이",
       price: 19900,
       regularPrice: 24900,
-      saleLabel: "선착순 10명 한정 특가",
+      saleLabel: "선착순 10명 중 9자리 남음",
       pages: "40쪽",
       desc: "5대 고전 40쪽 리포트 + 2027 월별 흐름 별첨 + 질문 Q1·Q2 전용 풀이"
     }

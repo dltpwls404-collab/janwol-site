@@ -901,7 +901,7 @@
     html += fmtPrice(product.price || 0) + "원";
     html += "</strong></div>";
     if (product.regularPrice) {
-      html += '<p class="pay-note"><strong>' + escapeHtml(product.saleLabel || "연말 첫 주문 특가") + '</strong> 적용 — 정가 ' + fmtPrice(product.regularPrice) + '원 → ' + fmtPrice(product.price || 0) + '원</p>';
+      html += '<p class="pay-note"><strong>' + escapeHtml(product.saleLabel || "신년 첫 주문 특가") + '</strong> 적용 — 정가 ' + fmtPrice(product.regularPrice) + '원 → ' + fmtPrice(product.price || 0) + '원</p>';
     }
 
     html += '<dl class="pay-dl">';

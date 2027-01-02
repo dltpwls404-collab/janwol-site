@@ -55,8 +55,8 @@
     return '<span class="jw-seal' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + sealSvg(txt) + '</span>';
   }
   var CHAPTERS = {
-    1: { no: '一', name: '기질' },
-    2: { no: '二', name: '주의할 달' },
+    1: { no: '一', name: '주의할 달' },
+    2: { no: '二', name: '기질' },
     3: { no: '三', name: '2027 풀이' },
     4: { no: '四', name: '깊이 보기' }
   };
@@ -379,8 +379,8 @@
     var ot = ohangType(v);
     if (!ot) return '';
     return '' +
-      '<section class="jw-rn-ohang jw-sec" id="jw-rn-ohang" data-chapter="1" data-ohang="' + esc(ot.element) + '" data-ohang-variant="' + esc(ot.variant) + '" aria-label="오행 성향 유형">' +
-        chHead(1) +
+      '<section class="jw-rn-ohang jw-sec" id="jw-rn-ohang" data-chapter="2" data-ohang="' + esc(ot.element) + '" data-ohang-variant="' + esc(ot.variant) + '" aria-label="오행 성향 유형">' +
+        chHead(2) +
         '<p class="jw-rn-ohang__label">오행 성향 유형</p>' +
         '<strong class="jw-rn-ohang__type">' + esc(ot.title) + '</strong>' +
         '<span class="jw-rn-ohang__note">' + esc(ot.nuance) + '</span>' +
@@ -553,9 +553,9 @@
 
   function gistHtml(v, lk) {
     if (!lk.entry) {
-      return '<article class="jw-rn-card jw-rn-gist jw-sec" id="jw-rn-gist" data-chapter="1">' +
+      return '<article class="jw-rn-card jw-rn-gist jw-sec" id="jw-rn-gist" data-chapter="2">' +
         '<div class="jw-rn-gist__body">' +
-        chHead(1) +
+        chHead(2) +
         '<h3 class="jw-rn-title">급소 3줄을 찾지 못했습니다</h3>' +
         '<p class="jw-rn-sub">카피 풀(ilju · day_master_strength)에 이 사주의 키가 없습니다. 키: ' +
           esc(lk.iljuKey || lk.dmKey || '없음') + '</p></div></article>';
@@ -575,7 +575,7 @@
     var whys = gistWhy(v, lk);
 
     return '' +
-      '<article class="jw-rn-card jw-rn-gist jw-sec" id="jw-rn-gist" data-chapter="1" aria-labelledby="jw-rn-gist-title">' +
+      '<article class="jw-rn-card jw-rn-gist jw-sec" id="jw-rn-gist" data-chapter="2" aria-labelledby="jw-rn-gist-title">' +
         '<div class="jw-rn-gist__body">' +
         '<p class="jw-rn-kicker">급소 3줄 · 성격과 돈</p>' +
         '<h3 class="jw-rn-title" id="jw-rn-gist-title">' + (v.name === '당신' ? '당신' : esc(v.name) + ' 님') + '의 급소 3줄</h3>' +
@@ -753,7 +753,7 @@
     return {
       price: p.priceText || '19,900원',
       regular: p.regularPriceText || '24,900원',
-      label: p.saleLabel || '선착순 10명 한정 특가'
+      label: p.saleLabel || '선착순 10명 중 9자리 남음'
     };
   }
 
@@ -767,8 +767,9 @@
     var fs = global.SAJU_CONFIG && global.SAJU_CONFIG.flashSale;
     if (fs && fs.enabled === false) return '';
     var remaining = (fs && typeof fs.remaining === 'number') ? fs.remaining : 9;
+    var limit = (fs && typeof fs.limit === 'number') ? fs.limit : 10;
     if (remaining <= 0) return '';
-    return ' (선착순 ' + remaining + '자리)';
+    return ' (선착순 ' + limit + '명 중 ' + remaining + '자리 남음)';
   }
 
   /* ── ④-c 실제 체험 후기 2건 (2026-12-31 T4) ──────────────────────
@@ -777,8 +778,8 @@
   function reviewsHtml() {
     return '' +
       '<section class="jw-rn-reviews jw-sec" id="jw-rn-reviews" data-chapter="2" aria-labelledby="jw-rn-reviews-title">' +
-        '<p class="jw-rn-kicker">실제 후기 · 무료 체험 2건</p>' +
-        '<h3 class="jw-rn-reviews__title" id="jw-rn-reviews-title">먼저 받아 본 분들이 남긴 말</h3>' +
+        '<p class="jw-rn-kicker">실제 후기 · 원문 그대로</p>' +
+        '<h3 class="jw-rn-reviews__title" id="jw-rn-reviews-title">먼저 받아 본 분들의 실제 후기</h3>' +
         '<p class="jw-rn-reviews__lead">무료 맛보기 체험단이 남긴 원문 그대로의 후기입니다</p>' +
         '<ul class="jw-rn-reviews__list">' +
           '<li class="jw-rn-review">' +
@@ -813,12 +814,12 @@
         '</div>' +
         '<p class="jw-rn-cta__loop">' + ctaLoopLine(v) + '</p>' +
         '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">내 질문 Q1·Q2 전용 풀이까지,<br>40쪽 종합으로 2027년 전체 열람</h3>' +
-        '<ul class="jw-rn-cta__list">' +
+        '<ul class="jw-rn-cta__list jw-rn-cta__check" aria-label="40쪽 종합에 담기는 것">' +
           '<li><b class="jw-hl">5대 고전 40쪽 리포트</b> — 적천수·자평진전·궁통보감·삼명통회·연해자평 인용 9곳, 15개 장</li>' +
-          '<li><b class="jw-hl">2027 월별 흐름 별첨</b> — 열두 달을 절기 경계일까지</li>' +
-          '<li><b class="jw-hl">근거·해결책·생활 비방 45개</b> — 왜 그런지 근거와 지금 해볼 것</li>' +
+          '<li><b class="jw-hl">2027 월별 흐름 별첨 + 생활 비방 45개</b> — 열두 달을 절기 경계일까지</li>' +
           '<li><b class="jw-hl">내 질문 Q1·Q2 전용 풀이</b> — 신청할 때 적는 질문 두 개에 대한 전용 장</li>' +
         '</ul>' +
+        '<a class="jw-rn-cta__samplelink" href="../sample/janwol-sample-3p.pdf" target="_blank" rel="noopener" data-jw-sample="1">실물 리포트 샘플 3쪽 PDF 먼저 보기 →</a>' +
         '<ul class="jw-rn-cta__proof" aria-label="잔월 신뢰 안내">' +
           '<li><b class="jw-hl">제작 착수 전 100% 환불</b></li>' +
           '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
@@ -879,7 +880,7 @@
         '<a class="jw-rn-sample__link" href="../sample/janwol-sample-3p.pdf" target="_blank" rel="noopener" data-jw-sample="1">샘플 3쪽 PDF 직접 보기 →</a>' +
         '<p class="jw-rn-sample__back">샘플을 다 보셨다면 — <b>2,900원 시그널 카드</b>엔 내 사주로 계산한 버전이 들어있어요.</p>' +
         '<div class="jw-rn-sample__toc jw-rn-sample__toc--locked" aria-label="40쪽 리포트 실제 목차 일부 — 잠긴 목차">' +
-          '<p class="jw-rn-sample__toc-head"><span class="jw-rn-sample__lock" aria-hidden="true">' + LOCK_SVG + '</span>40쪽 종합(정가 ' + esc(fp.regular) + ' → ' + esc(fp.label) + ' ' + esc(fp.price) + ') 실제 목차 중</p>' +
+          '<p class="jw-rn-sample__toc-head"><span class="jw-rn-sample__lock" aria-hidden="true">' + LOCK_SVG + '</span>40쪽 종합(정가 ' + esc(fp.regular) + ' → 지금 ' + esc(fp.price) + ' · ' + esc(fp.label) + ') 실제 목차 중</p>' +
           '<ul>' +
             '<li><span class="jw-rn-sample__no">02</span><span class="jw-rn-sample__t">가장 고단한 시절</span><em>2쪽</em></li>' +
             '<li><span class="jw-rn-sample__no">06</span><span class="jw-rn-sample__t">평안한 시기와 그 사주적 이유</span><em>2쪽</em></li>' +
@@ -988,30 +989,28 @@
     var s = calSorted(v);
     if (!s) return '';
     var c = s.caution, months = s.months, ci = s.ci;
-    var lockedRows = '';
+    /* 2027-01-02 CRO: 94px 봉인 행 11개 → 컴팩트 칩 2줄(6열). 칩은 그대로 [data-jw-plan="signal"] 잠금 해제 버튼 */
+    var chips = '';
     months.forEach(function (m, idx) {
       if (idx === ci) return;
-      var range = ((m.startText || '') + '–' + (m.endText || '')).replace(/\d{2}년\s*/g, '');
-      var d = calMonthDetail(m);
-      lockedRows += '<li class="jw-caldet__item">' +
-        '<button type="button" class="jw-caldet__row jw-caldet__row--locked" data-jw-plan="signal" data-cal-month="' + esc(m.startMonth) + '" aria-label="' + esc(m.startMonth) + '월 상세 — 봉인됨 · 2,900원 잠금 해제">' +
-          '<span class="jw-caldet__head">' +
-            '<span class="jw-caldet__no">' + esc(m.startMonth) + '월</span>' +
-            '<span class="jw-caldet__ganji">' + esc(m.label) + ' · ' + esc(m.name) + '</span>' +
-            '<span class="jw-caldet__range">' + esc(range) + '</span>' +
-            '<span class="jw-caldet__lock" aria-hidden="true">' + LOCK_SVG + '</span>' +
-          '</span>' +
-          '<span class="jw-caldet__stage" aria-hidden="true">' +
-            '<span class="jw-caldet__blur">' +
-              '<span class="jw-caldet__desc">' + esc(d.why) + '</span>' +
-              '<span class="jw-caldet__tip"><b>행동 팁</b> ' + esc(d.tip) + '</span>' +
-            '</span>' +
-            '<span class="jw-caldet__seal">봉인 · PDF에서 전체 공개</span>' +
-          '</span>' +
-        '</button>' +
-      '</li>';
+      var ym = String(m.labelText || '').match(/^(\d{4})년/);
+      var otherYear = ym && String(ym[1]) !== String(v.year) ? ym[1].slice(2) : '';
+      chips += '<li><button type="button" class="jw-caldet__chip" data-jw-plan="signal" data-cal-month="' + esc(m.startMonth) + '" aria-label="' + esc(m.startMonth) + '월 상세 — 봉인 · 2,900원 잠금 해제">' + esc(m.startMonth) + '월' + (otherYear ? '<em>′' + esc(otherYear) + '</em>' : '') + '</button></li>';
     });
-    /* 공개 카드 — 조심 도장이 찍힌 가장 조심할 달 1개 (맨 위에 선명하게) */
+    return '' +
+      '<div class="jw-caldet" id="jw-caldet" data-caution-month="' + esc(c.startMonth) + '">' +
+        '<p class="jw-caldet__restlab">나머지 11개월 — 봉인 <span>누르면 2,900원 잠금 해제</span></p>' +
+        '<ul class="jw-caldet__restchips" aria-label="' + esc(v.year) + '년 나머지 11개월 — 봉인">' + chips + '</ul>' +
+        '<button type="button" class="jw-caldet__unlock" id="jw-cal-unlock" data-jw-plan="signal" data-cal-unlock="btn">2,900원으로 11개월 + 피할 행동 3줄 열기 (이메일 1칸)<span>나머지 11개월 상세 · 2쪽 근거·해법 · 입금 계좌 바로 안내</span></button>' +
+        '<button type="button" class="jw-caldet__more" data-jw-plan="full" data-cal-unlock="full">40쪽 종합에서 12개월 월별 흐름 전체 보기 →</button>' +
+      '</div>';
+  }
+
+  /* 조심할 달 1개 상세 카드 — 달력 아래에 선명하게 공개 */
+  function calOpenHtml(v) {
+    var s = calSorted(v);
+    if (!s) return '';
+    var c = s.caution;
     var openRange = ((c.startText || '') + '–' + (c.endText || '')).replace(/\d{2}년\s*/g, '');
     var whys = (c.careWhy || []).map(function (w) { return w && w.text; }).filter(Boolean).slice(0, 3);
     var note = c.note ? String(c.note) : '';
@@ -1023,31 +1022,26 @@
         : hlCautionInline(note)) + '</span>';
     }
     var tip = '큰 계약·이사·보증은 ' + (c.endText ? esc(c.endText) + ' 뒤로, ' : '이 달 뒤로, ') + '급한 연락·감정적인 말은 하루 뒤로.';
-    var openRow = '<li class="jw-caldet__item jw-caldet__item--open">' +
-      '<div class="jw-caldet__row jw-caldet__row--open" data-cal-open="1">' +
-        '<span class="jw-caldet__head">' +
-          '<span class="jw-caldet__no">' + esc(c.startMonth) + '월</span>' +
-          '<span class="jw-caldet__ganji">' + esc(c.label) + ' · ' + esc(c.name) + '</span>' +
-          '<span class="jw-caldet__range">' + esc(openRange) + '</span>' +
-          '<span class="jw-caldet__badge">공개</span>' +
-        '</span>' +
-        '<span class="jw-caldet__body">' +
-          '<span class="jw-caldet__desc">' + whys.map(esc).join(' · ') + '</span>' +
-          noteHtml +
-          '<span class="jw-caldet__tip"><b>행동 팁</b> ' + tip + '</span>' +
-        '</span>' +
-      '</div>' +
-    '</li>';
     return '' +
-      '<div class="jw-caldet" id="jw-caldet" data-caution-month="' + esc(c.startMonth) + '">' +
-        '<p class="jw-caldet__kicker">열두 달 상세 <span>1달 공개 · 11달 봉인</span></p>' +
-        '<ul class="jw-caldet__list" aria-label="' + esc(v.year) + '년 열두 달 상세 — 조심할 달 1개 공개, 나머지 11개월 봉인">' +
-          openRow +
-          '<li class="jw-caldet__grouplabel" aria-hidden="true">나머지 11개월 — 봉인</li>' +
-          lockedRows +
+      '<div class="jw-caldet__openwrap" id="jw-caldet-open">' +
+        '<p class="jw-caldet__kicker">조심할 달 1개 상세 <span>' + esc(c.startMonth) + '월 공개 · 나머지 11달 봉인</span></p>' +
+        '<ul class="jw-caldet__list">' +
+          '<li class="jw-caldet__item jw-caldet__item--open">' +
+            '<div class="jw-caldet__row jw-caldet__row--open" data-cal-open="1">' +
+              '<span class="jw-caldet__head">' +
+                '<span class="jw-caldet__no">' + esc(c.startMonth) + '월</span>' +
+                '<span class="jw-caldet__ganji">' + esc(c.label) + ' · ' + esc(c.name) + '</span>' +
+                '<span class="jw-caldet__range">' + esc(openRange) + '</span>' +
+                '<span class="jw-caldet__badge">공개</span>' +
+              '</span>' +
+              '<span class="jw-caldet__body">' +
+                '<span class="jw-caldet__desc">' + whys.map(esc).join(' · ') + '</span>' +
+                noteHtml +
+                '<span class="jw-caldet__tip"><b>행동 팁</b> ' + tip + '</span>' +
+              '</span>' +
+            '</div>' +
+          '</li>' +
         '</ul>' +
-        '<button type="button" class="jw-caldet__unlock" id="jw-cal-unlock" data-jw-plan="signal" data-cal-unlock="btn">2,900원 잠금 해제<span>나머지 11개월 상세 · 피할 행동 3줄 · 2쪽 근거</span></button>' +
-        '<button type="button" class="jw-caldet__more" data-jw-plan="full" data-cal-unlock="full">40쪽 종합에서 12개월 월별 흐름 전체 보기 →</button>' +
       '</div>';
   }
 
@@ -1057,26 +1051,33 @@
     if (!c) return '';
     var yr = v.year;
     var gl = (v.targetGanji && v.targetGanji.label) || '정미';
+    var monthNum = c.startMonth ? (c.startMonth + '월') : '';
+    var sub = [c.name || '', c.label ? c.label + '월' : ''].filter(Boolean).join(' · ');
+    var span = (c.startText && c.endText) ? (c.startText + ' ~ ' + c.endText) : '';
     var why = '';
     if (c.careWhy && c.careWhy.length && c.careWhy[0] && c.careWhy[0].text) why = c.careWhy[0].text;
     else if (c.headline) why = String(c.headline).replace(/^[^—]*—\s*/, '');
     else why = '겹치는 흐름이 많은 달';
-    var month = c.labelText || (yr + '년 ' + (c.startMonth ? c.startMonth + '월' : ''));
-    var monthHtml = esc(month);
-    var mm = String(month).match(/^(.*?)(\d{1,2}월)$/);
-    if (mm) monthHtml = esc(mm[1]) + '<strong class="jw-hl">' + esc(mm[2]) + '</strong>';
-    var sub = [c.name || '', c.label ? c.label + '월' : ''].filter(Boolean).join(' · ');
-    var span = (c.startText && c.endText) ? (c.startText + ' ~ ' + c.endText) : '';
-    /* 안내 문장 속 경고 어구(충·해·파·형 등)와 앞머리 — 다크 배경 소프트 코랄 */
     var whyHtml = hlCautionInline(why);
+    var note = c.note ? String(c.note) : '';
+    var noteHtml = '';
+    if (note) {
+      var nm = note.match(/^(.*?)( — .*)$/);
+      noteHtml = nm
+        ? '<strong class="jw-hl jw-hl--warn">' + esc(nm[1]) + '</strong>' + esc(nm[2])
+        : hlCautionInline(note);
+    }
+    var avoidTip = '큰 계약·이사·보증은 ' + (c.endText ? esc(c.endText) + ' 뒤로, ' : '이 달 뒤로, ') + '급한 연락·감정적인 말은 하루 뒤로.';
     return '' +
-      '<section class="jw-rn-card jw-rn-caution jw-sec" id="jw-rn-caution" data-chapter="2" aria-labelledby="jw-rn-caution-title">' +
-        chHead(2) +
-        '<h3 class="jw-rn-title" id="jw-rn-caution-title">가장 조심할 달</h3>' +
-        '<p class="jw-rn-caution__month">' + monthHtml + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</p>' +
-        '<p class="jw-rn-caution__sub">' + (span ? esc(span) + ' · ' : '') + whyHtml + '</p>' +
-        calHtml(v) +
+      '<section class="jw-rn-card jw-rn-caution jw-sec" id="jw-rn-caution" data-chapter="1" aria-labelledby="jw-rn-caution-title">' +
+        chHead(1) +
+        '<h3 class="jw-rn-title jw-rn-caution__title" id="jw-rn-caution-title">' + esc(yr) + '년, 가장 조심할 달은 <strong class="jw-hl">' + esc(monthNum) + '</strong></h3>' +
+        '<p class="jw-rn-caution__sub">' + (sub ? esc(sub) + ' · ' : '') + (span ? esc(span) + ' · ' : '') + whyHtml + '</p>' +
+        (noteHtml ? '<p class="jw-rn-caution__why">' + noteHtml + '</p>' : '') +
+        '<p class="jw-rn-caution__avoid"><b>피할 행동</b> ' + avoidTip + '</p>' +
         calDetailHtml(v) +
+        calHtml(v) +
+        calOpenHtml(v) +
       '</section>';
   }
 
@@ -1094,9 +1095,9 @@
     { id: 'signal', tag: '가볍게 · 핵심 달만', meta: 'PDF 2쪽 · 카드 1쪽 + 근거·해법 1쪽', cls: 'jw-rn-path--signal' }
   ];
   var PATH_FALLBACK = {
-    signal: { name: '2027 타이밍 시그널 카드', priceText: '2,900원', regularPriceText: '4,900원', saleLabel: '연말 첫 주문 특가', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄', '2쪽 근거·해법'] },
+    signal: { name: '2027 타이밍 시그널 카드', priceText: '2,900원', regularPriceText: '4,900원', saleLabel: '신년 첫 주문 특가', contents: ['치고 나갈 달 1개', '조심할 달 1개', '피할 행동 3줄', '2쪽 근거·해법'] },
     single: { name: '고민 1개 + 고전 원문 처방전', priceText: '9,900원', contents: ['연애·재회·이직·금전 중 1개', '고전 원문 + 쉬운 풀이', '2027 월별 흐름'] },
-    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '19,900원', regularPriceText: '24,900원', saleLabel: '선착순 10명 한정 특가', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
+    full: { name: '40쪽 종합 + 내 질문 Q1·Q2 전용 풀이', priceText: '19,900원', regularPriceText: '24,900원', saleLabel: '선착순 10명 중 9자리 남음', contents: ['5대 고전 40쪽 리포트', '2027 월별 흐름 별첨', '질문 Q1·Q2 전용 풀이'] }
   };
 
   function pathsHtml(v, opts) {
@@ -1664,12 +1665,8 @@
   /* 2026-12-31 (2): 예시 쇼케이스(opts.example) — 급소 카드 헤더에 '예시 명식' 배지를 박아
      실제 본인 사주로 오인되지 않게 한다. 실제 결과(opts.example 없음)는 원문 그대로. */
   function decorateExample(html) {
-    var k = '<p class="jw-rn-kicker">급소 3줄 · 성격과 돈</p>';
-    if (html.indexOf(k) >= 0) {
-      html = html.replace(k,
-        '<p class="jw-rn-kicker"><em class="jw-badge jw-badge--ex">예시</em> 급소 3줄 · 성격과 돈</p>' +
-        '<p class="jw-rn-gist__ex">예시 명식 · 1995-06-26 (가상) 기준 — 내 생년월일을 넣으면 이 자리가 내 사주로 다시 계산됩니다</p>');
-    }
+    /* 2027-01-02 — '예시' 4중 중복 제거: 결과 카드 안 배지·안내줄은 넣지 않는다.
+       예시 표시는 히어로 안내 1곳 + '예시 명식의 사주 여덟 글자' 제목 + 고정바 문구로만 남긴다. */
     return html;
   }
 
@@ -1678,12 +1675,14 @@
     var v = view(profile);
     var lk = lookup(profile, opts);
     var order = (opts.order && opts.order.length === 4) ? opts.order : DEFAULT_ORDER;
+    /* 2027-01-02 CRO(1순위) — 무료 폼 제출 직후 착지 첫 화면에 '가장 조심할 달 결론 + 피할 행동 1줄 + 봉인 11달 칩 + 2,900원 열기 버튼'이 모두 보이게
+       주의할 달(一)을 결과 최상단으로 옮기고, 기질(二)·급소 3줄이 그 뒤를 잇는다. */
     var html = '<div class="jw-rn" data-jw-renewal>' +
-      ohangHtml(v) +
-      gistHtml(v, lk) +      /* 2026-12-31 T2 CRO: 소름 3줄 급소를 결과 첫 화면으로 — '와 맞다'를 먼저 */
       cautionHtml(v) +
-      reviewsHtml() +        /* 2026-12-31 T4: 실제 체험 후기 2건 — 1차 CTA 바로 위 */
-      ctaHtml(v, opts) +     /* 2026-12-28 CRO: 1차 CTA를 vault·sample보다 앞으로 */
+      ohangHtml(v) +
+      gistHtml(v, lk) +
+      reviewsHtml() +
+      ctaHtml(v, opts) +
       pillarsHtml(v, order) +
       balanceHtml(v) +
       shareCardHtml(v) +
@@ -1707,7 +1706,7 @@
     txt.innerHTML = '<strong class="jw-hl">조심할 달은 ' + esc(m) + '월</strong>. 치고 나갈 달은?<span><strong class="jw-hl">40쪽 종합 ' + esc(fp.price) + '</strong> · <span class="jw-nw">질문 Q1·Q2</span></span>';
   }
 
-  /* 2026-12-31 (2): 고정 CTA 는 예시 상태에서 '예시 화면 · 내 사주로 보기 / 19,900원 신청'으로 바뀐다.
+  /* 2027-01-02: 예시 상태 고정 CTA — 라벨 '내 사주 무료로 보기'가 실제 동작(무료 생년월일 계산 시트 열기)과 일치한다.
      실제 결과가 나오면 원래 문구로 되돌린 뒤 personalizeSticky 가 조심할 달로 개인화한다. */
   function setStickyExample() {
     var bar = document.getElementById('jw-sticky-cta');
@@ -1715,17 +1714,22 @@
     var fa = bar.querySelector('.jw-sticky__face--a');
     var fb = bar.querySelector('.jw-sticky__face--b');
     var ba = bar.querySelector('.jw-sticky__btn-a');
+    var bb = bar.querySelector('.jw-sticky__btn-b');
     if (fa) {
       if (fa.getAttribute('data-orig') === null) fa.setAttribute('data-orig', fa.innerHTML);
-      fa.innerHTML = '<em class="jw-badge jw-badge--ex">예시</em> 화면 · 내 사주로 보기<span>지금은 1995-06-26 가상 명식이에요</span>';
+      fa.innerHTML = '예시 명식으로 보는 중<span>생년월일 1칸이면 내 사주로 계산 · 0원</span>';
     }
     if (fb) {
       if (fb.getAttribute('data-orig') === null) fb.setAttribute('data-orig', fb.innerHTML);
-      fb.innerHTML = '<em class="jw-badge jw-badge--ex">예시</em> 핵심 달만 먼저 가볍게<span>2027 타이밍 시그널 카드 · 2,900원</span>';
+      fb.innerHTML = '예시 명식으로 보는 중<span>생년월일 1칸이면 내 사주로 계산 · 0원</span>';
     }
     if (ba) {
       if (ba.getAttribute('data-orig') === null) ba.setAttribute('data-orig', ba.textContent);
-      ba.textContent = '19,900원 신청';
+      ba.textContent = '내 사주 무료로 보기';
+    }
+    if (bb) {
+      if (bb.getAttribute('data-orig') === null) bb.setAttribute('data-orig', bb.textContent);
+      bb.textContent = '내 사주 무료로 보기';
     }
   }
   function restoreSticky() {
@@ -1734,9 +1738,11 @@
     var fa = bar.querySelector('.jw-sticky__face--a');
     var fb = bar.querySelector('.jw-sticky__face--b');
     var ba = bar.querySelector('.jw-sticky__btn-a');
+    var bb = bar.querySelector('.jw-sticky__btn-b');
     if (fa && fa.getAttribute('data-orig') !== null) { fa.innerHTML = fa.getAttribute('data-orig'); fa.removeAttribute('data-orig'); }
     if (fb && fb.getAttribute('data-orig') !== null) { fb.innerHTML = fb.getAttribute('data-orig'); fb.removeAttribute('data-orig'); }
     if (ba && ba.getAttribute('data-orig') !== null) { ba.textContent = ba.getAttribute('data-orig'); ba.removeAttribute('data-orig'); }
+    if (bb && bb.getAttribute('data-orig') !== null) { bb.textContent = bb.getAttribute('data-orig'); bb.removeAttribute('data-orig'); }
   }
 
   var exampleViewTracked = false; /* example_showcase_view — 페이지당 1회 */
