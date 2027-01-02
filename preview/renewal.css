@@ -2196,3 +2196,12 @@ body.jw-ytbar-on .jw-chrome{top:var(--ytbar-h, 50px)}
 .jw-paid .jw-paid__dl dd b{font-size:17px}
 .jw-paid .jw-kakao{min-height:52px; padding:14px 12px; font-size:16px}
 .jw-paid .jw-order__alt{min-height:48px; font-size:16px}
+
+/* ⑥ 접수 완료 화면 안의 친구 초대 박스도 결제 화면 글자 기준(16px+)에 맞춘다 (프로모 내용은 그대로) */
+.jw-paid .jw-refbox__kicker{font-size:16px}
+.jw-paid .jw-refbox__desc{font-size:16px}
+.jw-paid .jw-refbox__code{font-size:16px}
+.jw-paid .jw-refbox__code b{font-size:17px}
+.jw-paid .jw-refbox .jw-refbox__link{font-size:16px; min-height:48px}
+.jw-paid .jw-refbox__copy{font-size:16px; min-height:48px; padding:0 14px}
+.jw-paid .jw-refbox__btn{font-size:16px; min-height:48px}
