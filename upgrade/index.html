@@ -41,7 +41,10 @@
       var(--ink);
     color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.72;
     -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+    word-break:keep-all; overflow-wrap:break-word;
   }
+  body,button,input,textarea{word-break:keep-all; overflow-wrap:break-word}
+  .nw{white-space:nowrap}
   body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:var(--noise); opacity:.5}
   ::selection{background:rgba(217,181,110,.32); color:#fff}
   a{color:var(--gold); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(217,181,110,.45)}
@@ -68,9 +71,9 @@
   h1 .hl{font-style:normal; color:var(--gold); border-bottom:1px solid rgba(217,181,110,.5); padding-bottom:1px}
   .hook{
     font-size:16px; font-weight:700; line-height:1.62; color:var(--gold-2);
-    margin:0 0 10px; padding-left:11px; border-left:2px solid rgba(217,181,110,.55); word-break:keep-all;
+    margin:0 0 10px; padding-left:11px; border-left:2px solid rgba(217,181,110,.55); word-break:keep-all; text-wrap:balance;
   }
-  .body{font-size:15px; line-height:1.7; color:#c3bcae; margin:0 0 12px; word-break:keep-all}
+  .body{font-size:15px; line-height:1.7; color:#c3bcae; margin:0 0 12px; word-break:keep-all; text-wrap:pretty}
 
   /* ── 납작한 먹빛 카드 + 1px 괘선 ── */
   .card{
@@ -81,8 +84,8 @@
   .price-now{font-family:var(--font-display); font-weight:400; font-size:28px; line-height:1.15; letter-spacing:-.01em; color:var(--gold)}
   .price-was{font-size:13.5px; color:var(--text-faint); text-decoration:line-through; text-decoration-color:rgba(152,145,132,.85)}
   .sale{font-size:12px; font-weight:700; letter-spacing:.02em; line-height:1.5; background:var(--cinnabar); color:#f7f1e6; border-radius:2px; padding:3px 8px; white-space:nowrap}
-  .minus{font-size:13.5px; color:var(--text-dim); margin:4px 0 0; line-height:1.6}
-  .minus .total{color:var(--text); font-weight:700}
+  .minus{font-size:13.5px; color:var(--text-dim); margin:4px 0 0; line-height:1.6; text-wrap:pretty}
+  .minus .total{color:var(--text); font-weight:700; white-space:nowrap}
   .minus .save{color:var(--text-dim); font-size:12.5px}
   /* 2027-01-02: 선택 입력 3필드 접기 — 신청 버튼을 첫 화면 안으로 */
   .more{margin:12px 0 0; border:1px solid var(--rule); border-radius:2px; background:rgba(242,236,223,.03)}
@@ -90,7 +93,7 @@
   .more > summary::-webkit-details-marker{display:none}
   .more > summary::after{content:"＋"; margin-left:auto; flex:none; color:var(--text-dim); font-size:15px}
   .more[open] > summary::after{content:"－"}
-  .more > summary em{font-family:var(--font-body); font-size:12px; color:var(--text-dim); font-style:normal}
+  .more > summary em{font-family:var(--font-body); font-size:12px; color:var(--text-dim); font-style:normal; text-wrap:balance}
   .more > label{margin-top:14px}
   ul.contents{margin:10px 0 0; padding:10px 0 0; list-style:none; border-top:1px solid var(--rule); display:grid; grid-template-columns:1fr 1fr; gap:4px 10px}
   ul.contents li{position:relative; padding-left:20px; margin:0; font-size:13.5px; line-height:1.5; color:#d6cfc0}
@@ -133,14 +136,15 @@
     border:0; border-radius:2px; cursor:pointer;
     box-shadow:0 1px 0 rgba(255,246,220,.35) inset, 0 10px 24px rgba(0,0,0,.35);
     transition:filter .15s ease, transform .08s ease; -webkit-tap-highlight-color:transparent;
+    text-wrap:balance;
   }
   .cta:hover{filter:brightness(1.07)}
   .cta:active{transform:translateY(1px)}
   .cta:focus-visible{outline:2px solid var(--gold-2); outline-offset:3px}
   .cta[disabled]{opacity:.55; cursor:not-allowed; filter:saturate(.55); box-shadow:none}
-  .note{font-size:12.5px; color:var(--text-dim); margin:8px 0 0; line-height:1.65}
+  .note{font-size:12.5px; color:var(--text-dim); margin:8px 0 0; line-height:1.65; text-wrap:pretty}
   .note a{display:inline-block; padding:12px 2px; margin:-12px 0}
-  .tiny{font-size:12px; color:var(--text-faint); margin:10px 0 0; padding-top:10px; border-top:1px solid var(--rule); line-height:1.6}
+  .tiny{font-size:12px; color:var(--text-faint); margin:10px 0 0; padding-top:10px; border-top:1px solid var(--rule); line-height:1.6; text-wrap:pretty}
 
   /* ── 접수 성공 뒤 결제 단계 ── */
   .paid{display:none}
@@ -152,22 +156,22 @@
     font-family:var(--font-display); font-size:12px; line-height:1; letter-spacing:0;
     color:var(--seal); background:rgba(201,89,63,.07);
   }
-  .paid h3{font-family:var(--font-display); font-weight:400; font-size:21px; line-height:1.42; letter-spacing:-.01em; margin:8px 0 12px; color:var(--text); word-break:keep-all}
-  .paid__note{font-size:13.5px; color:var(--text-dim); margin:8px 0; line-height:1.7}
+  .paid h3{font-family:var(--font-display); font-weight:400; font-size:21px; line-height:1.42; letter-spacing:-.01em; margin:8px 0 12px; color:var(--text); word-break:keep-all; text-wrap:balance}
+  .paid__note{font-size:13.5px; color:var(--text-dim); margin:8px 0; line-height:1.7; text-wrap:pretty}
   .paid__amount{display:flex; align-items:baseline; justify-content:space-between; gap:10px; border:1px solid var(--rule); border-top-color:rgba(217,181,110,.55); border-radius:2px; padding:13px 14px; margin:12px 0 6px; background:var(--ink)}
   .paid__amount span{font-size:13px; color:var(--text-dim)}
   .paid__amount strong{font-family:var(--font-display); font-size:28px; font-weight:400; letter-spacing:-.01em; color:var(--gold)}
-  .paid__row{display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid var(--rule); border-radius:2px; padding:11px 13px; margin:8px 0; background:var(--ink)}
-  .paid__row > div{min-width:0}
+  .paid__row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; border:1px solid var(--rule); border-radius:2px; padding:11px 13px; margin:8px 0; background:var(--ink)}
+  .paid__row > div{min-width:0; flex:1 1 auto}
   .paid__row span{display:block; font-size:12px; color:var(--text-dim); line-height:1.5}
-  .paid__row b{display:block; font-family:var(--font-body); font-size:17px; font-weight:700; letter-spacing:.01em; word-break:break-all; color:var(--text); line-height:1.45}
+  .paid__row b{display:block; font-family:var(--font-body); font-size:17px; font-weight:700; letter-spacing:.01em; word-break:keep-all; overflow-wrap:anywhere; color:var(--text); line-height:1.45}
   .paid__row--acct b{font-family:var(--font-display); font-weight:400; font-size:20px; letter-spacing:.02em; color:var(--gold-2)}
   .jw-copy{flex:none; font-family:var(--font-display); font-size:13px; font-weight:400; letter-spacing:.03em; color:var(--ink); background:var(--gold); border:0; border-radius:2px; padding:9px 12px; cursor:pointer; line-height:1.4; min-height:40px; -webkit-tap-highlight-color:transparent}
   .jw-copy:hover{background:var(--gold-2)}
   .jw-copy:active{transform:translateY(1px)}
   .jw-copy:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
   .jw-copy.done{background:transparent; color:#9fd3b0; box-shadow:inset 0 0 0 1px rgba(159,211,176,.6)}
-  .paid__copyfail{font-size:12px; color:var(--text-faint); margin:4px 0 0}
+  .paid__copyfail{font-size:12px; color:var(--text-faint); margin:4px 0 0; text-wrap:pretty}
   .paid ol{margin:14px 0 0; padding-left:20px; font-size:14px; color:#cfc7b8; line-height:1.78}
   .paid ol li{margin:6px 0; padding-left:2px}
   .paid ol li::marker{color:var(--gold); font-family:var(--font-display); font-size:13px}
@@ -175,7 +179,7 @@
   .paid dl{margin:16px 0 0; padding:12px 14px; border-radius:2px; background:rgba(11,12,15,.6); border:1px solid var(--rule); font-size:13.5px}
   .paid dl div{display:flex; gap:10px; margin:5px 0}
   .paid dt{flex:none; width:72px; color:var(--text-faint); font-size:12.5px; line-height:1.7}
-  .paid dd{margin:0; word-break:break-word; color:#d5cdbe; line-height:1.65}
+  .paid dd{margin:0; word-break:keep-all; overflow-wrap:anywhere; color:#d5cdbe; line-height:1.65}
   .jw-kakao{display:block; text-align:center; margin-top:14px; padding:13px 12px; border-radius:2px; background:#fee500; color:#3c1e1e; font-family:var(--font-display); font-weight:400; font-size:15px; letter-spacing:.02em; text-decoration:none}
   .jw-kakao:hover{color:#3c1e1e; filter:brightness(.95)}
   .jw-kakao:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
@@ -189,11 +193,11 @@
   .payhero__btn:active{transform:translateY(1px)}
   .payhero__btn:focus-visible{outline:2px solid #fff3a3; outline-offset:3px}
   .payhero__label{display:block; font-family:var(--font-display); font-weight:700; font-size:20px; line-height:1.3; letter-spacing:.01em}
-  .payhero__amt{display:block; font-family:var(--font-body); font-weight:700; font-size:16px; line-height:1.4}
-  .payhero__hint{margin:7px 0 0; font-size:16px; line-height:1.5; color:var(--text-dim)}
+  .payhero__amt{display:block; font-family:var(--font-body); font-weight:700; font-size:16px; line-height:1.4; white-space:nowrap}
+  .payhero__hint{margin:7px 0 0; font-size:16px; line-height:1.5; color:var(--text-dim); text-wrap:pretty}
   .payalt__kicker{margin:0 0 6px; text-align:center; font-family:var(--font-display); font-size:16px; line-height:1.4; letter-spacing:.02em; color:var(--gold-2)}
   .paid .jw-copy{min-height:48px; font-size:16px}
-  .paid .paid__row .jw-copy{background:transparent; color:var(--gold-2); border:1px solid var(--gold); font-weight:400}
+  .paid .paid__row .jw-copy{background:transparent; color:var(--gold-2); border:1px solid var(--gold); font-weight:400; margin-left:auto}
   .paid dt{width:96px}
   .paid__acctcard{display:grid; justify-items:center; gap:6px; text-align:center; padding:12px; margin:0 0 8px; border:1px solid var(--rule-2); border-radius:2px; background:var(--ink)}
   .paid__acct-bank{font-size:16px; line-height:1.45; color:var(--text-dim); letter-spacing:.02em}
@@ -218,6 +222,12 @@
   .paid dt{font-size:16px}
   .paid dd{font-size:16px}
   .center{text-align:center}
+  @media (max-width:389px){
+    .payhero__btn{padding-left:4px; padding-right:4px}
+  }
+  @media (max-width:365px){
+    .payhero__amt{font-size:14.5px}
+  }
   @media (max-width:360px){
     .wrap{padding:24px 14px 48px}
     .card{padding:15px}
@@ -228,7 +238,7 @@
   <main class="wrap">
     <p class="eyebrow">잔월 · 2,900원 시그널 카드 구매자 전용</p>
     <h1><em class="hl">차액 17,000원</em>으로 40쪽 종합 열기</h1>
-    <p class="hook">2쪽에서 멈추셨나요? 차액 17,000원이면 40쪽 종합으로 이어집니다</p>
+    <p class="hook">2쪽에서 멈추셨나요? 차액 17,000원이면 <span class="nw">40쪽 종합</span>으로 이어집니다</p>
     <p class="body">12개월 흐름·일·돈·관계·질문 Q1·Q2 전용 풀이까지 40쪽으로 이어 봅니다.</p>
 
     <section class="card" aria-label="40쪽 종합 구성">
@@ -240,7 +250,7 @@
       <ul class="contents">
         <li>2027년 12개월 흐름</li>
         <li>일·돈·관계 상세 풀이</li>
-        <li>질문 Q1·Q2 전용 풀이</li>
+        <li>질문 Q1·Q2 <span class="nw">전용 풀이</span></li>
         <li>5대 고전 40쪽 리포트 + 월별 흐름 별첨</li>
       </ul>
     </section>
@@ -267,7 +277,7 @@
       <div class="err" id="up-err" role="alert"></div>
       <button type="button" class="cta" id="up-submit">차액 17,000원으로 40쪽 종합 보기</button>
       <p class="note">누르면 <a href="/privacy/" target="_blank" rel="noopener">개인정보 수집·이용</a>과 <a href="../#apply" target="_blank" rel="noopener">환불 안내</a>에 동의한 것으로 봅니다.</p>
-      <p class="tiny">결제는 접수 확인 뒤 — 카카오페이 1탭 송금 또는 계좌번호 1탭 복사 화면에서 진행됩니다. 입금 확인 후 보통 몇 시간 내, 최대 24시간 안에 이메일로 PDF를 보내드립니다.</p>
+      <p class="tiny">결제는 접수 확인 뒤 — 카카오페이 1탭 송금 또는 계좌번호 <span class="nw">1탭 복사</span> 화면에서 진행됩니다. 입금 확인 후 <span class="nw">보통 몇 시간 내,</span> <span class="nw">최대 24시간</span> 안에 이메일로 PDF를 보내드립니다.</p>
     </section>
 
     <section class="card paid" id="up-paid" aria-live="polite"></section>
@@ -339,10 +349,10 @@
     var payer = (body.depositor || '').trim() || '원주문 접수 시 이름';
     var h = '';
     h += '<div class="paid__eyebrow">접수 완료 · 결제 안내</div>';
-    h += '<h3>' + (kakaoPay ? '카카오페이로 1탭 송금하면, 입금 확인 후 이메일로 40쪽 종합 PDF를 보내드립니다' : '입금 확인 후 이메일로 40쪽 종합 PDF를 보내드립니다') + '</h3>';
+    h += '<h3>' + (kakaoPay ? '카카오페이로 1탭 송금하면, 입금 확인 후 이메일로 <span class="nw">40쪽 종합</span> PDF를 보내드립니다' : '입금 확인 후 이메일로 <span class="nw">40쪽 종합</span> PDF를 보내드립니다') + '</h3>';
     if (isDup) h += '<p class="paid__note">이미 접수된 신청입니다. 아래 주문번호로 그대로 진행하시면 됩니다.</p>';
     h += '<div class="paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
-    h += '<p class="paid__note">이미 결제하신 2,900원을 뺀 차액입니다 (2,900 + 17,000 = 19,900원).</p>';
+    h += '<p class="paid__note">이미 결제하신 2,900원을 뺀 차액입니다 <span class="nw">(2,900 + 17,000 = 19,900원)</span>.</p>';
     /* 2027-01-02 (5) 결제 마찰 제거 — 1순위 카카오페이 1탭 송금(config 의 실제 링크일 때만) → 2순위 계좌이체 1탭 복사 → 3단계 안내 */
     if (kakaoPay) {
       h += '<div class="payhero">' +
@@ -363,8 +373,8 @@
       '<p class="paid__copyfail">복사가 안 되면 계좌번호를 길게 눌러 그대로 선택할 수 있어요.</p>';
     h += '<ol class="paysteps" aria-label="결제 순서 3단계">' +
       '<li class="paysteps__li is-done"><span class="paysteps__no" aria-hidden="true">①</span><span class="paysteps__body"><b>신청서 제출 <em class="paysteps__ok">완료</em></b></span></li>' +
-      '<li class="paysteps__li"><span class="paysteps__no" aria-hidden="true">②</span><span class="paysteps__body"><b>' + won(amount) + ' 송금</b><em>카카오페이 1탭 · 계좌번호 1탭 복사</em></span></li>' +
-      '<li class="paysteps__li"><span class="paysteps__no" aria-hidden="true">③</span><span class="paysteps__body"><b>입금 확인 후 이메일 PDF 발송</b><em>보통 몇 시간 내 · 최대 24시간</em></span></li>' +
+      '<li class="paysteps__li"><span class="paysteps__no" aria-hidden="true">②</span><span class="paysteps__body"><b>' + won(amount) + ' 송금</b><em>카카오페이 1탭 · 계좌번호 <span class="nw">1탭 복사</span></em></span></li>' +
+      '<li class="paysteps__li"><span class="paysteps__no" aria-hidden="true">③</span><span class="paysteps__body"><b>입금 확인 후 이메일 PDF 발송</b><em>보통 몇 시간 내 · <span class="nw">최대 24시간</span></em></span></li>' +
       '</ol>';
     if (orderId) {
       h += '<div class="paid__row"><div><span>주문번호</span><b>' + esc(orderId) + '</b></div>' +
@@ -372,7 +382,7 @@
     }
     h += '<p class="paid__note"><b>입금자명 ' + esc(payer) + '</b> — 입금자명이 다르면 아래 카카오톡 채널로 한 줄만 남겨 주세요. 입금 후 따로 제출하실 것은 없습니다.</p>';
     h += '<dl>' +
-      '<div><dt>상품</dt><dd>차액 업그레이드(2,900→40쪽 종합)</dd></div>' +
+      '<div><dt>상품</dt><dd>차액 업그레이드 <span class="nw">(2,900→40쪽 종합)</span></dd></div>' +
       '<div><dt>원주문</dt><dd>' + esc(body.upgrade_of) + '</dd></div>' +
       (body.question1 ? '<div><dt>질문 1</dt><dd>' + esc(body.question1) + '</dd></div>' : '') +
       (body.question2 ? '<div><dt>질문 2</dt><dd>' + esc(body.question2) + '</dd></div>' : '') +

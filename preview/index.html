@@ -429,7 +429,7 @@
     padding:9px 0;border-bottom:1px solid rgba(242,233,220,.08)
   }
   .jw-paid__dl dt{font-size:12.5px;color:var(--jw-muted);flex:none}
-  .jw-paid__dl dd{margin:0;font-size:13.5px;color:var(--jw-ink);text-align:right;word-break:break-all}
+  .jw-paid__dl dd{margin:0;font-size:13.5px;color:var(--jw-ink);text-align:right;word-break:keep-all;overflow-wrap:anywhere}
   .jw-paid__dl dd b{font-size:15px;letter-spacing:.02em;color:var(--jw-gold-soft);font-variant-numeric:tabular-nums}
   .jw-copy{
     margin-left:8px;padding:4px 9px;border-radius:999px;border:1px solid var(--jw-line-strong);
@@ -501,7 +501,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=25">
+<link rel="stylesheet" href="./renewal.css?v=26">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
@@ -666,7 +666,7 @@
 <script src="../tracking.js"></script>
 <script src="./saju_widget.js?v=17"></script>
 <script src="./copy_pool.js?v=1"></script>
-<script src="./renewal.js?v=26"></script>
+<script src="./renewal.js?v=27"></script>
 <script>
 /* 무료 맛보기 → 화면 안에서 바로 접수(필수 이메일 1칸, 입금자명 선택) → 입금 계좌 안내
  * ------------------------------------------------------------------
@@ -953,7 +953,7 @@
     var btn = document.getElementById('jw-order-submit');
     var msgEl = document.getElementById('jw-order-ref-msg');
     var stepAmt = document.getElementById('jw-paysteps-amt');
-    var ctaPayWord = kakaoPayLink() ? '카카오페이 1탭\u00A0송금' : '입금 계좌 바로 보여드려요';
+    var ctaPayWord = kakaoPayLink() ? '카카오페이\u00A01탭\u00A0송금' : '입금 계좌 바로 보여드려요';
     if (msgEl) {
       if (st.error) { msgEl.textContent = st.msg; msgEl.hidden = false; }
       else { msgEl.textContent = ''; msgEl.hidden = true; }
@@ -966,13 +966,13 @@
         discEl.hidden = false;
       }
       if (stepAmt) stepAmt.textContent = won(pay);
-      if (btn) btn.textContent = '동의하고 ' + won(pay) + ' 신청 — ' + ctaPayWord;
+      if (btn) btn.textContent = '동의하고 ' + won(pay) + '\u00A0신청\u00A0— ' + ctaPayWord;
     } else {
       if (priceEl) priceEl.textContent = won(base);
       if (wasEl) wasEl.hidden = false;
       if (discEl) { discEl.textContent = ''; discEl.hidden = true; }
       if (stepAmt) stepAmt.textContent = won(base);
-      if (btn) btn.textContent = '동의하고 ' + won(base) + ' 신청 — ' + ctaPayWord;
+      if (btn) btn.textContent = '동의하고 ' + won(base) + '\u00A0신청\u00A0— ' + ctaPayWord;
     }
   }
 
@@ -1344,7 +1344,7 @@
     if (!resultBox) return;
     var plan = PLANS[payload.plan] || {};
     var kakaoUrl = (cfg.contact && cfg.contact.kakaoUrl) || '';
-    var cta = '동의하고 ' + won(payload.price) + ' 신청 — ' + (kakaoPayLink() ? '카카오페이 1탭\u00A0송금' : '입금 계좌 바로 보여드려요');
+    var cta = '동의하고 ' + won(payload.price) + '\u00A0신청\u00A0— ' + (kakaoPayLink() ? '카카오페이\u00A01탭\u00A0송금' : '입금 계좌 바로 보여드려요');
     /* 친구 초대 — ?ref= 코드 자동 입력. 본인 코드로 들어오면 칸은 비워 두고 안내만 띄운다. */
     var refPrefill = (refIncoming && refIncoming !== ownRefCode() && REF_RE.test(refIncoming)) ? refIncoming : '';
     var refSelfNotice = !!(refIncoming && refIncoming === ownRefCode());
@@ -1363,7 +1363,7 @@
 
     var lead = isEx
       ? '예시 화면 신청이에요. <b>내 생년월일</b>과 <b>받을 이메일</b>을 넣고 누르세요. <b>예시 생일은 접수되지 않습니다.</b>'
-      : '방금 확인한 사주는 그대로 접수됩니다. 아래 <b>받을 이메일</b> 한 칸만 넣고 누르면 <b>카카오페이 1탭 송금</b> 버튼과 입금 계좌가 바로 나와요. 비워 두면 접수되지 않습니다.';
+      : '방금 확인한 사주는 그대로 접수됩니다. 아래 <b>받을 이메일</b> 한 칸만 넣고 누르면 <b>카카오페이&nbsp;1탭&nbsp;송금</b> 버튼과 입금 계좌가 바로 나와요. 비워 두면 접수되지 않습니다.';
     var birthSum = '';
     if (!isEx && payload.customer && payload.customer.birthSolar) {
       var bs = (payload.customer.calendar === 'lunar' && payload.customer.birthLunar)
@@ -1381,13 +1381,13 @@
       '<div class="jw-eyebrow">' + (isEx ? '신청 · 내 생년월일 + 이메일' : '신청 · 이메일 한 칸이면 끝') + '</div>' +
       '<h3>' + esc(plan.name || payload.productName || '') + ' · <span id="jw-order-price">' + won(payload.price) + '</span> ' + (plan.regularPrice ? '<s class="jw-was" id="jw-order-was">' + won(plan.regularPrice) + '</s>' : '') + '</h3>' +
       '<p class="jw-order__discount" id="jw-order-discount" hidden></p>' +
-      '<p class="jw-order__assure">제작 착수 전 전액 환불 · 입금 확인 후 보통 몇 시간 내, 최대 24시간 PDF 발송</p>' +
+      '<p class="jw-order__assure">제작 착수 전 전액 환불 · 입금 확인 후 <span class="jw-nw">보통 몇 시간 내,</span> <span class="jw-nw">최대 24시간</span> PDF 발송</p>' +
       '<p class="jw-order__lead">' + lead + '</p>' +
       birthSum +
       '<div class="jw-order__fields">' +
         '<label class="jw-order__f" id="jw-order-email-wrap"><span class="jw-order__flabel">받을 이메일 <em>필수 · PDF 받을 주소</em></span>' +
           '<input type="email" id="jw-order-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-required="true" aria-describedby="jw-order-email-hint" placeholder="example@email.com">' +
-          '<span class="jw-order__hint" id="jw-order-email-hint">여기에 적은 주소로 보통 몇 시간 내, 최대 24시간 안에 PDF를 보내드려요.</span>' +
+          '<span class="jw-order__hint" id="jw-order-email-hint">여기에 적은 주소로 <span class="jw-nw">보통 몇 시간 내,</span> <span class="jw-nw">최대 24시간</span> 안에 PDF를 보내드려요.</span>' +
         '</label>' +
         (isEx ? orderBirthFieldsHtml() : '') +
         (payload.plan === 'full' ? questionFieldsHtml(payload.plan) : '') +
@@ -1418,7 +1418,7 @@
       '<div class="jw-order__payguide" id="jw-order-payguide">' +
         '<p class="jw-order__payguide-t">결제 순서 · 3단계</p>' +
         payStepsHtml(payload.price, { amtId: 'jw-paysteps-amt', cls: 'jw-paysteps--form' }) +
-        '<p class="jw-order__gatehint">아직 입금하지 마세요 — 제출하면 이 자리에서 <b>카카오페이 1탭 송금</b> 버튼이 바로 열려요.</p>' +
+        '<p class="jw-order__gatehint">아직 입금하지 마세요 — 제출하면 <span class="jw-nw">이 자리에서</span> <b>카카오페이&nbsp;1탭&nbsp;송금</b> 버튼이 바로 열려요.</p>' +
       '</div>' +
       '<button type="button" class="jw-order__alt" id="jw-order-alt">웹샵 신청서에서 직접 확인하기</button>' +
       (kakaoUrl ? '<p class="jw-order__note">이메일 넣기가 번거로우시면 <a href="' + esc(kakaoUrl) + '" target="_blank" rel="noopener">카톡으로 10초 신청</a>하셔도 됩니다.</p>' : '');
@@ -1787,16 +1787,16 @@
     var isDup = !!(data && data.duplicate);
     var html = '';
     html += '<div class="jw-eyebrow">접수 완료 · 결제 안내</div>';
-    html += '<h3>' + (kakaoPayLink() ? '카카오페이로 1탭 송금하면, 입금 확인 후 이메일로 PDF를 보내드립니다' : '입금 확인 후 이메일로 PDF를 보내드립니다') + '</h3>';
+    html += '<h3>' + (kakaoPayLink() ? '카카오페이로 1탭 송금하면,<br><span class="jw-nw">입금 확인 후 이메일로</span> <span class="jw-nw">PDF를 보내드립니다</span>' : '<span class="jw-nw">입금 확인 후 이메일로</span> <span class="jw-nw">PDF를 보내드립니다</span>') + '</h3>';
     if (isDup) {
       html += '<p class="jw-paid__note">이미 접수된 신청입니다. 아래 주문번호로 그대로 진행하시면 됩니다.</p>';
     }
     html += '<div class="jw-paid__amount"><span>입금 금액</span><strong>' + won(amount) + '</strong></div>';
     if (plan.regularPrice) {
-      html += '<p class="jw-paid__note"><strong>' + esc(plan.saleLabel || '신년 첫 주문 특가') + '</strong> 적용 — 정가 <s>' + won(plan.regularPrice) + '</s> → <b>' + won(baseAmount) + '</b></p>';
+      html += '<p class="jw-paid__note"><strong>' + esc(plan.saleLabel || '신년 첫 주문 특가') + '</strong> 적용 — <span class="jw-nw">정가 <s>' + won(plan.regularPrice) + '</s></span> <span class="jw-nw">→ <b>' + won(baseAmount) + '</b></span></p>';
     }
     if (discount > 0) {
-      html += '<p class="jw-paid__note jw-paid__discount"><strong>친구 초대 ' + won(discount) + ' 할인 적용</strong> — 추천인 코드 <b>' + esc(refCode) + '</b> · ' + won(baseAmount) + ' → <b>' + won(amount) + '</b> (다른 할인과 중복 불가)</p>';
+      html += '<p class="jw-paid__note jw-paid__discount"><strong>친구 초대 ' + won(discount) + ' 할인 적용</strong> — 추천인 코드 <b>' + esc(refCode) + '</b> · <span class="jw-nw">' + won(baseAmount) + ' → <b>' + won(amount) + '</b></span> (다른 할인과 중복 불가)</p>';
     }
     /* 2027-01-02 (4) 결제 마찰 제거 — 1순위 카카오페이 1탭 송금 → 2순위 계좌이체 1탭 복사 → 3단계 안내
        (계좌·송금 버튼은 접수 성공 화면인 여기서만 렌더한다 — 2027-01-01 게이트 규칙 유지) */

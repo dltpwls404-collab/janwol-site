@@ -1791,7 +1791,7 @@ body.jw-chrome-on .jw-chrome{opacity:1; transform:none}
 .jw-paid__dl{display:grid; gap:0; margin:0 0 12px}
 .jw-paid__dl > div{display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--rule)}
 .jw-paid__dl dt{font-size:12.5px; color:var(--text-faint); flex:none}
-.jw-paid__dl dd{margin:0; font-size:13.5px; color:var(--text); text-align:right; word-break:break-all}
+.jw-paid__dl dd{margin:0; font-size:13.5px; color:var(--text); text-align:right; word-break:keep-all; overflow-wrap:anywhere}
 .jw-paid__dl dd b{font-size:15px; letter-spacing:.02em; color:var(--gold-2); font-variant-numeric:tabular-nums}
 .jw-paid__note{margin:10px 0 0; font-size:12.5px; color:var(--text-dim); line-height:1.65}
 .jw-paid__note strong{color:var(--text)}
@@ -2205,3 +2205,37 @@ body.jw-ytbar-on .jw-chrome{top:var(--ytbar-h, 50px)}
 .jw-paid .jw-refbox .jw-refbox__link{font-size:16px; min-height:48px}
 .jw-paid .jw-refbox__copy{font-size:16px; min-height:48px; padding:0 14px}
 .jw-paid .jw-refbox__btn{font-size:16px; min-height:48px}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ㉑ 2027-01-02 — 모바일 한국어 줄바꿈 정밀 보정 (390×844 · 375×667 전수 점검)
+   ──────────────────────────────────────────────────────────────────────────
+   · 단어 안에서 끊지 않는다(word-break:keep-all) — 계좌번호·이메일·주문번호·URL 같은
+     긴 ASCII 토큰만 overflow-wrap:anywhere 로 넘침 방지
+   · '19,900원' '40쪽 종합' '최대 24시간' '1탭 복사' 같은 핵심 어구는 .jw-nw / NBSP 로 보호
+   · 제목·버튼·안내는 balance/pretty — 1~2자 고아 줄과 '·'로 시작하는 줄 방지
+   ══════════════════════════════════════════════════════════════════════════ */
+/* 결제 상세표 — break-all 이 한글을 단어 중간('풀/이')에서 끊던 문제 */
+.jw-paid .jw-paid__dl dd{word-break:keep-all; overflow-wrap:anywhere}
+/* 고아 줄 방지 — 균형 줄바꿈 */
+.jw-rn-lockcard__line{text-wrap:balance}
+.jw-paid h3{text-wrap:balance}
+.jw-order__submit{text-wrap:balance}
+/* 안내문 — 마지막 줄 한 단어 고아 줄 완화 */
+.jw-order__gatehint{text-wrap:pretty}
+.jw-payhero__hint{text-wrap:pretty}
+.jw-paid__note{text-wrap:pretty}
+.jw-paid__copyfail{text-wrap:pretty}
+.jw-rn-cta__helper{text-wrap:pretty}
+/* 주문번호 줄 — 긴 주문번호도 한 줄에 두고, 복사 버튼은 필요할 때만 아래로 */
+.jw-paid__idrow{flex-wrap:wrap}
+.jw-paid__idrow > div{min-width:0; flex:1 1 auto}
+.jw-paid__idrow .jw-copy{margin-left:auto}
+.jw-paid__idrow b{word-break:keep-all; overflow-wrap:anywhere}
+/* 카카오페이 1탭 버튼 금액 줄 — 375px 에서도 한 줄(고아 '보내기' 방지) */
+.jw-payhero__amt{font-size:16px; white-space:nowrap}
+@media (max-width:389px){
+  .jw-payhero__btn{padding-left:4px; padding-right:4px}
+}
+@media (max-width:365px){
+  .jw-payhero__amt{font-size:14.5px}
+}

@@ -486,7 +486,7 @@
           zeros.map(function (el) { return EL_KEYWORD[el]; }).join(', ') + ' 쪽을 의식적으로 채우면 판이 편해집니다.');
       }
       if (max / total >= 0.45 && top.length) {
-        parts.push('<b>' + top.join('·') + '</b> 기세가 ' + pp.pct[top[0]] + '%로 가장 세니 ' +
+        parts.push('<b>' + top.join('\u2060·') + '</b> 기세가 ' + pp.pct[top[0]] + '%\u2060로 가장 세니 ' +
           top.map(function (el) { return EL_KEYWORD[el]; }).join(', ') + ' 쪽으로 힘이 쏠리지 않게 속도를 조절하세요.');
       }
       if (!parts.length) {
@@ -696,7 +696,7 @@
 
     var avoidLines = [
       (caution && caution.startText && caution.endText)
-        ? (caution.startText + '~' + caution.endText + ', 이사·이직·큰 계약·보증은 ' + caution.endText + ' 뒤로.')
+        ? (caution.startText + '~' + caution.endText + ', 이사\u2060·이직\u2060·큰 계약\u2060·보증은 ' + caution.endText + ' 뒤로.')
         : '조심할 달에는 이사·이직·큰 계약·보증을 미룹니다.',
       '다툼·급한 연락·밤늦은 감정적인 말은 하루 뒤로.',
       '지인 돈거래·공동 투자·새 빚은 이 달에 시작하지 않기.'
@@ -815,7 +815,7 @@
         '<p class="jw-rn-cta__loop">' + ctaLoopLine(v) + '</p>' +
         '<h3 class="jw-rn-cta__title" id="' + esc(ctaId) + '-title">내 질문 Q1·Q2 전용 풀이까지,<br>40쪽 종합으로 2027년 전체 열람</h3>' +
         '<ul class="jw-rn-cta__list jw-rn-cta__check" aria-label="40쪽 종합에 담기는 것">' +
-          '<li><b class="jw-hl">5대 고전 40쪽 리포트</b> — 적천수·자평진전·궁통보감·삼명통회·연해자평 인용 9곳, 15개 장</li>' +
+          '<li><b class="jw-hl">5대 고전 40쪽 리포트</b> — 적천수\u2060·자평진전\u2060·궁통보감\u2060·삼명통회\u2060·연해자평 인용 9곳, 15개 장</li>' +
           '<li><b class="jw-hl">2027 월별 흐름 별첨 + 생활 비방 45개</b> — 열두 달을 절기 경계일까지</li>' +
           '<li><b class="jw-hl">내 질문 Q1·Q2 전용 풀이</b> — 신청할 때 적는 질문 두 개에 대한 전용 장</li>' +
         '</ul>' +
@@ -825,8 +825,8 @@
           '<li><b>맛보기에서 안 맞으면 사지 마세요</b></li>' +
           '<li><b>절입 시각(KASI) 기준 만세력</b><br><span class="jw-nw">합·충·형 점수 근거 2쪽</span></li>' +
         '</ul>' +
-        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="full">내 질문 Q1·Q2까지, 40쪽 종합 ' + esc(fp.price) + '으로 보기</button>' +
-        '<p class="jw-rn-cta__helper"><strong class="jw-hl jw-nw">입금 확인 후 보통 몇 시간 내·최대 24시간</strong> 이메일로 PDF · <strong class="jw-hl jw-nw">착수 전 100% 환불</strong></p>' +
+        '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="full">내 질문 Q1·Q2까지, <span class="jw-nw">40쪽 종합</span> <span class="jw-nw">' + esc(fp.price) + '으로 보기</span></button>' +
+        '<p class="jw-rn-cta__helper"><strong class="jw-hl jw-nw">입금 확인 후 보통 몇 시간 내·최대 24시간</strong> <span class="jw-nw">이메일로 PDF ·</span> <strong class="jw-hl jw-nw">착수 전 100% 환불</strong></p>' +
         '<p class="jw-rn-cta__trust">신청 직후 화면에 ' + ((cfgBank.kakaoPayLink || cfgBank.kakaopay_link) ? '<b>카카오페이 1탭 송금 버튼</b>과 ' : '') + '<b>입금 계좌(<span class="jw-nw">' + esc(bankName) + ' ·</span> ' + (holder ? '<span class="jw-nw">예금주 ' + esc(holder) + ')가 바로</span>' : '<span class="jw-nw">)가 바로</span>') + '</b> 뜹니다. <b><span class="jw-nw">입금 확인 후 보통 몇 시간 내, 최대 24시간</span></b> 이메일로 PDF 발송</p>' +
         '<p class="jw-rn-cta__note">' + ((cfgBank.kakaoPayLink || cfgBank.kakaopay_link) ? '카카오페이 1탭 송금 · ' : '') + '입금 계좌 바로 보여드려요 · 착수 전 100% 환불' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
@@ -835,7 +835,7 @@
           '<p class="jw-rn-cta__sub-lead">아직 40쪽은 부담된다면 — 핵심 달만 먼저 가볍게</p>' +
           '<button type="button" class="jw-rn-cta__subbtn" id="' + esc(ctaId) + '-subbtn" data-jw-plan="signal">' +
             '<span class="jw-rn-cta__subname"><s class="jw-rn-was">' + esc(sigRegular) + '</s>' + esc(sigPrice) + ' · 2027 타이밍 시그널 카드</span>' +
-            '<span class="jw-rn-cta__subdesc">치고 나갈 달 · 두 번째 조심할 달 · 피할 행동 3줄 · 근거 2쪽</span>' +
+            '<span class="jw-rn-cta__subdesc"><span class="jw-nw">치고 나갈 달</span> · <span class="jw-nw">두 번째 조심할 달</span> · <span class="jw-nw">피할 행동 3줄</span> · <span class="jw-nw">근거 2쪽</span></span>' +
           '</button>' +
         '</div>' +
       '</section>';
@@ -891,7 +891,7 @@
             '<li><span class="jw-rn-sample__no">별첨</span><span class="jw-rn-sample__t">2027 정미년 12개월 월별 흐름</span><em>1쪽</em></li>' +
             '<li><span class="jw-rn-sample__no">16·17</span><span class="jw-rn-sample__t">추가 질문 Q1·Q2 전용 풀이</span><em>전용 장</em></li>' +
           '</ul>' +
-          '<p class="jw-rn-sample__more">5대 고전(적천수·자평진전·궁통보감·삼명통회·연해자평) 인용 9곳 · 15개 장 · 40쪽</p>' +
+          '<p class="jw-rn-sample__more">5대 고전(적천수\u2060·자평진전\u2060·궁통보감\u2060·삼명통회\u2060·연해자평) 인용 9곳 · 15개 장 · 40쪽</p>' +
         '</div>' +
         '<div class="jw-rn-gaeun" aria-labelledby="jw-rn-gaeun-title">' +
           '<p class="jw-rn-gaeun__tag">전통 오행 비방 · 예시 사주 기준</p>' +
@@ -1001,7 +1001,7 @@
       '<div class="jw-caldet" id="jw-caldet" data-caution-month="' + esc(c.startMonth) + '">' +
         '<p class="jw-caldet__restlab">나머지 11개월 — 봉인 <span>누르면 2,900원 잠금 해제</span></p>' +
         '<ul class="jw-caldet__restchips" aria-label="' + esc(v.year) + '년 나머지 11개월 — 봉인">' + chips + '</ul>' +
-        '<button type="button" class="jw-caldet__unlock" id="jw-cal-unlock" data-jw-plan="signal" data-cal-unlock="btn">2,900원으로 11개월 + 피할 행동 3줄 열기 (이메일 1칸)<span>나머지 11개월 상세 · 2쪽 근거·해법 · 입금 계좌 바로 안내</span></button>' +
+        '<button type="button" class="jw-caldet__unlock" id="jw-cal-unlock" data-jw-plan="signal" data-cal-unlock="btn">2,900원으로 11개월 + 피할 행동 3줄 열기 (이메일\u00A01칸)<span>나머지 11개월 상세 · 2쪽 근거·해법 · 입금 계좌 바로 안내</span></button>' +
         '<button type="button" class="jw-caldet__more" data-jw-plan="full" data-cal-unlock="full">40쪽 종합에서 12개월 월별 흐름 전체 보기 →</button>' +
       '</div>';
   }
@@ -1146,7 +1146,7 @@
           '<p>' + lead + '</p>' +
         '</div>' +
         '<div class="jw-rn-paths">' + cards + '</div>' +
-        '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>카카오페이 1탭 송금·입금 계좌가 바로 뜹니다</b> · 입금 확인 후 보통 몇 시간 내, 최대 24시간 발송 · 제작 착수 전 100% 환불</p>' +
+        '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>카카오페이 1탭 송금\u2060·입금 계좌가 바로 뜹니다</b> · 입금 확인 후 <span class="jw-nw">보통 몇 시간 내,</span> <span class="jw-nw">최대 24시간 발송</span> · 제작 착수 전 100% 환불</p>' +
       '</section>';
   }
 
@@ -1576,7 +1576,7 @@
         '<div class="jw-rn-sharecard__head">' +
           '<p class="jw-rn-kicker">공유용 · 한 장 결과 카드</p>' +
           '<h3 id="jw-rn-sharecard-title">내 2027 카드 한 장으로 저장·공유</h3>' +
-          '<p>지금 계산한 내 일간·올해의 한 줄·힘을 쓸 달·조심할 달이 그대로 담긴 4:5 카드예요. 생년월일과 이름은 들어가지 않습니다.</p>' +
+          '<p>지금 계산한 내 일간\u2060·올해의 한 줄\u2060·힘을 쓸 달\u2060·조심할 달이 그대로 담긴 4:5 카드예요. 생년월일과 이름은 들어가지 않습니다.</p>' +
         '</div>' +
         '<figure class="jw-rn-sharecard__preview">' +
           '<canvas id="jw-share-card-canvas" width="' + CARD_W + '" height="' + CARD_H + '" role="img" aria-label="2027 정미년 내 사주 요약 카드 미리보기"></canvas>' +
