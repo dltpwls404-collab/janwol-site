@@ -501,7 +501,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- 리뉴얼 v1.1.0 이식 시트 — 상세페이지 토큰 통일 + .jw-rn-* 결과 섹션 + 3가지 길 (인라인 스타일 뒤에 로드해 덮어쓴다) -->
-<link rel="stylesheet" href="./renewal.css?v=23">
+<link rel="stylesheet" href="./renewal.css?v=24">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://janwol.pages.dev/preview/#webpage","url":"https://janwol.pages.dev/preview/","name":"잔월 · 2027 정미년 실시간 사주 맛보기","description":"생년월일만 넣으면 내 사주 여덟 글자와 2027 정미년 가장 조심할 달을 바로 계산해 무료로 보여드립니다. 태어난 시간을 몰라도 됩니다.","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/#website"},"about":{"@id":"https://janwol.pages.dev/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://janwol.pages.dev/assets/preview/og-2027.jpg"},"mainEntity":{"@id":"https://janwol.pages.dev/preview/#app"}},{"@type":"WebApplication","@id":"https://janwol.pages.dev/preview/#app","name":"2027 정미년 사주 8글자 무료 맛보기","url":"https://janwol.pages.dev/preview/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","isPartOf":{"@id":"https://janwol.pages.dev/preview/#webpage"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["사주 8글자 즉시 계산","2027 정미년 가장 조심할 달","태어난 시간 없이 계산","브라우저 안에서만 계산"]}]}</script>
 </head>
 <body>
@@ -552,19 +552,20 @@
           <span class="jw-sheet__title" id="jw-sheet-title">내 생년월일 넣고 계산하기</span>
           <button type="button" class="jw-sheet__close" id="jw-sheet-close">닫기 ✕</button>
         </div>
-    <form class="jw-form" id="jw-form" novalidate>
+    <form class="jw-form jw-form--easy" id="jw-form" novalidate>
       <h2 id="jw-title" class="jw-form__kicker">무료 맛보기</h2>
 
-      <p class="jw-form__lead"><strong class="jw-hl">필수는 생년월일 하나</strong>예요. 나머지는 비워도 바로 계산됩니다.</p>
+      <p class="jw-form__lead"><strong class="jw-hl">생년월일 하나면 돼요.</strong> 나머지는 비워도 바로 계산됩니다.</p>
 
       <div class="jw-field">
-        <span class="jw-field__label">생년월일 <span>양력·음력</span></span>
-        <div class="jw-chips" role="radiogroup" aria-label="달력 구분">
-          <label class="jw-chip"><input type="radio" name="jw-calendar" value="solar" checked id="jw-cal-solar"><span>양력</span></label>
-          <label class="jw-chip"><input type="radio" name="jw-calendar" value="lunar" id="jw-cal-lunar"><span>음력</span></label>
+        <span class="jw-field__label" id="jw-cal-label">생년월일 <span>(필수)</span></span>
+        <div class="jw-seg" role="radiogroup" aria-labelledby="jw-cal-label">
+          <label class="jw-seg__opt"><input type="radio" name="jw-calendar" value="solar" checked id="jw-cal-solar"><span>양력</span></label>
+          <label class="jw-seg__opt"><input type="radio" name="jw-calendar" value="lunar" id="jw-cal-lunar"><span>음력</span></label>
         </div>
         <div data-jw-panel="solar">
-          <input type="date" id="jw-solar-date" name="solarDate" min="1920-01-01" max="2030-12-31" aria-label="생년월일 (양력)">
+          <input type="text" id="jw-solar-date" name="solarDate" class="jw-date-input" inputmode="numeric" pattern="[0-9]*" autocomplete="bday" maxlength="10" placeholder="예: 19780415" aria-label="생년월일 8자리 (양력)" aria-describedby="jw-solar-hint" enterkeyhint="done" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <p class="jw-hint" id="jw-solar-hint">숫자 8자리만 넣으세요. 하이픈(-)은 자동으로 들어갑니다.</p>
         </div>
         <div id="jw-lunar-panel" hidden>
           <div class="jw-row jw-row--3">
@@ -579,8 +580,20 @@
         </div>
       </div>
 
+      <div class="jw-field">
+        <span class="jw-field__label" id="jw-time-label">태어난 시간 <span>(선택)</span></span>
+        <div class="jw-seg" role="radiogroup" aria-labelledby="jw-time-label">
+          <label class="jw-seg__opt"><input type="radio" name="jw-time-mode" id="jw-time-unknown" value="unknown" checked><span>모름</span></label>
+          <label class="jw-seg__opt"><input type="radio" name="jw-time-mode" id="jw-time-known" value="known"><span>시·분 입력</span></label>
+        </div>
+        <div id="jw-time-wrap" hidden>
+          <input type="time" id="jw-time" name="time" aria-label="태어난 시간 (시·분)">
+        </div>
+        <p class="jw-hint" id="jw-time-hint">몰라도 연·월·일 6글자로 바로 봅니다.</p>
+      </div>
+
       <details class="jw-form__more">
-        <summary><span class="jw-form__more-txt"><span class="jw-form__more-title">이름·성별·태어난 시간 넣기 <em>선택</em></span><span class="jw-form__more-sub">넣으면 2글자 더 정확해져요</span></span></summary>
+        <summary><span class="jw-form__more-txt"><span class="jw-form__more-title">이름·성별 넣기 <em>선택</em></span><span class="jw-form__more-sub">비워도 결과는 똑같아요</span></span></summary>
         <div class="jw-form__more__body">
           <div class="jw-field">
             <label class="jw-field__label" for="jw-name">이름 <span>선택</span></label>
@@ -588,25 +601,16 @@
           </div>
 
           <div class="jw-field">
-            <span class="jw-field__label">성별 <span>대운 방향에만 씁니다</span></span>
-            <div class="jw-chips" role="radiogroup" aria-label="성별">
-              <label class="jw-chip"><input type="radio" name="jw-gender" value="female" id="jw-gender-female"><span>여성</span></label>
-              <label class="jw-chip"><input type="radio" name="jw-gender" value="male" id="jw-gender-male"><span>남성</span></label>
+            <span class="jw-field__label">성별 <span>선택 · 대운 방향에만 씁니다</span></span>
+            <div class="jw-seg" role="radiogroup" aria-label="성별">
+              <label class="jw-seg__opt"><input type="radio" name="jw-gender" value="female" id="jw-gender-female"><span>여성</span></label>
+              <label class="jw-seg__opt"><input type="radio" name="jw-gender" value="male" id="jw-gender-male"><span>남성</span></label>
             </div>
-          </div>
-
-          <div class="jw-field">
-            <label class="jw-field__label" for="jw-time">태어난 시간 <span>선택</span></label>
-            <p class="jw-hint" id="jw-time-hint">시간을 몰라도 바로 볼 수 있어요 · 시간을 넣으면 시주 2글자까지 반영해 더 정밀하게 봅니다.</p>
-            <input type="time" id="jw-time" name="time">
-            <label class="jw-check">
-              <input type="checkbox" id="jw-time-unknown" name="timeUnknown"> 태어난 시간을 모릅니다
-            </label>
           </div>
         </div>
       </details>
 
-      <button type="submit" class="jw-submit" id="jw-submit">생년월일만으로 내 8글자 무료로 보기</button>
+      <button type="submit" class="jw-submit" id="jw-submit">내 2027년 제일 조심할 달 무료 확인 →</button>
       <p class="jw-error" id="jw-error" role="alert" hidden></p>
       <p class="jw-form__note">입력한 정보는 이 페이지 안에서만 계산됩니다.<br>신청 버튼을 누를 때만 주문에 필요한 정보가 전송됩니다.</p>
     </form>
@@ -660,7 +664,7 @@
 
 <script src="../config.js?v=20270101a"></script>
 <script src="../tracking.js"></script>
-<script src="./saju_widget.js?v=16"></script>
+<script src="./saju_widget.js?v=17"></script>
 <script src="./copy_pool.js?v=1"></script>
 <script src="./renewal.js?v=25"></script>
 <script>
@@ -1125,6 +1129,18 @@
   /* 2026-12-31 (2): 예시 상태에서 연 주문 폼의 생년월일시 입력칸 —
      예시 생일(1995-06-26)이 주문서로 몰래 들어가지 않도록, 예시 상태 신청은
      이 칸에서 사용자가 직접 넣은 생년월일시로만 payload 를 만든다. */
+  /* 2027-01-02 — 40·50대 입력칸 단순화: 생년월일 숫자 8자리 → YYYY-MM-DD 자동 하이픈 */
+  function formatDateDigits(v) {
+    var d = String(v == null ? '' : v).replace(/\D/g, '').slice(0, 8);
+    if (d.length <= 4) return d;
+    if (d.length <= 6) return d.slice(0, 4) + '-' + d.slice(4);
+    return d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6);
+  }
+  function toIsoDateText(v) {
+    var raw = String(v == null ? '' : v).trim();
+    var d = raw.replace(/\D/g, '');
+    return d.length === 8 ? (d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8)) : raw;
+  }
   function orderBirthFieldsHtml() {
     var yOpts = '', mOpts = '', dOpts = '';
     for (var yy = 2030; yy >= 1920; yy--) yOpts += '<option value="' + yy + '">' + yy + '년</option>';
@@ -1132,27 +1148,30 @@
     for (var dd = 1; dd <= 30; dd++) dOpts += '<option value="' + dd + '">' + dd + '일</option>';
     return '' +
       '<div class="jw-order__f" id="jw-order-birth-wrap">' +
-        '<span class="jw-order__flabel">내 생년월일 <em>필수 · 양력/음력</em></span>' +
-        '<div class="jw-chips jw-order__chips" role="radiogroup" aria-label="달력 구분">' +
-          '<label class="jw-chip"><input type="radio" name="jw-order-calendar" value="solar" checked id="jw-order-cal-solar"><span>양력</span></label>' +
-          '<label class="jw-chip"><input type="radio" name="jw-order-calendar" value="lunar" id="jw-order-cal-lunar"><span>음력</span></label>' +
+        '<span class="jw-order__flabel" id="jw-order-cal-label">내 생년월일 <em>필수 · 숫자 8자리</em></span>' +
+        '<div class="jw-seg" role="radiogroup" aria-labelledby="jw-order-cal-label">' +
+          '<label class="jw-seg__opt"><input type="radio" name="jw-order-calendar" value="solar" checked id="jw-order-cal-solar"><span>양력</span></label>' +
+          '<label class="jw-seg__opt"><input type="radio" name="jw-order-calendar" value="lunar" id="jw-order-cal-lunar"><span>음력</span></label>' +
         '</div>' +
-        '<input type="date" id="jw-order-birth" min="1920-01-01" max="2030-12-31" aria-label="생년월일 (양력)" aria-required="true" autocomplete="bday">' +
+        '<input type="text" id="jw-order-birth" class="jw-order__date" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="bday" placeholder="예: 19780415" aria-label="생년월일 8자리 (양력)" aria-required="true" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">' +
         '<div class="jw-row jw-row--3" id="jw-order-lunar" hidden>' +
           '<select id="jw-order-lunar-y" aria-label="음력 연도"><option value="">년</option>' + yOpts + '</select>' +
           '<select id="jw-order-lunar-m" aria-label="음력 월"><option value="">월</option>' + mOpts + '</select>' +
           '<select id="jw-order-lunar-d" aria-label="음력 일"><option value="">일</option>' + dOpts + '</select>' +
         '</div>' +
         '<label class="jw-check" id="jw-order-lunar-leap-wrap" hidden><input type="checkbox" id="jw-order-lunar-leap"> 윤달입니다</label>' +
-        '<span class="jw-order__hint">예시 생일(1995-06-26)은 접수되지 않아요. 주문에 쓸 내 생년월일을 넣어 주세요.</span>' +
+        '<span class="jw-order__hint" id="jw-order-solar-hint">숫자 8자리만 넣으세요(예: 19780415). 예시 생일(1995-06-26)은 접수되지 않아요.</span>' +
       '</div>';
   }
   function orderTimeFieldsHtml() {
     return '' +
       '<div class="jw-order__f" id="jw-order-time-wrap">' +
-        '<span class="jw-order__flabel">태어난 시간 <em>선택 · 모르면 그대로 두세요</em></span>' +
-        '<input type="time" id="jw-order-time" autocomplete="off">' +
-        '<label class="jw-check"><input type="checkbox" id="jw-order-time-unknown" checked> 태어난 시간을 모릅니다</label>' +
+        '<span class="jw-order__flabel" id="jw-order-time-label">태어난 시간 <em>선택 · 기본은 모름</em></span>' +
+        '<div class="jw-seg" role="radiogroup" aria-labelledby="jw-order-time-label">' +
+          '<label class="jw-seg__opt"><input type="radio" name="jw-order-time-mode" id="jw-order-time-unknown" value="unknown" checked><span>모름</span></label>' +
+          '<label class="jw-seg__opt"><input type="radio" name="jw-order-time-mode" id="jw-order-time-known" value="known"><span>시·분 입력</span></label>' +
+        '</div>' +
+        '<div id="jw-order-time-input-wrap" hidden><input type="time" id="jw-order-time" autocomplete="off"></div>' +
       '</div>';
   }
   function syncOrderLunarDays() {
@@ -1183,7 +1202,7 @@
       input.lunarDay = readField('jw-order-lunar-d');
       input.lunarLeap = !!(document.getElementById('jw-order-lunar-leap') || {}).checked;
     } else {
-      input.solarDate = readField('jw-order-birth');
+      input.solarDate = toIsoDateText(readField('jw-order-birth'));
     }
     var unk = document.getElementById('jw-order-time-unknown');
     input.timeUnknown = unk ? !!unk.checked : true;
@@ -1195,20 +1214,37 @@
     var lunar = box.querySelector('#jw-order-lunar');
     var leapWrap = box.querySelector('#jw-order-lunar-leap-wrap');
     var timeEl = box.querySelector('#jw-order-time');
+    var timeWrap = box.querySelector('#jw-order-time-input-wrap');
     var unk = box.querySelector('#jw-order-time-unknown');
+    var solarHint = box.querySelector('#jw-order-solar-hint');
     function syncCal() {
       var sel = box.querySelector('input[name="jw-order-calendar"]:checked');
       var isLunar = !!(sel && sel.value === 'lunar');
       if (solar) solar.hidden = isLunar;
+      if (solarHint) solarHint.hidden = isLunar;
       if (lunar) lunar.hidden = !isLunar;
       if (leapWrap) leapWrap.hidden = !isLunar;
       if (isLunar) syncOrderLunarDays();
     }
     function syncTime() {
       if (timeEl && unk) {
-        timeEl.disabled = !!unk.checked;
-        if (unk.checked) timeEl.value = '';
+        var unknown = !!unk.checked;
+        if (timeWrap) timeWrap.hidden = unknown;
+        timeEl.disabled = unknown;
+        if (unknown) timeEl.value = '';
       }
+    }
+    if (solar) {
+      solar.addEventListener('input', function () {
+        var next = formatDateDigits(solar.value);
+        if (solar.value !== next) {
+          solar.value = next;
+          try { solar.setSelectionRange(next.length, next.length); } catch (e) { /* 무시 */ }
+        }
+        setFieldInvalid(solar, false);
+        var ebI = document.getElementById('jw-order-error');
+        if (ebI) ebI.hidden = true;
+      });
     }
     box.addEventListener('change', function (e) {
       var t = e.target;
@@ -1220,7 +1256,7 @@
         if (eb0) eb0.hidden = true;
       }
       if (t.id === 'jw-order-lunar-y' || t.id === 'jw-order-lunar-m' || t.id === 'jw-order-lunar-leap') syncOrderLunarDays();
-      if (t.id === 'jw-order-time-unknown') syncTime();
+      if (t.id === 'jw-order-time-unknown' || t.id === 'jw-order-time-known') syncTime();
       if (t.id === 'jw-order-birth' || t.id === 'jw-order-lunar-y' || t.id === 'jw-order-lunar-m' || t.id === 'jw-order-lunar-d') {
         setFieldInvalid(t, false);
         var eb = document.getElementById('jw-order-error');
@@ -1423,7 +1459,7 @@
         if (!exR || !exR.ok) {
           var eb = document.getElementById('jw-order-error');
           if (eb) {
-            var msgs = (exR && exR.errors) ? exR.errors : [{ message: '생년월일을 넣어 주세요.' }];
+            var msgs = (exR && exR.errors) ? exR.errors : [{ message: '생년월일 8자리를 입력해 주세요 (예: 19780415).' }];
             eb.innerHTML = '<strong>확인해 주세요.</strong><ul>' + msgs.map(function (m) { return '<li>' + esc(m.message) + '</li>'; }).join('') + '</ul>';
             eb.hidden = false;
             var badEl = document.getElementById(exIn.calendar === 'lunar' ? 'jw-order-lunar-y' : 'jw-order-birth');
@@ -1517,7 +1553,7 @@
       var exRes = window.JanwolPreview ? window.JanwolPreview.computeProfile(exInputUsed) : null;
       if (!exRes || !exRes.ok) {
         reasons.push('missing_birth');
-        var exMsgs = (exRes && exRes.errors && exRes.errors.length) ? exRes.errors : [{ message: '생년월일을 선택해 주세요.' }];
+        var exMsgs = (exRes && exRes.errors && exRes.errors.length) ? exRes.errors : [{ message: '생년월일 8자리를 입력해 주세요 (예: 19780415).' }];
         exMsgs.forEach(function (m) { problems.push(m.message); });
         var exField = document.getElementById(exInputUsed.calendar === 'lunar' ? 'jw-order-lunar-y' : 'jw-order-birth');
         if (!firstInvalid) firstInvalid = exField;

@@ -473,6 +473,19 @@
     if (h < 0 || h > 23 || mi < 0 || mi > 59) return null;
     return { h: h, m: mi, text: pad2(h) + ':' + pad2(mi) };
   }
+  /* 2027-01-02 — 40·50대 입력칸 단순화: 숫자 8자리(19780415) → YYYY-MM-DD(1978-04-15) 자동 하이픈.
+     1978-04-15 같은 기존 ISO 형식도 그대로 호환한다. */
+  function formatSolarDate(value) {
+    var d = String(value == null ? '' : value).replace(/\D/g, '').slice(0, 8);
+    if (d.length <= 4) return d;
+    if (d.length <= 6) return d.slice(0, 4) + '-' + d.slice(4);
+    return d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6);
+  }
+  function normalizeSolarDate(value) {
+    var raw = String(value == null ? '' : value).trim();
+    var d = raw.replace(/\D/g, '');
+    return d.length === 8 ? (d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8)) : raw;
+  }
 
   // ---- 음력 <-> 양력 -------------------------------------------------
   function lunarYearRow(year) { return LUNAR_TABLE[String(year)] || null; }
@@ -1020,7 +1033,10 @@
     var solar = null, lunar = null;
     if (input.calendar === 'solar') {
       var parsed = parseIsoDate(input.solarDate);
-      if (!parsed) errors.push({ field: 'solarDate', message: '생년월일을 선택해 주세요.' });
+      if (!parsed) {
+        var looksComplete = /^\d{4}-\d{2}-\d{2}$/.test(String(input.solarDate || ''));
+        errors.push({ field: 'solarDate', message: looksComplete ? '생년월일을 다시 확인해 주세요. (예: 19780415)' : '생년월일 8자리를 입력해 주세요 (예: 19780415).' });
+      }
       else if (parsed.y < TABLE_MIN_YEAR || parsed.y > TABLE_MAX_YEAR) {
         errors.push({ field: 'solarDate', message: TABLE_MIN_YEAR + '~' + TABLE_MAX_YEAR + '년 출생까지 지원합니다.' });
       } else solar = parsed;
@@ -1378,7 +1394,7 @@
     var leapHint = $('jw-leap-hint');
     var timeInput = $('jw-time');
     var timeUnknown = $('jw-time-unknown');
-    var submitBtn = $('jw-submit');
+    var timeWrap = $('jw-time-wrap');
 
     var current = { profile: null };
 
@@ -1428,18 +1444,30 @@
       lunarDay.value = String(Math.min(currentDay, days));
     }
     function syncTime() {
-      if (!timeInput || !timeUnknown) return;
+      if (!timeUnknown) return;
       var unknown = !!timeUnknown.checked;
-      timeInput.disabled = unknown;
-      if (unknown) timeInput.value = '';
-      // 뮤즈 3차: 생시 모름을 체크하면 버튼 문구도 '시간 없이'로 바꿔 완료율을 올린다.
-      if (submitBtn) submitBtn.textContent = unknown ? '시간 없이 내 8글자 무료로 보기' : '생년월일만으로 내 8글자 무료로 보기';
+      if (timeWrap) timeWrap.hidden = unknown;
+      if (timeInput) {
+        timeInput.disabled = unknown;
+        if (unknown) timeInput.value = '';
+      }
+    }
+    /* 생년월일 숫자 8자리 → 자동 하이픈 (inputmode=numeric 키패드와 함께) */
+    if (solarPanel && solarPanel.type === 'text') {
+      solarPanel.addEventListener('input', function () {
+        var next = formatSolarDate(solarPanel.value);
+        if (solarPanel.value !== next) {
+          solarPanel.value = next;
+          try { solarPanel.setSelectionRange(next.length, next.length); } catch (e) { /* 무시 */ }
+        }
+        try { solarPanel.removeAttribute('aria-invalid'); } catch (e) { /* 무시 */ }
+      });
     }
     function readInput() {
       return {
         name: $('jw-name') ? $('jw-name').value : '',
         calendar: selectedCalendar(),
-        solarDate: solarPanel ? solarPanel.value : '',
+        solarDate: solarPanel ? (solarPanel.type === 'text' ? normalizeSolarDate(solarPanel.value) : solarPanel.value) : '',
         lunarYear: lunarYear ? lunarYear.value : '',
         lunarMonth: lunarMonth ? lunarMonth.value : '',
         lunarDay: lunarDay ? lunarDay.value : '',
@@ -1558,7 +1586,7 @@
       if (target.name === 'jw-calendar') { syncCalendarPanels(); syncLeap(); }
       if (target.id === 'jw-lunar-year') syncLeap();
       if (target.id === 'jw-lunar-month' || target.id === 'jw-lunar-leap') syncLunarDays();
-      if (target.id === 'jw-time-unknown') syncTime();
+      if (target.id === 'jw-time-unknown' || target.id === 'jw-time-known') syncTime();
     });
 
     syncCalendarPanels();
@@ -1614,6 +1642,8 @@
     init: init,
     autoInit: autoInit,
     computeProfile: computeProfile,
+    formatSolarDate: formatSolarDate,
+    normalizeSolarDate: normalizeSolarDate,
     computeSaju: computeSaju,
     analyzeTargetYear: analyzeTargetYear,
     ganjiOfYear: ganjiOfYear,
