@@ -439,6 +439,164 @@ window.JANWOL_TRACKING_CONFIG = {
   window.janwolTrack = janwolTrack;
 
   /* ---------------------------------------------------------------
+     주문 폼 내부 이탈 계측(2027-01-02) — /preview/ 인라인 주문 폼 전용
+     · 기존 이벤트(inline_order_open·submit_click·validation_error·submit_order…)는
+       그대로 통과시키고, 아래 7개 이벤트만 추가로 보낸다(자사 퍼널 로그 = 구글 시트).
+       order_email_focus · order_depositor_focus · order_agree_check ·
+       order_question_focus · order_submit_blocked · order_form_close · order_form_abandon
+     · 이름·이메일·입금자명·질문 등 입력값은 절대 읽지 않는다. 필드 이름(id)과
+       검증 사유 코드(비민감)만 extra 에 담는다.
+     · 같은 세션에서 한 번만(sessionStorage janwol:oe:<event>) — 중복 집계 방지.
+     · Meta 픽셀 허용 목록(PageView·PreviewComplete·SelectProduct)은 건드리지 않는다.
+       새 이벤트명은 fbq trackCustom 규격([A-Za-z0-9_])에 맞춰 두어 필요 시 그대로 쓸 수 있다.
+     --------------------------------------------------------------- */
+  function wireOrderDropoff() {
+    if (PAGE !== "preview") return;
+
+    var ORD_CODE = { full: "B", signal: "C", single: "A" };
+    var ORD_FIELD = {
+      "jw-order-email": "email", "jw-order-name": "depositor",
+      "jw-order-q1": "question1", "jw-order-q2": "question2",
+      "jw-order-ref": "ref", "jw-order-worry": "worry", "jw-order-worry-custom": "worry",
+      "jw-order-birth": "birth", "jw-order-lunar-y": "birth", "jw-order-lunar-m": "birth",
+      "jw-order-lunar-d": "birth", "jw-order-lunar-leap": "birth",
+      "jw-order-cal-solar": "calendar", "jw-order-cal-lunar": "calendar",
+      "jw-order-time": "time", "jw-order-time-unknown": "time_mode", "jw-order-time-known": "time_mode"
+    };
+    var ORD_REASON = {
+      empty_email: "email", invalid_email: "email", invalid_ref: "ref", self_ref: "ref",
+      missing_birth: "birth", missing_worry: "worry"
+    };
+
+    var st = { open: false, submitted: false, plan: "", price: "", lastField: "" };
+    var fired = {};
+    var SKEY = "janwol:oe:";
+
+    function once(name) {
+      if (fired[name]) return false;
+      try {
+        if (sessionStorage.getItem(SKEY + name) === "1") { fired[name] = true; return false; }
+        sessionStorage.setItem(SKEY + name, "1");
+      } catch (e) { /* 저장소가 막혀도 메모리로 1회 */ }
+      fired[name] = true;
+      return true;
+    }
+    function codeOf(plan) { return ORD_CODE[String(plan || "")] || ""; }
+    function params(extra) {
+      return { product: codeOf(st.plan), value: st.price, extra: extra || "" };
+    }
+    function note(ev, extra) {
+      try { janwolTrack(ev, params(extra)); } catch (e) { /* 무시 */ }
+    }
+    function fieldOf(el) {
+      if (!el) return "";
+      var id = String(el.id || "");
+      if (ORD_FIELD[id]) return ORD_FIELD[id];
+      return (el.closest && el.closest("#jw-order")) ? "other" : "";
+    }
+
+    /* ① 입력칸 첫 포커스 — 폼은 나중에 동적으로 그려지므로 문서 위임으로 잡는다. */
+    document.addEventListener("focusin", function (e) {
+      var t = e.target;
+      if (!t || !t.closest || !t.closest("#jw-order")) return;
+      var f = fieldOf(t);
+      if (!f) return;
+      if (st.open) st.lastField = f;
+      if (f === "email") {
+        if (once("order_email_focus")) note("order_email_focus", "field=email");
+      } else if (f === "depositor") {
+        if (once("order_depositor_focus")) note("order_depositor_focus", "field=depositor");
+      } else if (f === "question1" || f === "question2") {
+        if (once("order_question_focus")) note("order_question_focus", "field=" + f);
+      }
+    }, true);
+
+    /* ② 동의 — /preview/ 폼은 별도 체크박스 없이 '동의하고 … 신청' 버튼이 묵시 동의다.
+       (체크박스가 생기면 change 를 value=true|false 로 잡고, 없으면 submit_click 에서 true 1회.) */
+    document.addEventListener("change", function (e) {
+      var t = e.target;
+      if (!t || t.type !== "checkbox" || !t.closest || !t.closest("#jw-order")) return;
+      var key = String((t.id || "") + " " + (t.name || "")).toLowerCase();
+      if (key.indexOf("agree") === -1 && key.indexOf("consent") === -1) return;
+      if (once("order_agree_check")) note("order_agree_check", "value=" + (t.checked ? "true" : "false") + " kind=checkbox");
+    }, true);
+
+    function blockedExtra(raw) {
+      var s = String(raw || "");
+      var m = /(?:^| )reason=([^ ]*)/.exec(s);
+      var picked = [], fields = [];
+      (m && m[1] ? m[1].split(",") : []).forEach(function (r) {
+        if (!ORD_REASON[r]) return;
+        picked.push(r);
+        if (fields.indexOf(ORD_REASON[r]) === -1) fields.push(ORD_REASON[r]);
+      });
+      var out = "reason=" + (picked.join(",") || "unknown") + " blocked_field=" + (fields.join(",") || "other");
+      var he = /(?:^| )has_email=([01])/.exec(s);
+      var hd = /(?:^| )has_depositor=([01])/.exec(s);
+      if (he) out += " has_email=" + he[1];
+      if (hd) out += " has_depositor=" + hd[1];
+      return out;
+    }
+
+    /* ③ 기존 이벤트는 그대로 통과시키고, 필요한 지점만 관찰해 새 이벤트를 파생한다. */
+    var prevTrack = window.janwolTrack;
+    window.janwolTrack = function (event, p) {
+      var ret = prevTrack ? prevTrack.apply(this, arguments) : null;
+      try {
+        var ev = String(event || "");
+        var d = p || {};
+        if (ev === "inline_order_open") {
+          st.open = true; st.submitted = false; st.lastField = "";
+          st.plan = String(d.product || "");
+          st.price = (d.value === undefined || d.value === null) ? "" : String(d.value);
+        } else if (ev === "submit_click") {
+          if (once("order_agree_check")) note("order_agree_check", "value=true kind=implicit_submit");
+        } else if (ev === "validation_error") {
+          if (once("order_submit_blocked")) {
+            janwolTrack("order_submit_blocked", {
+              product: d.product || codeOf(st.plan),
+              value: (d.value === undefined || d.value === null) ? st.price : d.value,
+              extra: blockedExtra(d.extra)
+            });
+          }
+        } else if (ev === "submit_order" || ev === "submit_order_ok" || ev === "inline_pay_view") {
+          if (ev === "submit_order") st.submitted = true;
+          st.open = false;
+        }
+      } catch (e) { /* 계측 오류가 주문을 막지 않는다 */ }
+      return ret;
+    };
+
+    /* ④ 제출 없이 폼이 사라지면 order_form_close(다른 상품 선택·다시 입력 등),
+       페이지를 떠나면 order_form_abandon. 마지막 포커스 필드 코드만 담는다. */
+    function leave(kind) {
+      if (!st.open || st.submitted) return;
+      st.open = false;
+      if (!once(kind)) return;
+      note(kind, "field=" + (st.lastField || "none"));
+    }
+    function watchResult() {
+      var box = document.getElementById("jw-result");
+      if (!box || !window.MutationObserver) return false;
+      new MutationObserver(function () {
+        var el = document.getElementById("jw-order");
+        if (!el || (el.classList && el.classList.contains("jw-paid"))) {
+          if (st.open) leave("order_form_close");
+        }
+      }).observe(box, { childList: true, subtree: true });
+      return true;
+    }
+    if (!watchResult() && document.addEventListener) {
+      document.addEventListener("DOMContentLoaded", watchResult);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") leave("order_form_abandon");
+    });
+    window.addEventListener("pagehide", function () { leave("order_form_abandon"); });
+  }
+  wireOrderDropoff();
+
+  /* ---------------------------------------------------------------
      페이지별 자동 연결 — HTML/앱 코드를 건드리지 않아도 되는 것들
      --------------------------------------------------------------- */
   function trackClick(a, name, extra) {
