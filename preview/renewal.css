@@ -2118,3 +2118,81 @@ body.jw-ytbar-on .jw-chrome{top:var(--ytbar-h, 50px)}
 .jw-order #jw-order-time-input-wrap{margin-top:8px}
 .jw-order #jw-order-birth-wrap .jw-order__flabel, .jw-order #jw-order-time-wrap .jw-order__flabel{font-size:14px}
 .jw-order #jw-order-birth-wrap .jw-order__hint{font-size:13px}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ⑳ 2027-01-02 — 결제 마찰 제거: 카카오페이 1탭 송금 1순위 전면화 · 계좌이체 1탭 복사 2순위
+   ──────────────────────────────────────────────────────────────────────────
+   · 접수 완료(결제 안내) 화면: 카카오페이 1탭(64px+·카카오 옐로 #fee500) → 계좌이체 1탭 복사(56px) → 3단계 안내
+   · 주문 폼(접수 전): '결제 순서 · 3단계' 안내만 — 계좌번호·송금 링크는 계속 접수 성공 뒤에만 노출(2027-01-01 게이트 유지)
+   · 터치 48px+ · 결제 글자 16px+ · 390px 가로 오버플로 0
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ① 주문 폼(접수 전) 결제 순서 안내 */
+.jw-order__payguide{margin:12px 0 0; padding:12px; border:1px solid var(--rule-2); border-radius:2px; background:rgba(242,236,223,.035)}
+.jw-order__payguide-t{margin:0 0 8px; font-family:var(--jw-font-display); font-size:16px; line-height:1.4; letter-spacing:.04em; color:var(--gold-2)}
+.jw-order__payguide .jw-order__gatehint{margin:10px 0 0; padding:0; border:0; font-size:16px; line-height:1.55; color:var(--text)}
+.jw-order__payguide .jw-order__gatehint b{color:var(--gold-2); font-weight:700}
+
+/* ② 3줄 초간결 결제 순서 — ① 신청서 제출 → ② 금액 송금 → ③ 입금 확인 후 이메일 PDF 발송 */
+.jw-paysteps{display:grid; gap:9px; margin:0 0 10px; padding:12px; list-style:none; border:1px solid var(--rule-2); border-radius:2px; background:rgba(242,236,223,.035)}
+.jw-order__payguide .jw-paysteps{margin:0; padding:0; border:0; background:transparent}
+.jw-paysteps__li{display:flex; align-items:flex-start; gap:10px; margin:0}
+.jw-paysteps__no{flex:none; width:26px; height:26px; margin-top:1px; display:grid; place-items:center; border-radius:50%; background:var(--gold); color:#161208; font-family:var(--jw-font-body); font-size:16px; font-weight:700; line-height:1}
+.jw-paysteps__body{display:flex; flex-direction:column; gap:1px; min-width:0}
+.jw-paysteps__body b{display:block; font-family:var(--jw-font-display); font-weight:400; font-size:17px; line-height:1.35; color:var(--text)}
+.jw-paysteps__body > em{display:block; font-style:normal; font-size:16px; line-height:1.45; color:var(--text-dim)}
+.jw-paysteps__ok{display:inline-block; margin-left:4px; padding:0 8px; border-radius:999px; border:1px solid rgba(159,201,164,.55); background:rgba(159,201,164,.14); color:#c9e7cd; font-family:var(--jw-font-body); font-size:16px; font-weight:400; font-style:normal; line-height:1.5; vertical-align:2px}
+.jw-paysteps__li.is-done .jw-paysteps__no{background:#9fc9a4; color:#10240f}
+
+/* ③ 접수 완료 — 1순위 카카오페이 1탭 송금 (카카오 옐로 · 64px+) */
+.jw-payhero{margin:0 0 14px; text-align:center}
+.jw-payhero__kicker{margin:0 0 6px; font-family:var(--jw-font-display); font-size:16px; line-height:1.4; letter-spacing:.02em; color:var(--gold-2)}
+.jw-payhero__btn{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  width:100%; min-height:64px; padding:12px 14px; border-radius:4px;
+  background:#fee500; color:#3b1a1b; text-decoration:none; text-align:center;
+  box-shadow:0 0 0 2px rgba(254,229,0,.30), 0 10px 26px rgba(0,0,0,.45);
+  -webkit-tap-highlight-color:transparent; transition:filter .15s ease, transform .08s ease
+}
+.jw-payhero__btn:hover{filter:brightness(1.05); color:#3b1a1b}
+.jw-payhero__btn:active{transform:translateY(1px)}
+.jw-payhero__btn:focus-visible{outline:2px solid #fff3a3; outline-offset:3px}
+.jw-payhero__label{display:block; font-family:var(--jw-font-display); font-weight:700; font-size:20px; line-height:1.3; letter-spacing:.01em}
+.jw-payhero__amt{display:block; font-family:var(--jw-font-body); font-weight:700; font-size:16px; line-height:1.4}
+.jw-payhero__hint{margin:7px 0 0; font-size:16px; line-height:1.5; color:var(--text-dim)}
+
+/* ④ 접수 완료 — 2순위 계좌이체 1탭 복사 */
+.jw-payalt{margin:0 0 12px}
+.jw-payalt__kicker{margin:0 0 6px; text-align:center; font-family:var(--jw-font-display); font-size:16px; line-height:1.4; letter-spacing:.02em; color:var(--gold-2)}
+.jw-payalt .jw-bank{margin:0}
+.jw-payalt .jw-bank__btns{display:grid; grid-template-columns:1fr; gap:8px}
+.jw-payalt .jw-bank__copy{min-height:52px; padding:12px 8px; font-size:16px; line-height:1.35; border-radius:2px}
+.jw-payalt .jw-bank__copy--main{min-height:56px; padding:14px 12px; font-size:18px; font-weight:700; letter-spacing:.02em; background:var(--gold); border-color:var(--gold); color:#161208; font-family:var(--jw-font-display)}
+.jw-payalt .jw-bank__copy--main:active{background:var(--gold-2)}
+.jw-payalt .jw-bank__mini{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.jw-payalt .jw-bank__mini .jw-bank__copy:first-child{background:transparent; border-color:var(--rule-2); color:var(--text); font-family:var(--jw-font-body); font-weight:400}
+.jw-payalt .jw-bank__mini .jw-bank__copy:first-child:active{background:rgba(242,236,223,.06)}
+.jw-bank__copy-sub{display:block; margin-top:1px; font-family:var(--jw-font-body); font-size:16px; line-height:1.3; opacity:.85}
+.jw-payalt .jw-bank__toastline{margin:6px 0 0; font-size:16px; line-height:1.45}
+
+/* ⑤ 접수 완료 화면 — 결제에 필요한 글자는 16px+ */
+.jw-paid .jw-eyebrow{font-size:16px; letter-spacing:.08em}
+.jw-paid h3{margin:2px 0 10px; font-size:21px; line-height:1.42}
+.jw-paid__amount{margin:0 0 12px}
+.jw-paid .jw-paid__amount span{font-size:16px}
+.jw-paid .jw-paid__amount strong{font-size:28px}
+.jw-paid .jw-paid__note{font-size:16px; line-height:1.6}
+.jw-paid .jw-paid__discount{font-size:16px}
+.jw-paid .jw-paid__acct{padding:12px 12px; margin:0 0 10px}
+.jw-paid .jw-paid__acct-bank{font-size:16px}
+.jw-paid .jw-paid__acct b{font-size:24px}
+.jw-paid .jw-paid__copyfail{font-size:16px; line-height:1.5}
+.jw-paid .jw-paid__idrow{margin:2px 0 12px}
+.jw-paid .jw-paid__idrow span{font-size:16px}
+.jw-paid .jw-paid__idrow b{font-size:17px}
+.jw-paid .jw-paid__idrow .jw-copy{min-height:48px; padding:10px 14px; font-size:16px}
+.jw-paid .jw-paid__dl dt{font-size:16px}
+.jw-paid .jw-paid__dl dd{font-size:16px; line-height:1.5}
+.jw-paid .jw-paid__dl dd b{font-size:17px}
+.jw-paid .jw-kakao{min-height:52px; padding:14px 12px; font-size:16px}
+.jw-paid .jw-order__alt{min-height:48px; font-size:16px}

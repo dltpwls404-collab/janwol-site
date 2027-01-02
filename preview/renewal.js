@@ -826,9 +826,9 @@
           '<li><b>절입 시각(KASI) 기준 만세력</b><br><span class="jw-nw">합·충·형 점수 근거 2쪽</span></li>' +
         '</ul>' +
         '<button type="button" class="jw-rn-cta__btn" id="' + esc(ctaId) + '-btn" data-jw-plan="full">내 질문 Q1·Q2까지, 40쪽 종합 ' + esc(fp.price) + '으로 보기</button>' +
-        '<p class="jw-rn-cta__helper"><strong class="jw-hl jw-nw">입금 확인 후 평균 24시간 내</strong> 이메일로 PDF · <strong class="jw-hl jw-nw">착수 전 100% 환불</strong></p>' +
-        '<p class="jw-rn-cta__trust">신청 직후 화면에 <b>입금 계좌(<span class="jw-nw">' + esc(bankName) + ' ·</span> ' + (holder ? '<span class="jw-nw">예금주 ' + esc(holder) + ')가 바로</span>' : '<span class="jw-nw">)가 바로</span>') + '</b> 뜹니다. <b><span class="jw-nw">입금 확인 후 평균 24시간</span> 내</b> 이메일로 PDF 발송</p>' +
-        '<p class="jw-rn-cta__note">입금 계좌 바로 보여드려요 · 착수 전 100% 환불' +
+        '<p class="jw-rn-cta__helper"><strong class="jw-hl jw-nw">입금 확인 후 보통 몇 시간 내·최대 24시간</strong> 이메일로 PDF · <strong class="jw-hl jw-nw">착수 전 100% 환불</strong></p>' +
+        '<p class="jw-rn-cta__trust">신청 직후 화면에 ' + ((cfgBank.kakaoPayLink || cfgBank.kakaopay_link) ? '<b>카카오페이 1탭 송금 버튼</b>과 ' : '') + '<b>입금 계좌(<span class="jw-nw">' + esc(bankName) + ' ·</span> ' + (holder ? '<span class="jw-nw">예금주 ' + esc(holder) + ')가 바로</span>' : '<span class="jw-nw">)가 바로</span>') + '</b> 뜹니다. <b><span class="jw-nw">입금 확인 후 보통 몇 시간 내, 최대 24시간</span></b> 이메일로 PDF 발송</p>' +
+        '<p class="jw-rn-cta__note">' + ((cfgBank.kakaoPayLink || cfgBank.kakaopay_link) ? '카카오페이 1탭 송금 · ' : '') + '입금 계좌 바로 보여드려요 · 착수 전 100% 환불' +
           (kakao ? ' · <a href="' + esc(kakao) + '" target="_blank" rel="noopener">카톡 1:1 문의</a>' : '') + '</p>' +
         /* 2027-01-01 주력 승격: 1차 CTA 는 40쪽 종합(full). 2,900원 시그널 카드는 아래 보조 버튼으로 내린다. */
         '<div class="jw-rn-cta__sub" aria-label="가볍게 먼저 보기">' +
@@ -1146,7 +1146,7 @@
           '<p>' + lead + '</p>' +
         '</div>' +
         '<div class="jw-rn-paths">' + cards + '</div>' +
-        '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>입금 계좌가 바로 뜹니다</b> · 평균 24시간 발송 · 제작 착수 전 100% 환불</p>' +
+        '<p class="jw-rn-more__note">모든 상품 공통 · 신청 직후 화면에 <b>카카오페이 1탭 송금·입금 계좌가 바로 뜹니다</b> · 입금 확인 후 보통 몇 시간 내, 최대 24시간 발송 · 제작 착수 전 100% 환불</p>' +
       '</section>';
   }
 
